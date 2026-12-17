@@ -1,21 +1,68 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Response, status
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
-from .models import Prompt
+from .models import Course, Lesson, LessonProgress, Prompt
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
 BASE_DIR = Path(__file__).resolve().parent
 
+STARTER_COURSES = [
+    {
+        "title": "AI Foundations",
+        "description": "Understand modern artificial intelligence, language models and the concepts behind AI-assisted work.",
+        "level": "Beginner",
+        "lessons": [
+            ("What is artificial intelligence?", "Artificial intelligence (AI) is a broad field focused on building systems that perform tasks associated with human intelligence. Modern AI includes machine learning, deep learning and generative models.\n\nKey idea: AI systems learn patterns from data and use those patterns to make predictions or generate outputs. They do not automatically understand the world in the same way people do."),
+            ("How large language models work", "Large language models (LLMs) are neural networks trained on large collections of text and other data. They process text as tokens and generate a response by predicting likely next tokens in context.\n\nRemember: an LLM can produce useful reasoning-like outputs, but it can also make mistakes, invent details or reflect gaps in its training data. Verify important claims."),
+            ("Capabilities and limitations of AI", "AI can help draft, summarize, classify, translate, brainstorm, analyze and write code. Its output quality depends on the task, context, instructions and available tools.\n\nUse AI as a capable assistant rather than an unquestionable authority. Check facts, protect sensitive information and keep human oversight for consequential decisions.")
+        ]
+    },
+    {
+        "title": "Working Effectively with AI",
+        "description": "Learn to give clear instructions, provide context and evaluate AI-generated results.",
+        "level": "Beginner",
+        "lessons": [
+            ("Anatomy of a good prompt", "A useful prompt usually defines five things: the task, relevant context, the expected output, constraints and success criteria.\n\nA practical pattern: Role + Task + Context + Requirements + Output format. Not every prompt needs every element, but explicit requirements reduce ambiguity."),
+            ("Context and examples", "Give the model the information it needs: audience, background, source material, definitions and examples. Show a sample when format or style matters.\n\nSeparate trusted source material from instructions, and tell the model what to do when information is missing."),
+            ("Reviewing AI output", "Evaluate whether the response is correct, complete, relevant and usable. Check factual claims against reliable sources, test code, and compare the result with the original requirements.\n\nFor important work, ask for assumptions, uncertainties and evidence instead of accepting a confident tone as proof.")
+        ]
+    },
+    {
+        "title": "Building Your Personal AI Workflow",
+        "description": "Turn individual AI interactions into repeatable workflows and reusable assets.",
+        "level": "Beginner",
+        "lessons": [
+            ("From one-off chats to workflows", "A workflow is a repeatable sequence with a clear input, steps, output and review point. Start by identifying a recurring task and documenting how you currently complete it.\n\nThen decide which steps AI can assist with and which require human approval."),
+            ("Reusable prompts and knowledge", "Store prompts that work, give them clear names and categories, and record when they should be used. Keep durable reference knowledge separate from temporary conversation context.\n\nAMS Prompt Lab is the home for reusable prompts. Knowledge Hub will provide a dedicated place for notes and reference materials."),
+            ("Measure and improve", "Define what a successful result looks like: time saved, fewer errors, better consistency or improved quality. Test the workflow on representative examples, note failure cases and revise it.\n\nChange one important variable at a time so you can understand what improved the result.")
+        ]
+    }
+]
+
+def seed_academy(db: Session):
+    if db.query(Course).count():
+        return
+    for course_order, item in enumerate(STARTER_COURSES, start=1):
+        course = Course(title=item["title"], description=item["description"], level=item["level"], sort_order=course_order)
+        db.add(course)
+        db.flush()
+        for lesson_order, (title, content) in enumerate(item["lessons"], start=1):
+            db.add(Lesson(course_id=course.id, title=title, content=content, sort_order=lesson_order))
+    db.commit()
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    with Session(engine) as db:
+        seed_academy(db)
     yield
 
-app = FastAPI(title="AI Mastery System", version="0.1.0", description="Local-first personal AI learning, knowledge and engineering workspace.", lifespan=lifespan)
+app = FastAPI(title="AI Mastery System", version="0.2.0", description="Local-first personal AI learning, knowledge and engineering workspace.", lifespan=lifespan)
 
 @app.get("/api/v1/health")
 def health(db: Session = Depends(get_db)):
@@ -24,8 +71,12 @@ def health(db: Session = Depends(get_db)):
 
 @app.get("/api/v1/dashboard")
 def dashboard(db: Session = Depends(get_db)):
-    return {"status": "operational", "prompt_count": db.query(Prompt).count(), "modules": [
-        {"name": "AI Academy", "status": "planned", "description": "Learn and track AI skills"},
+    completed = db.query(LessonProgress).filter(LessonProgress.completed.is_(True)).count()
+    total_lessons = db.query(Lesson).count()
+    return {"status": "operational", "prompt_count": db.query(Prompt).count(),
+        "academy_course_count": db.query(Course).count(), "academy_completed_lessons": completed,
+        "academy_total_lessons": total_lessons, "modules": [
+        {"name": "AI Academy", "status": "available", "description": "Learn and track AI skills"},
         {"name": "Prompt Lab", "status": "available", "description": "Create and manage reusable prompts"},
         {"name": "Knowledge Hub", "status": "planned", "description": "Build a searchable personal knowledge base"},
         {"name": "Model Intelligence", "status": "planned", "description": "Connect and compare AI models"},
@@ -35,6 +86,43 @@ def dashboard(db: Session = Depends(get_db)):
         {"name": "Research Lab", "status": "planned", "description": "Research and analysis workspace"},
         {"name": "Engineering Framework", "status": "planned", "description": "Engineering standards and tools"},
         {"name": "AI Radar", "status": "planned", "description": "Track AI ecosystem developments"}]}
+
+@app.get("/api/v1/academy/courses")
+def list_academy_courses(db: Session = Depends(get_db)):
+    courses = db.query(Course).order_by(Course.sort_order, Course.id).all()
+    result = []
+    for course in courses:
+        lessons = db.query(Lesson).filter(Lesson.course_id == course.id).order_by(Lesson.sort_order, Lesson.id).all()
+        lesson_ids = [lesson.id for lesson in lessons]
+        completed = db.query(LessonProgress).filter(LessonProgress.lesson_id.in_(lesson_ids), LessonProgress.completed.is_(True)).count() if lesson_ids else 0
+        result.append({"id": course.id, "title": course.title, "description": course.description,
+            "level": course.level, "lesson_count": len(lessons), "completed_lessons": completed,
+            "progress_percent": round(completed / len(lessons) * 100) if lessons else 0,
+            "lessons": [{"id": lesson.id, "title": lesson.title, "completed": db.query(LessonProgress).filter_by(lesson_id=lesson.id, completed=True).first() is not None} for lesson in lessons]})
+    return result
+
+@app.get("/api/v1/academy/lessons/{lesson_id}")
+def get_academy_lesson(lesson_id: int, db: Session = Depends(get_db)):
+    lesson = db.get(Lesson, lesson_id)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Lesson not found")
+    progress = db.query(LessonProgress).filter_by(lesson_id=lesson.id).first()
+    return {"id": lesson.id, "course_id": lesson.course_id, "title": lesson.title,
+        "content": lesson.content, "completed": bool(progress and progress.completed)}
+
+@app.patch("/api/v1/academy/lessons/{lesson_id}/progress")
+def update_academy_progress(lesson_id: int, completed: bool, db: Session = Depends(get_db)):
+    lesson = db.get(Lesson, lesson_id)
+    if lesson is None:
+        raise HTTPException(status_code=404, detail="Lesson not found")
+    progress = db.query(LessonProgress).filter_by(lesson_id=lesson_id).first()
+    if progress is None:
+        progress = LessonProgress(lesson_id=lesson_id)
+        db.add(progress)
+    progress.completed = completed
+    progress.completed_at = datetime.now(timezone.utc) if completed else None
+    db.commit()
+    return {"lesson_id": lesson_id, "completed": progress.completed}
 
 @app.get("/api/v1/prompts", response_model=list[PromptRead])
 def list_prompts(db: Session = Depends(get_db)):
