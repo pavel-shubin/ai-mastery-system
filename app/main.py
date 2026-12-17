@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
-from .models import Course, Lesson, LessonProgress, LessonTranslation, Prompt
+from .models import Course, Lesson, LessonProgress, LessonTranslation, LessonVariant, LessonVariantProgress, Prompt
 from .academy_content import (FOUNDATION_ADDITIONAL_LESSONS, STARTER_LESSON_TRANSLATIONS, COURSE_TRANSLATIONS, FOUNDATION_NEXT_LESSONS, MODERN_TOOLS_LESSONS, MODERN_TOOLS_EXPANDED_LESSONS, EFFECTIVE_INTERACTION_LESSONS)
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
@@ -142,48 +142,80 @@ def dashboard(db: Session = Depends(get_db)):
         {"name": "AI Radar", "status": "planned", "description": "Track AI ecosystem developments"}]}
 
 @app.get("/api/v1/academy/courses")
-def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"), db: Session = Depends(get_db)):
+def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"),
+                         version: str = Query(default="foundation", pattern="^(foundation|advanced)$"),
+                         db: Session = Depends(get_db)):
     courses = db.query(Course).order_by(Course.sort_order, Course.id).all()
     result = []
     for course in courses:
         lessons = db.query(Lesson).filter(Lesson.course_id == course.id).order_by(Lesson.sort_order, Lesson.id).all()
-        lesson_ids = [lesson.id for lesson in lessons]
-        completed = db.query(LessonProgress).filter(LessonProgress.lesson_id.in_(lesson_ids), LessonProgress.completed.is_(True)).count() if lesson_ids else 0
         localized_lessons = []
+        completed = 0
         for lesson in lessons:
             translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
-            localized_lessons.append({"id": lesson.id, "title": translation.title if translation else lesson.title, "completed": db.query(LessonProgress).filter_by(lesson_id=lesson.id, completed=True).first() is not None})
+            variant = db.query(LessonVariant).filter_by(lesson_id=lesson.id, version=version, locale=locale).first() if version == "advanced" else None
+            available = version == "foundation" or db.query(LessonVariant).filter_by(lesson_id=lesson.id, version="advanced").first() is not None
+            progress = (db.query(LessonVariantProgress).filter_by(lesson_id=lesson.id, version=version).first()
+                        if version == "advanced" else db.query(LessonProgress).filter_by(lesson_id=lesson.id).first())
+            is_completed = bool(progress and progress.completed)
+            completed += int(is_completed)
+            localized_lessons.append({"id": lesson.id,
+                "title": variant.title if variant else (translation.title if translation else lesson.title),
+                "completed": is_completed, "version_available": available})
         localized_course = COURSE_TRANSLATIONS.get(course.title) if locale == "ru" else None
         result.append({"id": course.id, "title": localized_course[0] if localized_course else course.title,
             "description": localized_course[1] if localized_course else course.description,
             "level": course.level, "lesson_count": len(lessons), "completed_lessons": completed,
             "progress_percent": round(completed / len(lessons) * 100) if lessons else 0,
+            "version": version, "advanced_available": any(x["version_available"] for x in localized_lessons),
             "lessons": localized_lessons})
     return result
 
+
 @app.get("/api/v1/academy/lessons/{lesson_id}")
-def get_academy_lesson(lesson_id: int, locale: str = Query(default="en", pattern="^(en|ru)$"), db: Session = Depends(get_db)):
+def get_academy_lesson(lesson_id: int, locale: str = Query(default="en", pattern="^(en|ru)$"),
+                       version: str = Query(default="foundation", pattern="^(foundation|advanced)$"),
+                       db: Session = Depends(get_db)):
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not found")
+    if version == "advanced":
+        variant = db.query(LessonVariant).filter_by(lesson_id=lesson.id, version=version, locale=locale).first()
+        if variant is None:
+            raise HTTPException(status_code=404, detail="The advanced version of this lesson is not available yet")
+        progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson.id, version=version).first()
+        return {"id": lesson.id, "course_id": lesson.course_id, "title": variant.title, "content": variant.content,
+                "locale": locale, "version": version, "completed": bool(progress and progress.completed)}
     progress = db.query(LessonProgress).filter_by(lesson_id=lesson.id).first()
     translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
     return {"id": lesson.id, "course_id": lesson.course_id, "title": translation.title if translation else lesson.title,
-        "content": translation.content if translation else lesson.content, "locale": locale, "completed": bool(progress and progress.completed)}
+        "content": translation.content if translation else lesson.content, "locale": locale, "version": version,
+        "completed": bool(progress and progress.completed)}
+
 
 @app.patch("/api/v1/academy/lessons/{lesson_id}/progress")
-def update_academy_progress(lesson_id: int, completed: bool, db: Session = Depends(get_db)):
+def update_academy_progress(lesson_id: int, completed: bool,
+                            version: str = Query(default="foundation", pattern="^(foundation|advanced)$"),
+                            db: Session = Depends(get_db)):
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not found")
-    progress = db.query(LessonProgress).filter_by(lesson_id=lesson_id).first()
-    if progress is None:
-        progress = LessonProgress(lesson_id=lesson_id)
-        db.add(progress)
+    if version == "advanced":
+        if db.query(LessonVariant).filter_by(lesson_id=lesson_id, version=version).first() is None:
+            raise HTTPException(status_code=404, detail="The advanced version of this lesson is not available yet")
+        progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson_id, version=version).first()
+        if progress is None:
+            progress = LessonVariantProgress(lesson_id=lesson_id, version=version)
+            db.add(progress)
+    else:
+        progress = db.query(LessonProgress).filter_by(lesson_id=lesson_id).first()
+        if progress is None:
+            progress = LessonProgress(lesson_id=lesson_id)
+            db.add(progress)
     progress.completed = completed
     progress.completed_at = datetime.now(timezone.utc) if completed else None
     db.commit()
-    return {"lesson_id": lesson_id, "completed": progress.completed}
+    return {"lesson_id": lesson_id, "version": version, "completed": progress.completed}
 
 @app.get("/api/v1/prompts", response_model=list[PromptRead])
 def list_prompts(db: Session = Depends(get_db)):
