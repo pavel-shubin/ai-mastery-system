@@ -1,12 +1,13 @@
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from fastapi import Depends, FastAPI, HTTPException, Response, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
-from .models import Course, Lesson, LessonProgress, Prompt
+from .models import Course, Lesson, LessonProgress, LessonTranslation, Prompt
+from .academy_content import FOUNDATION_ADDITIONAL_LESSONS
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -46,6 +47,7 @@ STARTER_COURSES = [
 
 def seed_academy(db: Session):
     if db.query(Course).count():
+        seed_additional_lessons(db)
         return
     for course_order, item in enumerate(STARTER_COURSES, start=1):
         course = Course(title=item["title"], description=item["description"], level=item["level"], sort_order=course_order)
@@ -53,6 +55,24 @@ def seed_academy(db: Session):
         db.flush()
         for lesson_order, (title, content) in enumerate(item["lessons"], start=1):
             db.add(Lesson(course_id=course.id, title=title, content=content, sort_order=lesson_order))
+    db.commit()
+    seed_additional_lessons(db)
+
+def seed_additional_lessons(db: Session):
+    """Idempotently append curated lessons and their RU/EN translations."""
+    course = db.query(Course).filter(Course.title == "AI Foundations").first()
+    if course is None:
+        return
+    for item in FOUNDATION_ADDITIONAL_LESSONS:
+        lesson = db.query(Lesson).filter_by(course_id=course.id, title=item["title"]).first()
+        if lesson is None:
+            lesson = Lesson(course_id=course.id, title=item["title"], content=item["content"], sort_order=4 + FOUNDATION_ADDITIONAL_LESSONS.index(item))
+            db.add(lesson)
+            db.flush()
+        for locale, title_key, content_key in (("en", "title", "content"), ("ru", "title_ru", "content_ru")):
+            translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
+            if translation is None:
+                db.add(LessonTranslation(lesson_id=lesson.id, locale=locale, title=item[title_key], content=item[content_key]))
     db.commit()
 
 @asynccontextmanager
@@ -88,27 +108,32 @@ def dashboard(db: Session = Depends(get_db)):
         {"name": "AI Radar", "status": "planned", "description": "Track AI ecosystem developments"}]}
 
 @app.get("/api/v1/academy/courses")
-def list_academy_courses(db: Session = Depends(get_db)):
+def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"), db: Session = Depends(get_db)):
     courses = db.query(Course).order_by(Course.sort_order, Course.id).all()
     result = []
     for course in courses:
         lessons = db.query(Lesson).filter(Lesson.course_id == course.id).order_by(Lesson.sort_order, Lesson.id).all()
         lesson_ids = [lesson.id for lesson in lessons]
         completed = db.query(LessonProgress).filter(LessonProgress.lesson_id.in_(lesson_ids), LessonProgress.completed.is_(True)).count() if lesson_ids else 0
+        localized_lessons = []
+        for lesson in lessons:
+            translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
+            localized_lessons.append({"id": lesson.id, "title": translation.title if translation else lesson.title, "completed": db.query(LessonProgress).filter_by(lesson_id=lesson.id, completed=True).first() is not None})
         result.append({"id": course.id, "title": course.title, "description": course.description,
             "level": course.level, "lesson_count": len(lessons), "completed_lessons": completed,
             "progress_percent": round(completed / len(lessons) * 100) if lessons else 0,
-            "lessons": [{"id": lesson.id, "title": lesson.title, "completed": db.query(LessonProgress).filter_by(lesson_id=lesson.id, completed=True).first() is not None} for lesson in lessons]})
+            "lessons": localized_lessons})
     return result
 
 @app.get("/api/v1/academy/lessons/{lesson_id}")
-def get_academy_lesson(lesson_id: int, db: Session = Depends(get_db)):
+def get_academy_lesson(lesson_id: int, locale: str = Query(default="en", pattern="^(en|ru)$"), db: Session = Depends(get_db)):
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not found")
     progress = db.query(LessonProgress).filter_by(lesson_id=lesson.id).first()
-    return {"id": lesson.id, "course_id": lesson.course_id, "title": lesson.title,
-        "content": lesson.content, "completed": bool(progress and progress.completed)}
+    translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
+    return {"id": lesson.id, "course_id": lesson.course_id, "title": translation.title if translation else lesson.title,
+        "content": translation.content if translation else lesson.content, "locale": locale, "completed": bool(progress and progress.completed)}
 
 @app.patch("/api/v1/academy/lessons/{lesson_id}/progress")
 def update_academy_progress(lesson_id: int, completed: bool, db: Session = Depends(get_db)):
