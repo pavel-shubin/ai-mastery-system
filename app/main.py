@@ -82,6 +82,8 @@ def seed_additional_lessons(db: Session):
         course = db.query(Course).filter_by(title=course_data["title"]).first()
         if course is None:
             continue
+        course.sort_order = {"AI Foundations": 1, "Working Effectively with AI": 3,
+            "Building Your Personal AI Workflow": 4}.get(course.title, course.sort_order)
         for lesson_title, _ in course_data["lessons"]:
             lesson = db.query(Lesson).filter_by(course_id=course.id, title=lesson_title).first()
             translation_data = STARTER_LESSON_TRANSLATIONS.get(lesson_title)
