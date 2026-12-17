@@ -23,13 +23,14 @@ Stop with `docker compose down`. PostgreSQL data persists in the Docker volume `
 - PostgreSQL persistence and Docker Compose startup with database health dependency.
 - Host binding to localhost; PostgreSQL has no published host port.
 
-The starter AI Academy curriculum contains three beginner courses: AI Foundations; Working Effectively with AI; and Building Your Personal AI Workflow. Courses and lessons are seeded automatically on first startup when the Academy course table is empty. Lesson completion is stored in PostgreSQL.
+The starter AI Academy curriculum contains three beginner courses: AI Foundations; Working Effectively with AI; and Building Your Personal AI Workflow. AI Foundations is being expanded incrementally; it currently includes three additional bilingual lessons on context management, answer verification, and responsible AI use. Lesson additions are seeded idempotently on startup, so existing course data and progress are preserved. Localized lesson text is stored in a dedicated PostgreSQL table.
 
 ## API
 
 - `GET /api/v1/health`
 - `GET /api/v1/dashboard`
-- `GET /api/v1/academy/courses`
+- `GET /api/v1/academy/courses?locale=en|ru`
+- `GET /api/v1/academy/lessons/{id}?locale=en|ru`
 - `GET /api/v1/academy/lessons/{lesson_id}`
 - `PATCH /api/v1/academy/lessons/{lesson_id}/progress?completed=true|false`
 - `GET /api/v1/prompts`
