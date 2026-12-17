@@ -17,6 +17,18 @@ function renderModules(id){$(id).innerHTML=modules.map(([n,d,i])=>{const live=n=
 function showView(v){["dashboard","modules","prompts","academy"].forEach(x=>$(x+"-view").classList.toggle("hidden",x!==v));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));$("page-title").textContent=({dashboard:"Your AI workspace",modules:"Platform modules",prompts:"Prompt Lab",academy:"AI Academy"})[v];$("page-subtitle").textContent=({dashboard:"A single place to learn, think, research and build with AI.",modules:"The ten building blocks of your AI workspace.",prompts:"Create and manage reusable AI prompts.",academy:"Build practical AI skills through structured learning."})[v];if(v==="prompts")loadPrompts();if(v==="academy")loadAcademy()}
 async function api(path,opts={}){const r=await fetch("/api/v1"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})}});if(!r.ok){let d="Request failed";try{d=(await r.json()).detail||d}catch{}throw Error(d)}return r.status===204?null:r.json()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderLessonContent(source){
+ const lines=String(source||"").split(/\\r?\\n/),out=[];let list=null;
+ const inline=s=>esc(s).replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>");
+ const closeList=()=>{if(list){out.push(list==="ul"?"</ul>":"</ol>");list=null}};
+ for(const raw of lines){const line=raw.trim();if(!line){closeList();continue}
+  const heading=line.match(/^(#{1,3})\\s+(.+)$/);if(heading){closeList();const level=Math.min(heading[1].length+1,4);out.push("<h"+level+">"+inline(heading[2])+"</h"+level+">");continue}
+  const bullet=line.match(/^[-*]\\s+(.+)$/);if(bullet){if(list!=="ul"){closeList();out.push("<ul>");list="ul"}out.push("<li>"+inline(bullet[1])+"</li>");continue}
+  const numbered=line.match(/^\\d+\\.\\s+(.+)$/);if(numbered){if(list!=="ol"){closeList();out.push("<ol>");list="ol"}out.push("<li>"+inline(numbered[1])+"</li>");continue}
+  closeList();out.push("<p>"+inline(line)+"</p>");
+ }
+ closeList();return out.join("");
+}
 async function loadHealth(){try{await api("/health");$("system-status").textContent="All systems operational"}catch{$("system-status").textContent="Service unavailable"}}
 async function loadDashboard(){try{const d=await api("/dashboard");$("prompt-count").textContent=d.prompt_count}catch{$("prompt-count").textContent="—"}renderModules("module-grid");renderModules("all-module-grid")}
 async function loadAcademy(){try{academyCourses=await api("/academy/courses?locale="+academyLocale);const total=academyCourses.reduce((n,c)=>n+c.lesson_count,0),done=academyCourses.reduce((n,c)=>n+c.completed_lessons,0);$("academy-summary").textContent=done+" of "+total+" lessons completed";$("academy-overall-progress").style.width=(total?done/total*100:0)+"%";$("academy-courses").innerHTML=academyCourses.map(c=>'<article class="course"><div class="course-meta" style="margin-top:0"><span>'+esc(c.level)+'</span><span>'+c.lesson_count+' lessons</span></div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="course-meta"><span>'+c.completed_lessons+' completed</span><span>'+c.progress_percent+'%</span></div><div class="progress-track"><div class="progress-fill" style="width:'+c.progress_percent+'%"></div></div><div style="margin-top:14px"><button class="btn primary" onclick="openCourse('+c.id+')"> '+(c.completed_lessons===c.lesson_count?"Review course":"Continue learning")+' </button></div></article>').join("");if(activeCourse)openCourse(activeCourse)}catch(e){$("academy-courses").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
