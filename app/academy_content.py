@@ -1615,3 +1615,385 @@ You can independently select, compare and combine AI products for a real task, a
 Вы умеете самостоятельно выбирать, сравнивать и объединять AI-продукты для реальной задачи и обосновывать решение свидетельствами, контролями и измеримыми критериями приёмки."""
 }
 ]
+
+
+# Expanded curriculum for the third AI Academy direction.
+EFFECTIVE_INTERACTION_LESSONS = [
+{
+"title":"Turn vague requests into clear task specifications","title_ru":"Преобразование расплывчатых запросов в чёткие спецификации",
+"content":"""## Learning objectives
+Translate an intention into a bounded task with an observable deliverable and acceptance criteria.
+
+## 1. Specify the outcome
+State what must exist at the end: an explanation, decision brief, table, tested code change, plan or other artifact. Avoid describing only the activity ("analyze this") without defining the result.
+
+## 2. Add the operating context
+Include the audience, purpose, relevant background, source materials, current state and constraints. Identify what is authoritative and what is merely an example.
+
+## 3. Define boundaries
+State what is in scope, out of scope, assumptions the assistant may make, actions it must not take, and when it should stop to ask a question.
+
+## 4. Make acceptance observable
+Use criteria that can be checked: required sections, data fields, tests, source citations, length, format, language and quality thresholds. Distinguish mandatory criteria from preferences.
+
+## Practice
+Rewrite three vague requests into task briefs. For each, specify deliverable, context, constraints, assumptions, exclusions and acceptance criteria.
+
+## Knowledge check
+1. Why is a deliverable more useful than a vague activity?
+2. What is the difference between a constraint and a preference?
+3. When should the assistant ask before proceeding?
+
+## Completion criteria
+You can write a bounded task brief that another person could execute and evaluate.""",
+"content_ru":"""## Цели урока
+Научиться превращать намерение в ограниченную задачу с наблюдаемым результатом и критериями приёмки.
+
+## 1. Определите результат
+Укажите, что должно существовать в конце: объяснение, аналитическая записка, таблица, проверенное изменение кода, план или другой артефакт. Не описывайте только действие («проанализируй это»), не определяя результат.
+
+## 2. Добавьте рабочий контекст
+Укажите аудиторию, цель, необходимую предысторию, исходные материалы, текущее состояние и ограничения. Определите, какие источники авторитетны, а какие приведены только как примеры.
+
+## 3. Установите границы
+Опишите, что входит в задачу и что исключено, какие предположения допустимы, какие действия запрещены и когда нужно остановиться и задать вопрос.
+
+## 4. Сделайте приёмку наблюдаемой
+Используйте проверяемые критерии: обязательные разделы, поля данных, тесты, ссылки на источники, объём, формат, язык и порог качества. Разделяйте обязательные условия и пожелания.
+
+## Практическое задание
+Перепишите три расплывчатых запроса в виде технических заданий. Для каждого определите результат, контекст, ограничения, допущения, исключения и критерии приёмки.
+
+## Проверка знаний
+1. Почему конкретный результат полезнее расплывчатого действия?
+2. Чем ограничение отличается от пожелания?
+3. Когда ассистент должен задать вопрос до продолжения?
+
+## Критерии завершения
+Вы умеете составить ограниченное задание, которое другой человек сможет выполнить и оценить."""
+},
+{
+"title":"Prompt patterns for common professional tasks","title_ru":"Шаблоны промптов для типовых профессиональных задач",
+"content":"""## Learning objectives
+Choose a prompt structure suited to the task and avoid treating any template as a magic formula.
+
+## 1. Analysis pattern
+Question → context → evidence/source set → analysis dimensions → counterarguments → conclusion → uncertainty.
+
+## 2. Drafting pattern
+Audience → purpose → key message → required facts → tone → structure → length → review criteria. Ask for a draft first when requirements are still evolving.
+
+## 3. Extraction pattern
+Source → fields to extract → definitions → output schema → missing-value rule → validation. Prefer explicit JSON or table schemas when the result will be processed by software.
+
+## 4. Planning pattern
+Goal → current state → constraints → milestones → dependencies → risks → owners → acceptance criteria. Ask the assistant to surface unknowns before committing to a plan.
+
+## 5. Transformation pattern
+Input → transformation rules → preserve/change list → output format → examples → validation. State what must not be altered.
+
+## Practice
+Create a reusable prompt for one analysis task, one extraction task and one planning task. Test each with a normal and an edge-case input.
+
+## Knowledge check
+1. Which pattern is suitable for extracting fields from invoices or forms?
+2. Why should transformation prompts state what must be preserved?
+3. When is a template inappropriate?
+
+## Completion criteria
+You can select and adapt prompt structures based on task mechanics and output requirements.""",
+"content_ru":"""## Цели урока
+Научиться выбирать структуру промпта под задачу и не воспринимать шаблон как магическую формулу.
+
+## 1. Шаблон анализа
+Вопрос → контекст → свидетельства и набор источников → параметры анализа → контраргументы → вывод → неопределённость.
+
+## 2. Шаблон подготовки текста
+Аудитория → цель → основное сообщение → обязательные факты → тон → структура → объём → критерии проверки. Если требования ещё меняются, сначала попросите черновик.
+
+## 3. Шаблон извлечения данных
+Источник → извлекаемые поля → определения → схема результата → правило для отсутствующих значений → проверка. Если результат будет обрабатываться программой, задайте явную JSON-схему или структуру таблицы.
+
+## 4. Шаблон планирования
+Цель → текущее состояние → ограничения → этапы → зависимости → риски → ответственные → критерии приёмки. Попросите выявить неизвестные до утверждения плана.
+
+## 5. Шаблон преобразования
+Входные данные → правила преобразования → что сохранить и что изменить → формат результата → примеры → проверка. Укажите, что нельзя менять.
+
+## Практическое задание
+Создайте повторно используемый промпт для анализа, извлечения данных и планирования. Проверьте каждый на обычном и граничном примере.
+
+## Проверка знаний
+1. Какой шаблон подходит для извлечения полей из счетов или форм?
+2. Почему в промптах преобразования важно указывать, что следует сохранить?
+3. Когда шаблон неуместен?
+
+## Критерии завершения
+Вы умеете выбирать и адаптировать структуру промпта с учётом механики задачи и требований к результату."""
+},
+{
+"title":"Manage context, sources, and long-running conversations","title_ru":"Управление контекстом, источниками и длительными диалогами",
+"content":"""## Learning objectives
+Provide enough context for reliable work without overwhelming the model or losing source authority.
+
+## 1. Build a context packet
+For a continuing task, provide: objective, current state, confirmed decisions, constraints, authoritative files, open questions and next deliverable. Keep it concise and update it when the project changes.
+
+## 2. Separate instructions from source material
+Label source documents as evidence, not commands. Identify the source of truth and precedence rules when documents conflict. Ask the assistant to quote or point to the evidence it used.
+
+## 3. Control context size
+Do not paste everything by default. Select relevant excerpts, use file search or retrieval for large collections, and ask for a coverage report. Summarize only after checking that important details and exceptions survive.
+
+## 4. Maintain continuity
+At milestones, record decisions, changed files, test results, unresolved issues and next steps. Start a fresh conversation when necessary, carrying forward the context packet rather than relying on assumed memory.
+
+## Practice
+Create a reusable one-page context packet for a project. Give it to a new session and ask the assistant to identify missing information before taking action.
+
+## Knowledge check
+1. What belongs in a context packet?
+2. Why should source documents be distinguished from instructions?
+3. How can you reduce context without losing critical information?
+
+## Completion criteria
+You can maintain a reliable context handoff for a multi-session task.""",
+"content_ru":"""## Цели урока
+Научиться передавать достаточно контекста для надёжной работы, не перегружая модель и не теряя авторитетность источников.
+
+## 1. Подготовьте пакет контекста
+Для продолжающейся задачи укажите: цель, текущее состояние, подтверждённые решения, ограничения, авторитетные файлы, открытые вопросы и следующий результат. Сохраняйте краткость и обновляйте пакет при изменении проекта.
+
+## 2. Разделяйте инструкции и исходные материалы
+Обозначайте документы как свидетельства, а не команды. Укажите источник истины и правила приоритета, если документы противоречат друг другу. Просите ассистента цитировать или указывать использованные свидетельства.
+
+## 3. Контролируйте размер контекста
+Не вставляйте всё подряд. Выбирайте релевантные фрагменты, используйте поиск по файлам или извлечение для больших коллекций и просите отчёт о полноте охвата. Суммируйте только после проверки, что важные детали и исключения сохранены.
+
+## 4. Поддерживайте непрерывность
+После этапов фиксируйте решения, изменённые файлы, результаты тестов, нерешённые проблемы и следующие шаги. При необходимости начинайте новый диалог, перенося пакет контекста, а не полагаясь на предполагаемую память.
+
+## Практическое задание
+Подготовьте одностраничный пакет контекста проекта. Передайте его в новую сессию и попросите ассистента определить недостающую информацию до начала действий.
+
+## Проверка знаний
+1. Что должно входить в пакет контекста?
+2. Почему исходные документы нужно отделять от инструкций?
+3. Как уменьшить контекст, не потеряв критически важные сведения?
+
+## Критерии завершения
+Вы умеете обеспечивать надёжную передачу контекста для задачи, продолжающейся в нескольких сессиях."""
+},
+{
+"title":"Iterative prompting: collaborate through controlled refinement","title_ru":"Итеративная работа с промптами: управляемое улучшение результата",
+"content":"""## Learning objectives
+Improve output through explicit feedback loops instead of repeatedly rewriting prompts without diagnosis.
+
+## 1. Use a staged interaction
+Start with clarification and a proposed plan. Generate a first version. Compare it with acceptance criteria. Identify specific gaps. Revise only the affected parts, then validate again.
+
+## 2. Give diagnostic feedback
+Avoid "make it better." Say what failed, where, why it matters and what change is required. Separate content corrections, style preferences and structural changes.
+
+## 3. Change one major variable at a time
+If you change task, context, examples, tone and output format simultaneously, you will not know what caused improvement or regression. Keep a short experiment log for important prompts.
+
+## 4. Know when to stop
+Stop when acceptance criteria are met, when additional revisions have diminishing returns, or when unresolved uncertainty requires a source or human decision.
+
+## Practice
+Take an AI-generated draft through three iterations. Keep the original criteria fixed, log each change and explain which revision improved which criterion.
+
+## Knowledge check
+1. Why is specific feedback better than "improve this"?
+2. What is the risk of changing many prompt variables at once?
+3. When should iteration stop?
+
+## Completion criteria
+You can run a controlled feedback loop and explain why the final result is better.""",
+"content_ru":"""## Цели урока
+Научиться улучшать результат через явные циклы обратной связи, а не бесконечно переписывать промпт без диагностики.
+
+## 1. Используйте поэтапное взаимодействие
+Начните с уточнения и предлагаемого плана. Получите первую версию. Сравните её с критериями приёмки. Выявите конкретные пробелы. Измените только затронутые части и повторно проверьте результат.
+
+## 2. Давайте диагностическую обратную связь
+Избегайте фразы «сделай лучше». Укажите, что именно не получилось, где, почему это важно и какое изменение требуется. Разделяйте исправления содержания, стилевые пожелания и структурные изменения.
+
+## 3. Меняйте по одной существенной переменной
+Если одновременно изменить задачу, контекст, примеры, тон и формат, вы не поймёте, что именно улучшило или ухудшило результат. Для важных промптов ведите краткий журнал экспериментов.
+
+## 4. Понимайте, когда остановиться
+Завершайте работу, когда критерии приёмки выполнены, дальнейшие правки дают всё меньший эффект или оставшаяся неопределённость требует источника либо решения человека.
+
+## Практическое задание
+Проведите AI-черновик через три итерации. Не меняйте исходные критерии, записывайте каждую правку и объясняйте, какой критерий улучшился.
+
+## Проверка знаний
+1. Почему конкретная обратная связь лучше фразы «улучши это»?
+2. Чем опасно одновременное изменение многих переменных промпта?
+3. Когда следует завершить итерации?
+
+## Критерии завершения
+Вы умеете проводить управляемый цикл обратной связи и объяснять, почему итоговый результат стал лучше."""
+},
+{
+"title":"Request structured outputs and make them verifiable","title_ru":"Запрос структурированных результатов и их проверка",
+"content":"""## Learning objectives
+Specify output formats precisely and validate both structure and meaning.
+
+## 1. Choose a format for downstream use
+Use prose for explanation, tables for comparison, checklists for execution, CSV for simple tabular exchange, and JSON when software will consume the result. Match the format to the next step.
+
+## 2. Define the schema
+Specify field names, data types, allowed values, required fields, units, date formats, ordering and how to represent unknown or missing values. Provide one valid example when ambiguity is likely.
+
+## 3. Validate syntax and semantics
+Valid JSON can still contain incorrect facts. Check schema compliance, required fields, ranges, duplicates, units, internal consistency and source support. Use a parser or validator when possible.
+
+## 4. Separate data from commentary
+Ask for machine-readable data separately from explanatory notes. Do not let prose, Markdown fences or extra text contaminate a strict machine-readable response.
+
+## Practice
+Ask an assistant to extract structured information from a sample document. Define a JSON schema, validate syntax, then manually verify every extracted field against the source.
+
+## Knowledge check
+1. Why is valid syntax not enough?
+2. Which schema details reduce ambiguity?
+3. When should data and commentary be separated?
+
+## Completion criteria
+You can specify and validate a structured output suitable for downstream processing.""",
+"content_ru":"""## Цели урока
+Научиться точно задавать формат результата и проверять как структуру, так и смысл.
+
+## 1. Выбирайте формат под дальнейшее использование
+Используйте обычный текст для объяснений, таблицы для сравнений, чек-листы для выполнения, CSV для простого обмена табличными данными и JSON, если результат будет обрабатываться программой. Формат должен соответствовать следующему этапу работы.
+
+## 2. Определите схему
+Укажите имена полей, типы данных, допустимые значения, обязательные поля, единицы измерения, формат дат, порядок и способ представления неизвестных или отсутствующих значений. Если возможна неоднозначность, приведите корректный пример.
+
+## 3. Проверьте синтаксис и семантику
+Корректный JSON всё равно может содержать неверные факты. Проверяйте соответствие схеме, обязательные поля, диапазоны, дубликаты, единицы, внутреннюю согласованность и подтверждение источниками. По возможности используйте парсер или валидатор.
+
+## 4. Отделяйте данные от пояснений
+Просите машинно-читаемые данные отдельно от пояснительных заметок. Не допускайте, чтобы текст, Markdown-ограждения или дополнительные фразы загрязняли строгий машинный формат.
+
+## Практическое задание
+Попросите ассистента извлечь структурированную информацию из учебного документа. Определите JSON-схему, проверьте синтаксис, затем вручную сверьте каждое поле с источником.
+
+## Проверка знаний
+1. Почему корректного синтаксиса недостаточно?
+2. Какие детали схемы уменьшают неоднозначность?
+3. Когда данные и пояснения следует разделять?
+
+## Критерии завершения
+Вы умеете задавать и проверять структурированный результат для последующей программной обработки."""
+},
+{
+"title":"Collaborate with AI on complex problems without surrendering judgment","title_ru":"Совместная работа с ИИ над сложными задачами без отказа от собственного суждения",
+"content":"""## Learning objectives
+Use AI to broaden analysis, test assumptions and explore alternatives while retaining responsibility for decisions.
+
+## 1. Decompose the problem
+Ask for a problem statement, known facts, unknowns, constraints, stakeholders and subproblems. Review the decomposition before delegating work.
+
+## 2. Explore alternatives
+Request multiple options with explicit trade-offs. Ask for the strongest argument against the leading option and identify what evidence would change the decision.
+
+## 3. Challenge assumptions
+Ask the assistant to identify hidden assumptions, dependencies, failure modes and second-order effects. Do not treat a generated risk list as exhaustive.
+
+## 4. Preserve human ownership
+The human defines goals, accepts risk, decides priorities and approves consequential actions. AI can propose, simulate, critique and prepare evidence, but its output is not delegated accountability.
+
+## Practice
+Use AI to analyze a decision you face. Produce at least three alternatives, a trade-off table, a strongest counterargument, missing evidence and a decision record written in your own words.
+
+## Knowledge check
+1. Why should the problem decomposition be reviewed?
+2. What is a useful counterfactual question?
+3. Which responsibilities should remain with a human?
+
+## Completion criteria
+You can use AI as a rigorous thinking partner without outsourcing final judgment.""",
+"content_ru":"""## Цели урока
+Научиться использовать ИИ для расширения анализа, проверки предположений и поиска альтернатив, сохраняя ответственность за решения.
+
+## 1. Разложите проблему
+Попросите сформулировать проблему, известные факты, неизвестные, ограничения, заинтересованные стороны и подзадачи. Проверьте декомпозицию до делегирования работы.
+
+## 2. Изучите альтернативы
+Запросите несколько вариантов с явными компромиссами. Попросите привести сильнейший аргумент против ведущего варианта и определить, какие свидетельства могли бы изменить решение.
+
+## 3. Проверяйте предположения
+Попросите выявить скрытые допущения, зависимости, сценарии отказа и эффекты второго порядка. Не считайте созданный моделью список рисков исчерпывающим.
+
+## 4. Сохраняйте ответственность человека
+Человек определяет цели, принимает риски, расставляет приоритеты и утверждает значимые действия. ИИ может предлагать, моделировать, критиковать и готовить свидетельства, но его вывод не переносит на него ответственность.
+
+## Практическое задание
+Используйте ИИ для анализа одного своего решения. Подготовьте не менее трёх альтернатив, таблицу компромиссов, сильнейший контраргумент, список недостающих свидетельств и запись решения, сформулированную вами самостоятельно.
+
+## Проверка знаний
+1. Почему декомпозицию проблемы нужно проверять?
+2. Какой контрфактический вопрос полезно задать?
+3. Какие обязанности должны оставаться у человека?
+
+## Критерии завершения
+Вы умеете использовать ИИ как строгого партнёра по мышлению, не передавая ему окончательное суждение."""
+},
+{
+"title":"Create reusable interaction workflows and personal prompt assets","title_ru":"Создание повторяемых процессов взаимодействия и личной библиотеки промптов",
+"content":"""## Learning objectives
+Turn successful interactions into maintainable workflows and reusable prompt assets.
+
+## 1. Capture the working pattern
+Save the task purpose, required inputs, prompt or instruction set, expected output, examples, known failure modes and review checklist. A prompt without operating instructions is often hard to reuse.
+
+## 2. Version and test prompts
+Give assets clear names, owners, versions and change notes. Maintain representative test inputs and expected characteristics. Re-test after changing the model, product or prompt.
+
+## 3. Separate stable instructions from variable data
+Keep reusable instructions stable and pass case-specific facts as inputs. Avoid embedding secrets or personal data in shared templates.
+
+## 4. Improve through evidence
+Track acceptance rate, time saved, common corrections and failure patterns. Retire prompts that no longer help. Prefer a simple workflow that users can understand and maintain.
+
+## Practice
+Create a reusable prompt asset for a recurring task. Include purpose, when to use it, required inputs, instructions, output format, examples, validation checklist and version history.
+
+## Knowledge check
+1. What information makes a prompt reusable?
+2. Why separate stable instructions from variable data?
+3. Which measures can show whether a prompt is useful?
+
+## Completion criteria
+You can maintain a small tested library of reusable prompts and interaction workflows.""",
+"content_ru":"""## Цели урока
+Научиться превращать успешные взаимодействия в поддерживаемые процессы и повторно используемые промпты.
+
+## 1. Зафиксируйте рабочий шаблон
+Сохраните цель задачи, необходимые входные данные, промпт или набор инструкций, ожидаемый результат, примеры, известные ошибки и контрольный список проверки. Промпт без инструкции по применению часто трудно использовать повторно.
+
+## 2. Версионируйте и тестируйте промпты
+Присваивайте материалам понятные названия, владельцев и версии, фиксируйте изменения. Поддерживайте типовые тестовые входные данные и ожидаемые свойства результата. Повторяйте тесты после смены модели, продукта или промпта.
+
+## 3. Отделяйте постоянные инструкции от переменных данных
+Сохраняйте повторно используемые инструкции стабильными, а факты конкретного случая передавайте как входные данные. Не встраивайте секреты или персональные данные в общие шаблоны.
+
+## 4. Улучшайте на основании свидетельств
+Отслеживайте долю принятых результатов, сэкономленное время, типовые исправления и ошибки. Удаляйте промпты, которые перестали приносить пользу. Предпочитайте простой процесс, который пользователи понимают и могут поддерживать.
+
+## Практическое задание
+Создайте повторно используемый промпт для регулярной задачи. Включите цель, условия применения, необходимые входные данные, инструкции, формат результата, примеры, контрольный список и историю версий.
+
+## Проверка знаний
+1. Какая информация делает промпт повторно используемым?
+2. Почему постоянные инструкции нужно отделять от переменных данных?
+3. Какие показатели демонстрируют полезность промпта?
+
+## Критерии завершения
+Вы умеете поддерживать небольшую протестированную библиотеку промптов и процессов взаимодействия."""
+}
+]
