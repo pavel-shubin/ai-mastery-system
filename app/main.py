@@ -7,7 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
 from .models import Course, Lesson, LessonProgress, LessonTranslation, Prompt
-from .academy_content import (FOUNDATION_ADDITIONAL_LESSONS, STARTER_LESSON_TRANSLATIONS, COURSE_TRANSLATIONS, FOUNDATION_NEXT_LESSONS, MODERN_TOOLS_LESSONS, MODERN_TOOLS_EXPANDED_LESSONS)
+from .academy_content import (FOUNDATION_ADDITIONAL_LESSONS, STARTER_LESSON_TRANSLATIONS, COURSE_TRANSLATIONS, FOUNDATION_NEXT_LESSONS, MODERN_TOOLS_LESSONS, MODERN_TOOLS_EXPANDED_LESSONS, EFFECTIVE_INTERACTION_LESSONS)
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -104,6 +104,9 @@ def seed_additional_lessons(db: Session):
         db.flush()
     seed_lesson_group(db, modern, MODERN_TOOLS_LESSONS, 1)
     seed_lesson_group(db, modern, MODERN_TOOLS_EXPANDED_LESSONS, 4)
+    working = db.query(Course).filter_by(title='Working Effectively with AI').first()
+    if working is not None:
+        seed_lesson_group(db, working, EFFECTIVE_INTERACTION_LESSONS, 4)
     db.commit()
 
 @asynccontextmanager
