@@ -25,7 +25,9 @@ function renderLessonContent(source){
   const heading=line.match(/^(#{1,3})\s+(.+)$/);if(heading){closeList();const level=Math.min(heading[1].length+1,4);out.push("<h"+level+">"+inline(heading[2])+"</h"+level+">");continue}
   const bullet=line.match(/^[-*]\s+(.+)$/);if(bullet){if(list!=="ul"){closeList();out.push("<ul>");list="ul"}out.push("<li>"+inline(bullet[1])+"</li>");continue}
   const numbered=line.match(/^\d+\.\s+(.+)$/);if(numbered){if(list!=="ol"){closeList();out.push("<ol>");list="ol"}out.push("<li>"+inline(numbered[1])+"</li>");continue}
-  const quote=line.match(/^>\\s?(.+)$/);if(quote){closeList();out.push("<blockquote>"+inline(quote[1])+"</blockquote>");continue}\n  if(/^---+$/.test(line)){closeList();out.push("<hr>");continue}\n  closeList();out.push("<p>"+inline(line)+"</p>");
+  const quote=line.match(/^>\s?(.+)$/);if(quote){closeList();out.push("<blockquote>"+inline(quote[1])+"</blockquote>");continue}
+  if(/^---+$/.test(line)){closeList();out.push("<hr>");continue}
+  closeList();out.push("<p>"+inline(line)+"</p>");
  }
  closeList();return out.join("");
 }
