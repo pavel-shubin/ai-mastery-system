@@ -1,54 +1,56 @@
 # AI Mastery System (AMS)
 
-**Repository status:** Initial foundation  
-**Architecture baseline:** AMS Architecture 1.0.0 — under final audit; not yet approved as complete  
-**Deployment baseline:** Local-first on the user's Mac; localhost-only
+**Product:** Personal AI learning, knowledge, research, engineering, agent and automation platform.  
+**Current release:** MVP bootstrap 0.1.0  
+**Deployment:** Local-first, Docker Compose, localhost-only.
 
-## Purpose
+## Start locally
 
-AMS is a personal AI learning, knowledge, research, engineering, agent, and automation platform.
+1. Install Docker Desktop for Mac.
+2. Copy `.env.example` to `.env`.
+3. Change the example PostgreSQL password in `.env` and keep the DATABASE_URL password in sync.
+4. Run `docker compose up --build -d`.
+5. Open http://localhost:8000.
 
-## Canonical project context
+Stop with `docker compose down`. PostgreSQL data persists in the Docker volume `ams_postgres_data`; removing volumes is destructive.
 
-Project continuity is governed by the private [Project Continuity System repository](https://github.com/pavel-shubin/project-continuity-system). The AMS registers in that repository are the entry point for session continuity.
+## MVP capabilities
 
-## Approved architectural baseline
+- Dashboard and navigation for all ten approved modules.
+- Prompt Lab: create, list, edit and delete prompts.
+- FastAPI REST API under `/api/v1` and interactive docs at `/docs`.
+- PostgreSQL persistence and Docker Compose startup with database health dependency.
+- Host binding to localhost; PostgreSQL has no published host port.
 
-The approved architecture contains six layers, in this exact order:
+## API
 
-1. Experience Layer
-2. Application Layer
-3. AI Integration Layer
-4. Agent & Workflow Layer
-5. Knowledge & Data Layer
-6. Infrastructure & Operations Layer
+- `GET /api/v1/health`
+- `GET /api/v1/dashboard`
+- `GET /api/v1/prompts`
+- `POST /api/v1/prompts`
+- `PATCH /api/v1/prompts/{id}`
+- `DELETE /api/v1/prompts/{id}`
 
-It contains ten functional modules, in this exact order:
+## Approved architecture
 
-1. AI Academy
-2. Prompt Lab
-3. Knowledge Hub
-4. Model Intelligence
-5. Development Studio
-6. Agent Lab
-7. Automation Center
-8. Research Lab
-9. Engineering Framework
-10. AI Radar
+Six layers, in order: Experience Layer; Application Layer; AI Integration Layer; Agent & Workflow Layer; Knowledge & Data Layer; Infrastructure & Operations Layer.
 
-Do not rename, remove, add, or reorder layers or modules without explicit approval.
+Ten modules, in order: AI Academy; Prompt Lab; Knowledge Hub; Model Intelligence; Development Studio; Agent Lab; Automation Center; Research Lab; Engineering Framework; AI Radar.
 
-## Deployment constraints
+Names and order are preserved. Modules not yet implemented are shown as planned.
 
-- Initial implementation and operation are local to the MacBook Air M1.
-- Runtime uses Docker Compose.
-- Network exposure is localhost-only by default; no LAN or public access.
-- Cloud deployment is deferred.
-- Architecture must remain portable to Linux, a home server, and future cloud deployment.
-- The machine has Apple M1, 16 GB RAM, 512 GB SSD, macOS 15.7.3; available disk space must be rechecked before installation.
+## Local-first and security
 
-## Current work
+- Application binds to `127.0.0.1:8000` on the host; database has no published host port.
+- Never put API keys, passwords, personal documents, or runtime data in Git.
+- `.env` is ignored; `.env.example` contains placeholders only.
+- This is a single-user local MVP, not a hardened multi-user production deployment.
+- Cloud deployment and public/LAN exposure are out of scope.
 
-Stage 01 — AI Mastery System Architecture 1.0.0 is not complete. AUDIT-03.5 and AUDIT-04–06 remain open; GAP-031–039 require resolution and evidence. Do not start Stage 02 until Stage 01 passes its acceptance criteria and receives explicit approval.
+## Stack
 
-See the PCS repository's AMS continuity registers for the authoritative session state.
+Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose, vanilla HTML/CSS/JavaScript.
+
+## Next slices
+
+Automated tests and CI; authentication before expanding exposure; Knowledge Hub ingestion/search; Model Intelligence and server-side model gateway; agents and workflows with permission boundaries and human approval for consequential actions.
