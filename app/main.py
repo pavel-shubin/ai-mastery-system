@@ -7,7 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
 from .models import Course, Lesson, LessonProgress, LessonTranslation, Prompt
-from .academy_content import FOUNDATION_ADDITIONAL_LESSONS
+from .academy_content import (FOUNDATION_ADDITIONAL_LESSONS, STARTER_LESSON_TRANSLATIONS, COURSE_TRANSLATIONS, FOUNDATION_NEXT_LESSONS, MODERN_TOOLS_LESSONS)
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -58,21 +58,49 @@ def seed_academy(db: Session):
     db.commit()
     seed_additional_lessons(db)
 
-def seed_additional_lessons(db: Session):
-    """Idempotently append curated lessons and their RU/EN translations."""
-    course = db.query(Course).filter(Course.title == "AI Foundations").first()
-    if course is None:
-        return
-    for item in FOUNDATION_ADDITIONAL_LESSONS:
+def seed_lesson_translation(db: Session, lesson: Lesson, locale: str, title: str, content: str):
+    translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
+    if translation is None:
+        db.add(LessonTranslation(lesson_id=lesson.id, locale=locale, title=title, content=content))
+
+
+def seed_lesson_group(db: Session, course: Course, items: list[dict], start_order: int):
+    for offset, item in enumerate(items):
         lesson = db.query(Lesson).filter_by(course_id=course.id, title=item["title"]).first()
         if lesson is None:
-            lesson = Lesson(course_id=course.id, title=item["title"], content=item["content"], sort_order=4 + FOUNDATION_ADDITIONAL_LESSONS.index(item))
+            lesson = Lesson(course_id=course.id, title=item["title"], content=item["content"], sort_order=start_order + offset)
             db.add(lesson)
             db.flush()
-        for locale, title_key, content_key in (("en", "title", "content"), ("ru", "title_ru", "content_ru")):
-            translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
-            if translation is None:
-                db.add(LessonTranslation(lesson_id=lesson.id, locale=locale, title=item[title_key], content=item[content_key]))
+        seed_lesson_translation(db, lesson, "en", item["title"], item["content"])
+        seed_lesson_translation(db, lesson, "ru", item["title_ru"], item["content_ru"])
+
+
+def seed_additional_lessons(db: Session):
+    """Idempotently seed translations and the next bilingual curriculum slices."""
+    # Translate the original nine starter lessons without changing their source text.
+    for course_data in STARTER_COURSES:
+        course = db.query(Course).filter_by(title=course_data["title"]).first()
+        if course is None:
+            continue
+        for lesson_title, _ in course_data["lessons"]:
+            lesson = db.query(Lesson).filter_by(course_id=course.id, title=lesson_title).first()
+            translation_data = STARTER_LESSON_TRANSLATIONS.get(lesson_title)
+            if lesson is not None and translation_data:
+                seed_lesson_translation(db, lesson, "ru", translation_data[0], translation_data[1])
+
+    foundation = db.query(Course).filter_by(title="AI Foundations").first()
+    if foundation is not None:
+        seed_lesson_group(db, foundation, FOUNDATION_ADDITIONAL_LESSONS, 4)
+        seed_lesson_group(db, foundation, FOUNDATION_NEXT_LESSONS, 7)
+
+    modern = db.query(Course).filter_by(title="Modern AI Tools and Models").first()
+    if modern is None:
+        modern = Course(title="Modern AI Tools and Models",
+            description="Understand the modern AI tool ecosystem and select models for real tasks.",
+            level="Beginner", sort_order=2)
+        db.add(modern)
+        db.flush()
+    seed_lesson_group(db, modern, MODERN_TOOLS_LESSONS, 1)
     db.commit()
 
 @asynccontextmanager
@@ -119,7 +147,9 @@ def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"),
         for lesson in lessons:
             translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
             localized_lessons.append({"id": lesson.id, "title": translation.title if translation else lesson.title, "completed": db.query(LessonProgress).filter_by(lesson_id=lesson.id, completed=True).first() is not None})
-        result.append({"id": course.id, "title": course.title, "description": course.description,
+        localized_course = COURSE_TRANSLATIONS.get(course.title) if locale == "ru" else None
+        result.append({"id": course.id, "title": localized_course[0] if localized_course else course.title,
+            "description": localized_course[1] if localized_course else course.description,
             "level": course.level, "lesson_count": len(lessons), "completed_lessons": completed,
             "progress_percent": round(completed / len(lessons) * 100) if lessons else 0,
             "lessons": localized_lessons})
