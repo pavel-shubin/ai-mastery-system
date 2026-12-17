@@ -1996,4 +1996,59 @@ You can maintain a small tested library of reusable prompts and interaction work
 ## Критерии завершения
 Вы умеете поддерживать небольшую протестированную библиотеку промптов и процессов взаимодействия."""
 }
+,
+{
+"title":"Use examples, counterexamples, and reference outputs","title_ru":"Использование примеров, контрпримеров и эталонных результатов",
+"content":"""## Learning objectives
+Use examples to communicate patterns, boundaries and quality expectations when verbal instructions are not precise enough.
+
+## 1. Demonstrate the target
+Provide one or more representative input-output pairs. Explain which properties matter: structure, level of detail, tone, reasoning standard or formatting.
+
+## 2. Include negative examples
+Show what should not happen and explain why. Counterexamples are especially useful for ambiguous categories, edge cases and common failure modes.
+
+## 3. Avoid overfitting to examples
+Tell the assistant which features are essential and which are incidental. Ask it to apply the underlying rule to a new case rather than copying surface details.
+
+## 4. Test generalization
+Use examples that vary in length, wording and difficulty. Include a case that differs from the examples but should follow the same rule.
+
+## Practice
+Write a prompt with two positive examples and one counterexample. Test it on three new inputs and note whether the assistant learned the intended rule or merely copied the examples.
+
+## Knowledge check
+1. What information should accompany an example?
+2. Why are counterexamples useful?
+3. How can you test whether a model generalized the rule?
+
+## Completion criteria
+You can use examples to clarify requirements and test whether the assistant applies the intended pattern to unseen inputs.""",
+"content_ru":"""## Цели урока
+Научиться использовать примеры для передачи шаблонов, границ и требований к качеству, когда словесных инструкций недостаточно.
+
+## 1. Покажите целевой результат
+Приведите один или несколько типичных примеров «вход — результат». Объясните, какие свойства важны: структура, детализация, тон, стандарт рассуждений или форматирование.
+
+## 2. Добавьте отрицательные примеры
+Покажите, чего не должно происходить, и объясните почему. Контрпримеры особенно полезны для неоднозначных категорий, граничных случаев и типичных ошибок.
+
+## 3. Не допускайте подгонки под примеры
+Объясните ассистенту, какие свойства обязательны, а какие случайны. Попросите применить общий принцип к новому случаю, а не копировать внешние детали.
+
+## 4. Проверьте обобщение
+Используйте примеры разной длины, формулировки и сложности. Добавьте случай, который отличается от примеров, но должен подчиняться тому же правилу.
+
+## Практическое задание
+Составьте промпт с двумя положительными примерами и одним контрпримером. Проверьте его на трёх новых входных данных и отметьте, усвоил ли ассистент нужное правило или лишь скопировал примеры.
+
+## Проверка знаний
+1. Какая информация должна сопровождать пример?
+2. Чем полезны контрпримеры?
+3. Как проверить, что модель обобщила правило?
+
+## Критерии завершения
+Вы умеете использовать примеры для уточнения требований и проверять применение нужного шаблона к новым данным."""
+}
+
 ]
