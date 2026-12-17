@@ -55,3 +55,26 @@ class LessonTranslation(Base):
     locale: Mapped[str] = mapped_column(String(5), nullable=False)
     title: Mapped[str] = mapped_column(String(180), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class LessonVariant(Base):
+    """A separately authored version of an existing lesson (for example, advanced)."""
+    __tablename__ = "academy_lesson_variants"
+    __table_args__ = (UniqueConstraint("lesson_id", "version", "locale", name="uq_academy_lesson_variant"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("academy_lessons.id", ondelete="CASCADE"), index=True)
+    version: Mapped[str] = mapped_column(String(24), nullable=False)
+    locale: Mapped[str] = mapped_column(String(5), nullable=False)
+    title: Mapped[str] = mapped_column(String(180), nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class LessonVariantProgress(Base):
+    """Progress is isolated by lesson and lesson version."""
+    __tablename__ = "academy_lesson_variant_progress"
+    __table_args__ = (UniqueConstraint("lesson_id", "version", name="uq_academy_lesson_variant_progress"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    lesson_id: Mapped[int] = mapped_column(ForeignKey("academy_lessons.id", ondelete="CASCADE"), index=True)
+    version: Mapped[str] = mapped_column(String(24), nullable=False)
+    completed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
