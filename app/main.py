@@ -45,9 +45,124 @@ STARTER_COURSES = [
     }
 ]
 
+def build_advanced_lesson_content(title: str, base_content: str, locale: str) -> tuple[str, str]:
+    """Preserve the source lesson and add an applied advanced lab with explicit evidence."""
+    if locale == "ru":
+        return title + " — практикум продвинутого уровня", base_content + """
+
+## Практикум продвинутого уровня
+
+### Задача
+Примените изученную концепцию к реальной задаче из вашей работы или одного из проектов. Создайте проверяемый результат, который можно использовать повторно.
+
+### Порядок выполнения
+1. Опишите исходную задачу, целевого пользователя и ожидаемый результат.
+2. Зафиксируйте исходные данные, ограничения и допущения. Отделите подтверждённые сведения от предположений.
+3. Разбейте работу на этапы и укажите, где именно ИИ помогает, а где требуется человеческая проверка.
+4. Выполните задачу минимум двумя способами или с двумя вариантами инструкций.
+5. Сравните результаты по точности, полноте, воспроизводимости и затратам времени.
+6. Проверьте существенные утверждения и зафиксируйте обнаруженные ошибки.
+7. Улучшите решение и сохраните итоговый артефакт вместе с кратким описанием процесса.
+
+### Что должно получиться
+- краткое описание задачи и критериев успеха;
+- два варианта решения или результата;
+- таблица сравнения с аргументацией выбора;
+- итоговый проверенный артефакт;
+- список ограничений и случаев, когда подход применять не следует.
+
+### Критерии оценки
+Оцените результат по шкале 0–2 за каждый пункт: постановка задачи; корректность применения концепции; качество доказательств и проверки; полнота результата; воспроизводимость. Максимум — 10 баллов. Результат считается принятым при 8 баллах и выше, при этом за проверку фактов и соблюдение ограничений нельзя получать 0.
+
+### Типичные ошибки
+- считать уверенный ответ доказательством правильности;
+- не фиксировать исходные данные и допущения;
+- сравнивать варианты по стилю вместо измеримых критериев;
+- не проверять граничные случаи;
+- сохранять только ответ, но не процесс, который позволил его получить.
+
+### Проверка знаний
+1. Какой результат доказывает, что вы действительно освоили концепцию?
+2. Какие допущения могут повлиять на вывод?
+3. Как вы проверили корректность результата?
+4. В каких условиях выбранный подход перестанет работать?
+
+### Рефлексия
+Запишите, что вы изменили бы при повторном выполнении задачи и какой элемент процесса стоит превратить в повторно используемый шаблон.
+""".strip()
+    return title + " — advanced practice lab", base_content + """
+
+## Advanced practice lab
+
+### Challenge
+Apply the concept from this lesson to a real task from your work or one of your projects. Produce a verifiable result that can be reused.
+
+### Execution steps
+1. Define the task, target user, and expected outcome.
+2. Record source data, constraints, and assumptions. Separate verified facts from assumptions.
+3. Break the work into stages and identify where AI assists and where human review is required.
+4. Complete the task using at least two approaches or instruction variants.
+5. Compare the results for accuracy, completeness, reproducibility, and time cost.
+6. Verify consequential claims and document any errors found.
+7. Improve the solution and save the final artifact with a short record of the process.
+
+### Required deliverables
+- a concise task brief and success criteria;
+- two solution or output variants;
+- a comparison table with a reasoned selection;
+- a final verified artifact;
+- limitations and cases where the approach should not be used.
+
+### Assessment rubric
+Score each item from 0 to 2: task definition; correct application of the concept; evidence and verification quality; completeness; reproducibility. Maximum: 10 points. A passing result is 8 or more, and fact-checking and constraint compliance must not receive 0.
+
+### Common advanced-level mistakes
+- treating a confident answer as proof of correctness;
+- failing to record source data and assumptions;
+- comparing variants by style instead of measurable criteria;
+- ignoring edge cases;
+- saving only the answer, not the process that produced it.
+
+### Knowledge check
+1. What result demonstrates that you have mastered the concept?
+2. Which assumptions could change your conclusion?
+3. How did you verify the result?
+4. Under what conditions would the chosen approach stop working?
+
+### Reflection
+Record what you would change if you repeated the task and which part of the process should become a reusable template.
+""".strip()
+
+
+def seed_advanced_lesson_variants(db: Session):
+    """Create an additive advanced edition; never modify the original lesson or translation."""
+    lessons = db.query(Lesson).order_by(Lesson.course_id, Lesson.sort_order, Lesson.id).all()
+    for lesson in lessons:
+        for locale in ("en", "ru"):
+            exists = db.query(LessonVariant).filter_by(
+                lesson_id=lesson.id, version="advanced", locale=locale
+            ).first()
+            if exists is not None:
+                continue
+            translation = db.query(LessonTranslation).filter_by(
+                lesson_id=lesson.id, locale=locale
+            ).first()
+            base_title = translation.title if translation else lesson.title
+            base_content = translation.content if translation else lesson.content
+            variant_title, variant_content = build_advanced_lesson_content(
+                base_title, base_content, locale
+            )
+            db.add(LessonVariant(
+                lesson_id=lesson.id, version="advanced", locale=locale,
+                title=variant_title, content=variant_content
+            ))
+    db.commit()
+
+
 def seed_academy(db: Session):
     if db.query(Course).count():
         seed_additional_lessons(db)
+        seed_advanced_lesson_variants(db)
         return
     for course_order, item in enumerate(STARTER_COURSES, start=1):
         course = Course(title=item["title"], description=item["description"], level=item["level"], sort_order=course_order)
@@ -57,6 +172,7 @@ def seed_academy(db: Session):
             db.add(Lesson(course_id=course.id, title=title, content=content, sort_order=lesson_order))
     db.commit()
     seed_additional_lessons(db)
+    seed_advanced_lesson_variants(db)
 
 def seed_lesson_translation(db: Session, lesson: Lesson, locale: str, title: str, content: str):
     translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
