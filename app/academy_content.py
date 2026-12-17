@@ -1105,3 +1105,513 @@ AI-продукты могут поддерживать загрузку фай�
 Вы умеете выбирать подходящие функции AI-продукта, определять безопасные границы работы и проверять результаты использования инструментов.""",
     }
 ]
+
+
+# Expanded curriculum for the second AI Academy direction.
+# Product names are examples, not endorsements; availability and features change.
+MODERN_TOOLS_EXPANDED_LESSONS = [
+{
+"title":"AI tool categories and the product ecosystem","title_ru":"Категории AI-инструментов и экосистема продуктов",
+"content":"""## Learning objectives
+Map real work to AI tool categories, distinguish products from models, and identify when a specialized tool is useful.
+
+## 1. The main categories
+- **General assistants:** ChatGPT, Claude, Google Gemini, Microsoft Copilot. Useful for explanation, writing, analysis, planning and mixed tasks.
+- **Search and research:** Perplexity and research modes in general assistants. Useful for current sources, discovery and evidence gathering; citations still require checking.
+- **Knowledge and document work:** NotebookLM and document-grounded features in assistant products. Useful for question-answering over a bounded source collection.
+- **Coding:** GitHub Copilot, Cursor, Claude Code and OpenAI Codex. These work at different levels: inline completion, IDE assistance, repository tasks and agentic software changes.
+- **Images, design and video:** Midjourney, Adobe Firefly, image generation in ChatGPT/Gemini, Runway and Sora. Select by editing control, consistency, rights, output format and workflow.
+- **Audio and speech:** transcription, speech recognition, voice generation and audio editing products such as Whisper-based tools and ElevenLabs.
+- **Automation and orchestration:** n8n, Zapier and Make connect triggers, APIs, data transformations and AI steps.
+- **Local model runtimes:** Ollama, LM Studio and llama.cpp help run supported open-weight models on hardware you control.
+
+## 2. Model, product, interface, and workflow
+A model is the underlying learned system. A product packages one or more models with an interface, tools, data handling, limits and integrations. A workflow connects multiple steps and systems. These are different layers and should be evaluated separately.
+
+## 3. Build a capability map
+Describe the work before choosing a brand: input type, desired output, need for current information, need for execution, data sensitivity, quality threshold, budget and review requirements.
+
+## Practice
+Choose six recurring tasks. Assign each a category, one candidate product, the required capability, the data-risk level and a verification method.
+
+## Knowledge check
+1. How do model, product and workflow differ?
+2. Name four specialized categories beyond general chat.
+3. Why should a tool map begin with tasks rather than brands?
+
+## Completion criteria
+You can classify the ecosystem and explain why a selected category fits a specific task.""",
+"content_ru":"""## Цели урока
+Научиться сопоставлять реальные задачи с категориями AI-инструментов, отличать продукты от моделей и понимать, когда нужен специализированный инструмент.
+
+## 1. Основные категории
+- **Универсальные ассистенты:** ChatGPT, Claude, Google Gemini, Microsoft Copilot. Подходят для объяснений, текстов, анализа, планирования и смешанных задач.
+- **Поиск и исследования:** Perplexity и исследовательские режимы универсальных ассистентов. Помогают искать актуальные источники и собирать свидетельства; ссылки всё равно нужно проверять.
+- **Работа со знаниями и документами:** NotebookLM и функции работы с документами в ассистентах. Полезны для вопросов по ограниченному набору источников.
+- **Программирование:** GitHub Copilot, Cursor, Claude Code и OpenAI Codex. Они работают на разных уровнях: автодополнение, помощь в IDE, задачи на уровне репозитория и агентные изменения кода.
+- **Изображения, дизайн и видео:** Midjourney, Adobe Firefly, генерация изображений в ChatGPT/Gemini, Runway и Sora. Выбирайте по управляемости редактирования, согласованности, правам, формату и процессу работы.
+- **Аудио и речь:** распознавание и транскрибация речи, синтез голоса и обработка аудио, включая инструменты на основе Whisper и ElevenLabs.
+- **Автоматизация и оркестрация:** n8n, Zapier и Make связывают триггеры, API, преобразования данных и этапы с ИИ.
+- **Локальные среды моделей:** Ollama, LM Studio и llama.cpp позволяют запускать поддерживаемые модели с открытыми весами на контролируемом вами оборудовании.
+
+## 2. Модель, продукт, интерфейс и процесс
+Модель — обученная система, лежащая в основе решения. Продукт объединяет одну или несколько моделей с интерфейсом, инструментами, правилами обработки данных, ограничениями и интеграциями. Рабочий процесс связывает несколько этапов и систем. Это разные уровни, их нужно оценивать отдельно.
+
+## 3. Составьте карту возможностей
+Сначала опишите работу, а не бренд: тип входных данных, желаемый результат, необходимость актуальной информации и выполнения действий, чувствительность данных, требуемое качество, бюджет и проверка.
+
+## Практическое задание
+Выберите шесть повторяющихся задач. Для каждой укажите категорию, кандидатный продукт, требуемую возможность, риск данных и способ проверки.
+
+## Проверка знаний
+1. Чем отличаются модель, продукт и рабочий процесс?
+2. Назовите четыре специализированные категории помимо универсального чата.
+3. Почему карту инструментов следует начинать с задач, а не брендов?
+
+## Критерии завершения
+Вы умеете классифицировать экосистему и объяснять, почему выбранная категория подходит конкретной задаче."""
+},
+{
+"title":"Comparing general-purpose AI assistants","title_ru":"Сравнение универсальных AI-ассистентов",
+"content":"""## Learning objectives
+Compare assistants by observable task performance, ecosystem fit, controls and total cost rather than by reputation.
+
+## 1. Candidate families
+Commonly encountered assistant ecosystems include ChatGPT/OpenAI models, Anthropic Claude, Google Gemini, Microsoft Copilot and xAI Grok. DeepSeek, Mistral and open-weight Llama-family models may be accessed through their own products, third-party interfaces or local runtimes. Product access does not always expose every model or feature.
+
+## 2. Comparison dimensions
+Assess:
+- reasoning and multi-step reliability;
+- writing quality and instruction following;
+- coding and tool use;
+- language performance, including Russian and English;
+- image, audio, video and file support;
+- context capacity and retrieval behavior;
+- web search and source transparency;
+- integrations with your existing work;
+- privacy, retention, training and administrative controls;
+- latency, usage limits, availability and total cost.
+
+## 3. Do not confuse benchmark rank with task fit
+Benchmarks test selected tasks under particular conditions. Your own workflow may differ in language, context, tools and acceptable error rate. A model with a lower general score can be the better choice for a specific workflow.
+
+## 4. A fair comparison protocol
+Use the same prompt, source files, tool permissions and evaluation rubric. Run several representative cases, repeat unstable tests, blind the outputs where practical, and record failures as well as successes. Compare cost and time per accepted result.
+
+## Practice
+Build a comparison sheet for two assistants. Test one Russian explanation, one English summary, one structured extraction, one coding/debugging task and one task requiring current sources. Score correctness, completeness, clarity, citations, latency and cost.
+
+## Knowledge check
+1. Why is a single leaderboard insufficient?
+2. Which dimensions matter for a bilingual workflow?
+3. What makes a model comparison fair?
+
+## Completion criteria
+You can produce an evidence-based comparison and explain the limits of your conclusions.""",
+"content_ru":"""## Цели урока
+Научиться сравнивать ассистентов по фактическому качеству выполнения задач, совместимости с экосистемой, контролям и полной стоимости, а не по репутации.
+
+## 1. Семейства продуктов и моделей
+К распространённым экосистемам относятся ChatGPT и модели OpenAI, Anthropic Claude, Google Gemini, Microsoft Copilot и xAI Grok. DeepSeek, Mistral и семейство моделей Llama с открытыми весами доступны через собственные продукты, сторонние интерфейсы или локальные среды. Конкретный продукт не обязательно предоставляет доступ ко всем моделям и функциям разработчика.
+
+## 2. Критерии сравнения
+Оценивайте:
+- качество рассуждений и надёжность многошаговых задач;
+- качество текста и следование инструкциям;
+- программирование и использование инструментов;
+- качество на русском и английском языках;
+- поддержку изображений, аудио, видео и файлов;
+- размер контекста и поведение при извлечении информации;
+- веб-поиск и прозрачность источников;
+- интеграции с вашей рабочей средой;
+- приватность, хранение данных, использование для обучения и административные настройки;
+- задержку, лимиты, доступность и полную стоимость.
+
+## 3. Не путайте место в бенчмарке с пригодностью
+Бенчмарки проверяют выбранные задачи в определённых условиях. Ваш процесс может отличаться языком, контекстом, инструментами и допустимым уровнем ошибок. Модель с более низким общим рейтингом может лучше подходить конкретному процессу.
+
+## 4. Протокол честного сравнения
+Используйте одинаковые запросы, исходные файлы, разрешения инструментов и шкалу оценки. Проведите несколько типичных тестов, повторите нестабильные проверки, по возможности оценивайте ответы вслепую и фиксируйте не только успехи, но и ошибки. Сравнивайте стоимость и время на один принятый результат.
+
+## Практическое задание
+Создайте таблицу сравнения двух ассистентов. Проверьте объяснение на русском, резюме на английском, извлечение структурированных данных, задачу программирования/отладки и задачу с актуальными источниками. Оцените точность, полноту, ясность, ссылки, задержку и стоимость.
+
+## Проверка знаний
+1. Почему одного рейтинга недостаточно?
+2. Какие критерии важны для двуязычного процесса?
+3. Что делает сравнение моделей честным?
+
+## Критерии завершения
+Вы умеете проводить сравнение на основе свидетельств и объяснять ограничения своих выводов."""
+},
+{
+"title":"AI search, research, and source-grounded knowledge tools","title_ru":"AI-поиск, исследования и инструменты работы с источниками",
+"content":"""## Learning objectives
+Choose between web research, source-grounded document analysis and general model knowledge; verify citations and preserve evidence.
+
+## 1. Three different jobs
+- **Web discovery:** find current pages, primary sources, documentation and competing viewpoints.
+- **Corpus-grounded analysis:** answer questions using a defined collection of files, such as NotebookLM notebooks or document projects in an assistant.
+- **Synthesis:** compare evidence, identify disagreement, explain uncertainty and produce a traceable conclusion.
+
+A tool may combine these jobs, but the evidence chain should remain visible.
+
+## 2. A reliable research workflow
+1. Turn the question into subquestions.
+2. Define source quality and date requirements.
+3. Search for primary sources first: official documentation, research papers, standards and original datasets.
+4. Capture exact source links and relevant passages.
+5. Separate source statements from model interpretation.
+6. Check dates, definitions, contradictory evidence and missing perspectives.
+7. Write a conclusion with confidence and unresolved questions.
+
+## 3. Citation checks
+Open citations rather than trusting their appearance. Confirm that the page exists, supports the adjacent claim, is current enough and has not been misrepresented. A citation list is not proof that every sentence is sourced.
+
+## Practice
+Research one feature of an AI product using at least two primary sources and one independent source. Create a claim-evidence table with source date, exact supporting passage, confidence and open questions.
+
+## Knowledge check
+1. When should you use a document-grounded tool instead of open web search?
+2. What must be checked in an AI-generated citation?
+3. How should conflicting sources be handled?
+
+## Completion criteria
+You can conduct a source-grounded mini-research task and produce a traceable, qualified conclusion.""",
+"content_ru":"""## Цели урока
+Научиться выбирать между веб-исследованием, анализом документов по заданным источникам и общими знаниями модели; проверять цитаты и сохранять доказательную базу.
+
+## 1. Три разные задачи
+- **Поиск в интернете:** найти актуальные страницы, первоисточники, документацию и конкурирующие точки зрения.
+- **Анализ заданного корпуса:** отвечать по определённой коллекции файлов, например в NotebookLM или проекте документов AI-ассистента.
+- **Синтез:** сопоставить свидетельства, выявить разногласия, объяснить неопределённость и подготовить проверяемый вывод.
+
+Один инструмент может объединять эти функции, но цепочка доказательств должна оставаться видимой.
+
+## 2. Надёжный процесс исследования
+1. Разбейте вопрос на подзадачи.
+2. Определите требования к качеству и дате источников.
+3. Сначала ищите первоисточники: официальную документацию, научные статьи, стандарты и исходные наборы данных.
+4. Сохраняйте точные ссылки и важные фрагменты.
+5. Отделяйте утверждения источника от интерпретации модели.
+6. Проверяйте даты, определения, противоречивые свидетельства и отсутствующие точки зрения.
+7. Формулируйте вывод с уровнем уверенности и нерешёнными вопросами.
+
+## 3. Проверка цитат
+Открывайте ссылки, а не доверяйте их внешнему виду. Убедитесь, что страница существует, подтверждает именно соседнее утверждение, достаточно актуальна и не искажена пересказом. Список ссылок не доказывает, что каждое предложение основано на источниках.
+
+## Практическое задание
+Исследуйте одну функцию AI-продукта, используя не менее двух первичных и одного независимого источника. Создайте таблицу «утверждение — свидетельство» с датой источника, подтверждающим фрагментом, уверенностью и открытыми вопросами.
+
+## Проверка знаний
+1. Когда инструмент анализа документов предпочтительнее открытого веб-поиска?
+2. Что необходимо проверить в цитате, созданной ИИ?
+3. Как работать с противоречащими друг другу источниками?
+
+## Критерии завершения
+Вы умеете провести небольшое исследование по источникам и подготовить проверяемый вывод с оговорками."""
+},
+{
+"title":"AI coding products and development environments","title_ru":"AI-инструменты для программирования и среды разработки",
+"content":"""## Learning objectives
+Understand the different levels of AI coding assistance and select a workflow that preserves engineering control.
+
+## 1. Product types
+- **Inline completion:** predicts code while you type, as in GitHub Copilot.
+- **AI-enabled IDEs:** provide repository context, chat, edits and navigation, as in Cursor and similar editors.
+- **Coding agents:** can inspect a repository, plan changes, edit multiple files and run commands within granted permissions; examples include Claude Code and OpenAI Codex.
+- **Cloud development agents:** work in managed environments or pull-request workflows; evaluate isolation, review and permission boundaries.
+- **Local coding models:** may support offline or controlled environments, but require suitable hardware and setup.
+
+## 2. Match autonomy to risk
+Use completion for small edits, IDE assistance for bounded changes, and agents for well-specified multi-file tasks with tests and review. Never equate an agent's claim with a verified build. Keep secrets out of prompts and repositories.
+
+## 3. A safe AI-assisted development loop
+1. Inspect repository structure and current state.
+2. State requirements, constraints and acceptance criteria.
+3. Ask for a plan before broad changes.
+4. Make a small, reviewable change.
+5. Run formatter, static checks and tests.
+6. Inspect the diff and security-sensitive paths.
+7. Commit on a feature branch; protect the main branch.
+
+## 4. Evaluate coding tools
+Test on a disposable branch or sample repository. Measure accepted changes, defect rate, test quality, review time, context handling, tool permissions and cost. Check whether the tool can explain and reproduce its changes.
+
+## Practice
+Give a coding assistant a small bug in a sample project. Require a plan, minimal patch, tests, explanation and diff summary. Review and run everything yourself.
+
+## Knowledge check
+1. How does an IDE assistant differ from a coding agent?
+2. Why must agent output be tested?
+3. What controls are important before granting repository access?
+
+## Completion criteria
+You can choose an appropriate coding-assistance level and supervise a verifiable development loop.""",
+"content_ru":"""## Цели урока
+Разобраться в уровнях AI-помощи при программировании и выбрать процесс, сохраняющий инженерный контроль.
+
+## 1. Типы продуктов
+- **Автодополнение:** предлагает код по мере ввода, например GitHub Copilot.
+- **IDE с AI-функциями:** учитывают контекст репозитория, предоставляют чат, редактирование и навигацию; пример — Cursor и аналогичные редакторы.
+- **Агенты программирования:** могут изучать репозиторий, планировать изменения, редактировать несколько файлов и выполнять команды в пределах выданных разрешений; примеры — Claude Code и OpenAI Codex.
+- **Облачные агенты разработки:** работают в управляемых средах или процессах pull request; важно оценивать изоляцию, проверку и границы разрешений.
+- **Локальные модели для кода:** могут поддерживать автономную или контролируемую среду, но требуют подходящего оборудования и настройки.
+
+## 2. Соотносите автономность с риском
+Используйте автодополнение для небольших правок, IDE-помощника для ограниченных изменений, а агента — для чётко описанных многофайловых задач с тестами и проверкой. Заявление агента не означает, что сборка прошла успешно. Не передавайте секреты в промпты и репозитории.
+
+## 3. Безопасный цикл AI-assisted разработки
+1. Изучите структуру репозитория и его текущее состояние.
+2. Сформулируйте требования, ограничения и критерии приёмки.
+3. Попросите план до масштабных изменений.
+4. Внесите небольшое изменение, которое легко проверить.
+5. Запустите форматтер, статические проверки и тесты.
+6. Изучите diff и участки, важные для безопасности.
+7. Создавайте коммиты в отдельной ветке; защищайте main.
+
+## 4. Оценивайте инструменты программирования
+Проверяйте их в тестовой ветке или учебном репозитории. Измеряйте долю принятых изменений, частоту дефектов, качество тестов, время ревью, работу с контекстом, разрешения и стоимость. Проверьте, может ли инструмент объяснить и воспроизвести свои изменения.
+
+## Практическое задание
+Поручите AI-помощнику исправить небольшую ошибку в учебном проекте. Потребуйте план, минимальный патч, тесты, объяснение и сводку diff. Самостоятельно проверьте и запустите всё.
+
+## Проверка знаний
+1. Чем AI-помощник в IDE отличается от агента программирования?
+2. Почему результат агента нужно тестировать?
+3. Какие ограничения важны перед выдачей доступа к репозиторию?
+
+## Критерии завершения
+Вы умеете выбирать подходящий уровень AI-помощи и контролировать проверяемый цикл разработки."""
+},
+{
+"title":"Image, video, audio, and multimodal AI products","title_ru":"AI-продукты для изображений, видео, аудио и мультимодальных задач",
+"content":"""## Learning objectives
+Select multimodal tools based on input/output modality, controllability, consistency, rights and production needs.
+
+## 1. Image generation and editing
+Products such as Midjourney, Adobe Firefly and image features in ChatGPT or Gemini differ in aesthetics, prompt adherence, editing, reference-image control, typography, licensing terms and integration with design workflows. Test the exact output type you need.
+
+## 2. Video generation
+Products such as Runway and Sora target different combinations of text-to-video, image-to-video, editing and creative control. Evaluate motion consistency, shot continuity, character identity, duration, resolution, watermarking, commercial terms and iteration cost.
+
+## 3. Audio and voice
+Separate speech-to-text, text-to-speech, voice cloning, speaker diarization, translation and sound generation. Tools such as Whisper-based transcription and ElevenLabs voice products illustrate different parts of this landscape. Voice cloning requires explicit rights and consent.
+
+## 4. Multimodal understanding
+Some assistants can analyze images, PDFs, audio or video; others specialize in generating them. Check supported formats, file limits, extraction quality and whether the model can cite or point to the relevant segment.
+
+## Practice
+Choose a communication deliverable (for example, a short narrated explainer). Design a pipeline: script, visual assets, voice, editing, captions, rights review and final quality check. Identify which steps require human review.
+
+## Knowledge check
+1. Why is image generation different from image understanding?
+2. Name three dimensions for evaluating video output.
+3. What consent issue arises with voice cloning?
+
+## Completion criteria
+You can design a multimodal workflow and evaluate its output beyond surface appearance.""",
+"content_ru":"""## Цели урока
+Научиться выбирать мультимодальные инструменты по типам входных и выходных данных, управляемости, согласованности, правам и требованиям производства.
+
+## 1. Генерация и редактирование изображений
+Midjourney, Adobe Firefly и функции генерации изображений в ChatGPT или Gemini различаются эстетикой, следованием запросу, редактированием, управлением референсами, работой с типографикой, условиями лицензирования и интеграцией в дизайн-процесс. Проверяйте именно тот тип результата, который вам нужен.
+
+## 2. Генерация видео
+Runway и Sora предлагают разные сочетания генерации видео по тексту или изображению, редактирования и творческого контроля. Оценивайте согласованность движения, непрерывность кадров, идентичность персонажей, длительность, разрешение, водяные знаки, коммерческие условия и стоимость итераций.
+
+## 3. Аудио и голос
+Разделяйте преобразование речи в текст, синтез речи, клонирование голоса, разделение говорящих, перевод и генерацию звука. Инструменты транскрибации на основе Whisper и голосовые продукты ElevenLabs иллюстрируют разные части этой области. Клонирование голоса требует явных прав и согласия.
+
+## 4. Мультимодальное понимание
+Некоторые ассистенты анализируют изображения, PDF, аудио или видео; другие специализируются на их генерации. Проверяйте поддерживаемые форматы, ограничения файлов, качество извлечения и возможность сослаться на соответствующий фрагмент.
+
+## Практическое задание
+Выберите коммуникационный материал, например короткое видео с дикторским текстом. Спроектируйте процесс: сценарий, визуальные материалы, голос, монтаж, субтитры, проверка прав и контроль качества. Определите этапы, требующие участия человека.
+
+## Проверка знаний
+1. Чем генерация изображения отличается от анализа изображения?
+2. Назовите три критерия оценки видео.
+3. Какой вопрос согласия возникает при клонировании голоса?
+
+## Критерии завершения
+Вы умеете проектировать мультимодальный процесс и оценивать результат не только по внешнему виду."""
+},
+{
+"title":"AI automation platforms, agents, and integrations","title_ru":"Платформы AI-автоматизации, агенты и интеграции",
+"content":"""## Learning objectives
+Distinguish deterministic automation from model-driven agent behavior and design permission-aware workflows.
+
+## 1. Automation versus agent
+A conventional workflow follows explicit triggers, conditions and actions. An AI step interprets or generates content within that workflow. An agent may choose tools or next steps dynamically. More autonomy creates more uncertainty and requires stronger controls.
+
+## 2. Platform examples
+n8n, Zapier and Make provide visual workflow automation and integrations. Agent frameworks and product-native agents can add planning, tool selection and multi-step execution. Evaluate hosting model, supported connectors, retry behavior, logs, versioning and credential management.
+
+## 3. Design a bounded workflow
+Define trigger, inputs, allowed actions, prohibited actions, expected outputs, error paths, retry limits, logging, human approval points and rollback. Use deterministic code for exact transformations and reserve model calls for tasks that benefit from interpretation or generation.
+
+## 4. Human approval and least privilege
+Start read-only. Grant only the permissions needed. Require confirmation before sending messages, publishing, spending money, deleting data or changing access. Protect credentials and audit what the system did.
+
+## Practice
+Design an automation that summarizes new project issues. It may read issues and draft a summary, but must not assign people, close issues or publish externally. Specify failure handling and approval.
+
+## Knowledge check
+1. What makes an agent different from a fixed workflow?
+2. Why should external actions have approval gates?
+3. Which steps should remain deterministic?
+
+## Completion criteria
+You can design a small automation with explicit boundaries, observability and human control.""",
+"content_ru":"""## Цели урока
+Научиться отличать детерминированную автоматизацию от поведения агента на основе модели и проектировать процессы с учётом разрешений.
+
+## 1. Автоматизация и агент
+Обычный процесс следует явно заданным триггерам, условиям и действиям. AI-этап интерпретирует или генерирует содержимое внутри этого процесса. Агент может динамически выбирать инструменты и следующие шаги. Чем выше автономность, тем больше неопределённость и тем строже должны быть ограничения.
+
+## 2. Примеры платформ
+n8n, Zapier и Make предоставляют визуальную автоматизацию и интеграции. Агентные фреймворки и встроенные агенты продуктов добавляют планирование, выбор инструментов и многошаговое выполнение. Оценивайте модель размещения, коннекторы, поведение при повторах, журналы, версионирование и управление учётными данными.
+
+## 3. Проектируйте ограниченный процесс
+Определите триггер, входные данные, разрешённые и запрещённые действия, ожидаемые результаты, обработку ошибок, лимиты повторов, журналирование, точки подтверждения человеком и откат. Для точных преобразований используйте детерминированный код, а вызовы модели оставляйте для задач, где полезна интерпретация или генерация.
+
+## 4. Подтверждение человеком и минимальные права
+Начинайте с доступа только на чтение. Выдавайте лишь необходимые разрешения. Требуйте подтверждения перед отправкой сообщений, публикацией, расходованием средств, удалением данных или изменением доступа. Защищайте учётные данные и проверяйте журнал действий.
+
+## Практическое задание
+Спроектируйте автоматизацию, которая суммирует новые задачи проекта. Она может читать задачи и готовить сводку, но не должна назначать исполнителей, закрывать задачи или публиковать результат вовне. Опишите обработку ошибок и подтверждение.
+
+## Проверка знаний
+1. Чем агент отличается от фиксированного процесса?
+2. Почему внешние действия должны требовать подтверждения?
+3. Какие этапы лучше оставить детерминированными?
+
+## Критерии завершения
+Вы умеете проектировать небольшую автоматизацию с явными границами, наблюдаемостью и контролем человека."""
+},
+{
+"title":"A practical model evaluation and selection framework","title_ru":"Практическая система оценки и выбора моделей",
+"content":"""## Learning objectives
+Build a repeatable evaluation set and choose a model using quality, risk, latency and cost evidence.
+
+## 1. Define success before testing
+Write acceptance criteria for the task: required fields, factual accuracy, format validity, allowed omissions, language quality, safety constraints and acceptable error rate. Create examples that reflect real inputs, including difficult cases.
+
+## 2. Use a weighted scorecard
+A useful scorecard may include correctness, completeness, instruction following, robustness, evidence quality, privacy fit, latency and cost. Set weights based on the consequence of failure; do not use a universal weighting.
+
+## 3. Measure the whole workflow
+Include retries, human review, tool calls and rejected outputs. Cost per token is not the same as cost per accepted deliverable. Record version, date, prompt, settings and model identifier so the comparison can be repeated.
+
+## 4. Decide with a routing strategy
+A system may use a small fast model for routine classification, a stronger model for difficult reasoning, and a specialized tool for search, transcription or code execution. Routing adds complexity; monitor whether it actually improves outcomes.
+
+## Practice
+Create ten test cases for one recurring task. Compare two models and one non-model baseline if possible. Document scores, failures, latency, cost and a decision with explicit trade-offs.
+
+## Knowledge check
+1. Why should test cases include edge cases?
+2. What is cost per accepted deliverable?
+3. When is model routing useful?
+
+## Completion criteria
+You can maintain a small evaluation set and make a reproducible model-selection decision.""",
+"content_ru":"""## Цели урока
+Научиться создавать повторяемый набор тестов и выбирать модель на основании качества, риска, задержки и стоимости.
+
+## 1. Определите успех до тестирования
+Запишите критерии приёмки задачи: обязательные поля, фактическая точность, валидность формата, допустимые пропуски, качество языка, ограничения безопасности и приемлемая частота ошибок. Подготовьте примеры, отражающие реальные входные данные, включая сложные случаи.
+
+## 2. Используйте взвешенную шкалу
+В неё могут входить точность, полнота, следование инструкциям, устойчивость, качество доказательств, соответствие требованиям приватности, задержка и стоимость. Веса определяйте последствиями ошибки; универсальной шкалы не существует.
+
+## 3. Измеряйте весь процесс
+Учитывайте повторные попытки, проверку человеком, вызовы инструментов и отклонённые результаты. Цена токена не равна стоимости принятого результата. Записывайте версию, дату, промпт, настройки и идентификатор модели, чтобы повторить сравнение.
+
+## 4. Принимайте решение о маршрутизации
+Система может использовать быструю небольшую модель для типовой классификации, более мощную — для сложных рассуждений, а специализированный инструмент — для поиска, транскрибации или выполнения кода. Маршрутизация усложняет систему; проверяйте, улучшает ли она результат на практике.
+
+## Практическое задание
+Создайте десять тестовых примеров для одной повторяющейся задачи. По возможности сравните две модели и один вариант без модели. Зафиксируйте оценки, ошибки, задержку, стоимость и решение с явными компромиссами.
+
+## Проверка знаний
+1. Почему тестовый набор должен включать граничные случаи?
+2. Что означает стоимость одного принятого результата?
+3. Когда полезна маршрутизация между моделями?
+
+## Критерии завершения
+Вы умеете поддерживать небольшой набор оценочных тестов и принимать воспроизводимое решение о выборе модели."""
+},
+{
+"title":"Choosing tools for real-world scenarios: capstone","title_ru":"Выбор инструментов для реальных сценариев: итоговый проект",
+"content":"""## Learning objectives
+Translate a real task into a tool stack, compare alternatives and defend the design with a working evaluation plan.
+
+## 1. Scenario A: learn a new technical topic
+Use a general assistant for explanations, web research for current primary sources, and a source-grounded notebook for a curated reading set. Verify claims against the original material.
+
+## 2. Scenario B: build a software feature
+Use a general model to clarify requirements and architecture, a coding IDE or agent for bounded implementation, Git for change control, and tests plus human review for acceptance. Keep credentials and production access restricted.
+
+## 3. Scenario C: create a media deliverable
+Use a writing assistant for the script, image/video/audio tools for assets, and a conventional editor for final assembly. Review factual accuracy, rights, identity consistency, accessibility and quality.
+
+## 4. Scenario D: automate a recurring office process
+Use deterministic automation for routing and validation, a model for classification or drafting, and human approval for external or consequential actions. Log failures and provide a manual fallback.
+
+## 5. Final selection template
+For each tool, record: task, product and model, capability, input/output, data classification, permissions, cost, limits, failure mode, verification method and fallback. Prefer the smallest stack that meets the acceptance criteria.
+
+## Capstone project
+Choose one scenario relevant to your work. Produce:
+1. a one-page requirement and risk brief;
+2. a shortlist of at least two candidate products or approaches;
+3. a comparison using representative test cases;
+4. a proposed tool stack and workflow diagram in text;
+5. a privacy and permission review;
+6. measurable acceptance criteria and a fallback plan.
+
+## Knowledge check
+1. Why should a workflow include a fallback?
+2. What does the smallest-sufficient-stack principle prevent?
+3. Which parts of a high-impact workflow require human review?
+
+## Completion criteria
+You can independently select, compare and combine AI products for a real task, and justify the design with evidence, controls and measurable acceptance criteria.""",
+"content_ru":"""## Цели урока
+Преобразовать реальную задачу в набор инструментов, сравнить альтернативы и обосновать архитектуру планом практической оценки.
+
+## 1. Сценарий A: изучение новой технической темы
+Используйте универсального ассистента для объяснений, веб-исследование — для поиска актуальных первоисточников, а блокнот с привязкой к источникам — для работы с отобранными материалами. Проверяйте утверждения по оригинальным источникам.
+
+## 2. Сценарий B: разработка программной функции
+Используйте универсальную модель для уточнения требований и архитектуры, IDE с AI или агента — для ограниченной реализации, Git — для контроля изменений, тесты и проверку человеком — для приёмки. Ограничивайте доступ к секретам и production-среде.
+
+## 3. Сценарий C: создание медиаматериала
+Используйте текстового ассистента для сценария, инструменты изображений/видео/аудио для материалов, а обычный редактор — для финальной сборки. Проверьте фактическую точность, права, согласованность персонажей, доступность и качество.
+
+## 4. Сценарий D: автоматизация повторяющегося офисного процесса
+Используйте детерминированную автоматизацию для маршрутизации и валидации, модель — для классификации или подготовки черновика, а подтверждение человеком — для внешних или значимых действий. Ведите журнал ошибок и предусмотрите ручной резервный процесс.
+
+## 5. Шаблон выбора
+Для каждого инструмента зафиксируйте: задачу, продукт и модель, возможность, вход и выход, классификацию данных, разрешения, стоимость, ограничения, тип отказа, проверку и запасной вариант. Предпочитайте минимальный набор инструментов, удовлетворяющий критериям приёмки.
+
+## Итоговый проект
+Выберите сценарий, связанный с вашей работой. Подготовьте:
+1. одностраничное описание требований и рисков;
+2. список не менее двух продуктов или подходов-кандидатов;
+3. сравнение на типичных тестовых примерах;
+4. предлагаемый набор инструментов и текстовую схему процесса;
+5. проверку приватности и разрешений;
+6. измеримые критерии приёмки и резервный план.
+
+## Проверка знаний
+1. Почему процесс должен предусматривать запасной вариант?
+2. От чего защищает принцип минимально достаточного набора инструментов?
+3. Какие части процесса с серьёзными последствиями требуют проверки человеком?
+
+## Критерии завершения
+Вы умеете самостоятельно выбирать, сравнивать и объединять AI-продукты для реальной задачи и обосновывать решение свидетельствами, контролями и измеримыми критериями приёмки."""
+}
+]
