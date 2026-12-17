@@ -23,13 +23,13 @@ Stop with `docker compose down`. PostgreSQL data persists in the Docker volume `
 - PostgreSQL persistence and Docker Compose startup with database health dependency.
 - Host binding to localhost; PostgreSQL has no published host port.
 
-The starter AI Academy curriculum contains three beginner courses: AI Foundations; Working Effectively with AI; and Building Your Personal AI Workflow. AI Foundations is being expanded incrementally; it currently includes three additional bilingual lessons on context management, answer verification, and responsible AI use. Lesson additions are seeded idempotently on startup, so existing course data and progress are preserved. Localized lesson text is stored in a dedicated PostgreSQL table.
+The AI Academy curriculum now contains four courses: AI Foundations; Modern AI Tools and Models; Working Effectively with AI; and Building Your Personal AI Workflow. AI Foundations contains nine lessons, including six bilingual additions covering context management, answer verification, responsible AI, core AI learning paradigms, training versus inference, and system evaluation. Modern AI Tools and Models begins with three bilingual lessons covering the AI tool landscape, model selection, and product features/integrations. All nine original starter lessons now have Russian translations; English remains the source text for those lessons. Course names and descriptions are localized as well. Lesson additions and translations are seeded idempotently on startup, preserving existing lesson progress. Localized lesson text is stored in a dedicated PostgreSQL table.
 
 ## API
 
 - `GET /api/v1/health`
 - `GET /api/v1/dashboard`
-- `GET /api/v1/academy/courses?locale=en|ru`
+- `GET /api/v1/academy/courses?locale=en|ru` (localized course and lesson titles/descriptions)
 - `GET /api/v1/academy/lessons/{id}?locale=en|ru`
 - `GET /api/v1/academy/lessons/{lesson_id}`
 - `PATCH /api/v1/academy/lessons/{lesson_id}/progress?completed=true|false`
@@ -58,6 +58,6 @@ Names and order are preserved. Modules not yet implemented are shown as planned.
 
 Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose, vanilla HTML/CSS/JavaScript.
 
-## Next slices
+## Academy content status\n\n- AI Foundations: 9 lessons; all available in English and Russian.\n- Modern AI Tools and Models: 3 lessons; English and Russian.\n- The remaining two starter courses retain their original nine English lessons and now include Russian translations.\n- Progress records remain attached to lesson IDs; adding translations does not reset progress.\n\n## Next slices
 
 Knowledge Hub: personal notes and documents, categories/tags, search and persistent storage. Automated tests and CI; authentication before expanding exposure; Model Intelligence and server-side model gateway; agents and workflows with permission boundaries and human approval for consequential actions.
