@@ -1,12 +1,12 @@
 # AI Mastery System (AMS)
 
 **Product:** Personal AI learning, knowledge, research, engineering, agent and automation platform.  
-**Current release:** MVP bootstrap 0.1.0  
+**Current release:** MVP bootstrap 0.2.0  
 **Deployment:** Local-first, Docker Compose, localhost-only.
 
 ## Start locally
 
-1. Install Docker Desktop for Mac.
+1. Install Docker Desktop.
 2. Copy `.env.example` to `.env`.
 3. Change the example PostgreSQL password in `.env` and keep the DATABASE_URL password in sync.
 4. Run `docker compose up --build -d`.
@@ -17,15 +17,21 @@ Stop with `docker compose down`. PostgreSQL data persists in the Docker volume `
 ## MVP capabilities
 
 - Dashboard and navigation for all ten approved modules.
-- Prompt Lab: create, list, edit and delete prompts.
+- **AI Academy:** starter curriculum, course catalogue, lesson reader and persisted lesson-completion progress.
+- **Prompt Lab:** create, list, edit and delete reusable prompts.
 - FastAPI REST API under `/api/v1` and interactive docs at `/docs`.
 - PostgreSQL persistence and Docker Compose startup with database health dependency.
 - Host binding to localhost; PostgreSQL has no published host port.
+
+The starter AI Academy curriculum contains three beginner courses: AI Foundations; Working Effectively with AI; and Building Your Personal AI Workflow. Courses and lessons are seeded automatically on first startup when the Academy course table is empty. Lesson completion is stored in PostgreSQL.
 
 ## API
 
 - `GET /api/v1/health`
 - `GET /api/v1/dashboard`
+- `GET /api/v1/academy/courses`
+- `GET /api/v1/academy/lessons/{lesson_id}`
+- `PATCH /api/v1/academy/lessons/{lesson_id}/progress?completed=true|false`
 - `GET /api/v1/prompts`
 - `POST /api/v1/prompts`
 - `PATCH /api/v1/prompts/{id}`
@@ -33,7 +39,7 @@ Stop with `docker compose down`. PostgreSQL data persists in the Docker volume `
 
 ## Approved architecture
 
-Six layers, in order: Experience Layer; Application Layer; AI Integration Layer; Agent & Workflow Layer; Knowledge & Data Layer; Infrastructure & Operations Layer.
+Six layers, in order: Experience; Application; AI Integration; Agent & Workflow; Knowledge & Data; Infrastructure & Operations.
 
 Ten modules, in order: AI Academy; Prompt Lab; Knowledge Hub; Model Intelligence; Development Studio; Agent Lab; Automation Center; Research Lab; Engineering Framework; AI Radar.
 
@@ -53,4 +59,4 @@ Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose, vanilla HTML/
 
 ## Next slices
 
-Automated tests and CI; authentication before expanding exposure; Knowledge Hub ingestion/search; Model Intelligence and server-side model gateway; agents and workflows with permission boundaries and human approval for consequential actions.
+Knowledge Hub: personal notes and documents, categories/tags, search and persistent storage. Automated tests and CI; authentication before expanding exposure; Model Intelligence and server-side model gateway; agents and workflows with permission boundaries and human approval for consequential actions.
