@@ -82,3 +82,35 @@ The current MVP physically stores prompts, courses, lessons, translations, lesso
 ### M1 Academy schema source
 
 The detailed Academy 1.0 proposal identifies Curriculum, LearningTrack, Course/Translation, LearningModule, Lesson/Translation, Exercise/Translation, Assessment/Question/Translation, UserLearningProgress, ExerciseSubmission, AssessmentAttempt, Skill/UserSkill, LearningRecommendation, MentorConversation and MentorMessage. See [AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md). The current MVP implements only a subset of these entities.
+
+
+## 7. Current physical MVP schema — verified from app/models.py
+
+The following table inventory is verified against the canonical main branch's SQLAlchemy models. It describes the delivered MVP, not the full target Academy/AMS data model.
+
+| Physical table | SQLAlchemy model | Owner | Key fields / constraints | Relationships and behavior |
+|---|---|---|---|---|
+| prompts | Prompt | M2 Prompt Lab | id PK; title VARCHAR(160); content TEXT; category VARCHAR(80); created_at; updated_at | No foreign keys. Prompt CRUD endpoints are implemented and API-tested. |
+| academy_courses | Course | M1 AI Academy | id PK; title VARCHAR(180); description TEXT; level VARCHAR(40); sort_order | Parent of academy_lessons via FK. |
+| academy_lessons | Lesson | M1 AI Academy | id PK; course_id FK; title VARCHAR(180); content TEXT; sort_order | FK academy_courses.id ON DELETE CASCADE. |
+| academy_lesson_progress | LessonProgress | M1 AI Academy | id PK; lesson_id FK; completed; completed_at; UNIQUE(lesson_id) | Single-user progress record; FK academy_lessons.id ON DELETE CASCADE. No user_id/tenant_id. |
+| academy_lesson_translations | LessonTranslation | M1 AI Academy | id PK; lesson_id FK; locale VARCHAR(5); title; content; UNIQUE(lesson_id, locale) | One localized content record per lesson/locale; FK cascade delete. |
+| academy_lesson_variants | LessonVariant | M1 AI Academy | id PK; lesson_id FK; version VARCHAR(24); locale VARCHAR(5); title; content; UNIQUE(lesson_id, version, locale) | Separately authored lesson version per locale; FK cascade delete. |
+| academy_lesson_variant_progress | LessonVariantProgress | M1 AI Academy | id PK; lesson_id FK; version VARCHAR(24); completed; completed_at; UNIQUE(lesson_id, version) | Progress isolated by lesson/version, not by locale or user; FK cascade delete. |
+
+### Physical schema findings
+
+1. The current MVP is single-user. Progress tables do not include user_id or tenant_id; do not expose the application as multi-user without a schema and authorization migration.
+2. Base lesson progress is unique by lesson_id. Advanced/variant progress is unique by lesson_id + version. API smoke tests verify base and advanced progress are independent.
+3. Variant content is unique by lesson_id + version + locale, while progress is shared across locales for the same lesson/version. This is a deliberate current schema property; confirm whether future Academy 1.0 should preserve it.
+4. Course/lesson deletion cascades to dependent lessons/translations/variants/progress.
+5. No object-storage, vector-index, identity, audit, workflow, exercise, assessment, skill or Mentor tables are present in the current MVP models.
+6. The database engine is configured through DATABASE_URL; Docker Compose provides PostgreSQL 16 on a private network. The local default URL in database.py is development-only.
+
+### Migration implications
+
+- Multi-user support requires adding user/tenant ownership to progress, submissions, assessments, skills, recommendations and other user-owned entities, with migration and authorization tests.
+- Academy 1.0 exercise, assessment, skill, recommendation and Mentor entities are target model families, not present physical tables.
+- Any change to uniqueness/cascade semantics requires a data migration and regression tests; do not alter these constraints silently.
+
+**Evidence source:** app/models.py and app/database.py on the canonical main branch.
