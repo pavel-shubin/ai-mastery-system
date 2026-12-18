@@ -1,7 +1,7 @@
 # AMS Architecture Decision Registry — ADR-001–ADR-027
 
 **Registry version:** 0.1.0  
-**Status:** RECONSTRUCTED / PARTIALLY VERIFIED — REVIEW REQUIRED  
+**Status:** USER-APPROVED RECONSTRUCTED / PARTIALLY VERIFIED PROVENANCE DISPOSITION — SOURCE LIMITATIONS RETAINED  
 **Stage:** 01 — IN_PROGRESS / NOT COMPLETE  
 **Historical fidelity:** The user authorized reconstruction of ADR-001–ADR-010 from confirmed AMS decisions on 2026-12-16. These entries are newly written summaries, not recovered original ADR documents. Exact original rationale, alternatives, dates, and decision text were not preserved. Never represent them as verbatim history.
 
@@ -86,3 +86,8 @@ The following user-approved package decision is recorded separately from the num
 The Library AI Academy 1.0 Architecture Proposal recommends retaining Vanilla HTML/CSS/JavaScript. That recommendation is superseded for target platform architecture by the approved Package 3 decision. The current Vanilla MVP is a legacy implementation baseline; migration planning belongs to Stage 05 / implementation stages.
 
 This package approval is not an ADR number and must not be retroactively assigned one without source evidence.
+
+
+## 7. User-approved provenance disposition — 2026-12-19
+
+The user approved ADR-001–ADR-010 as reconstructed records and ADR-011–ADR-027 only to the extent of supported recovered titles/anchors. Unavailable original wording, rationale, alternatives, dates and statuses remain UNKNOWN. This does not establish canonical source verification or invent approval states. See [Stage 01 user decision record](STAGE_01_USER_DECISION_2026-12-19.md).
