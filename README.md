@@ -6,7 +6,7 @@
 
 ## Canonical project context
 
-Project continuity is governed by the [Project Continuity System repository](https://github.com/pavel-shubin/project-continuity-system). The AMS registers in that repository are the entry point for session continuity.
+Project continuity is governed by the [Project Continuity System repository](https://github.com/shubinlabs/project-continuity-system). The AMS registers in that repository are the entry point for session continuity.
 
 ## Approved architecture
 
