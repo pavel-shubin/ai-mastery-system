@@ -28,7 +28,7 @@
 | AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
 | AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
 | AUDIT-06 | Final architecture review | BLOCKED |
-| GAP-031 | Forward/reverse matrices exist; independent review pending | OPEN |\n| GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |\n| GAP-033–039 | Proposal directions approved; detailed contracts and evidence pending | PARTIAL / OPEN |
+| GAP-031 | Forward/reverse matrices independently reviewed and corrected | CLOSED |\n| GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |\n| GAP-033–039 | Proposal directions approved; detailed contracts and evidence pending | PARTIAL / OPEN |
 | Automated Python/API/Compose CI | Successful runs exist | PASS for executed scope |
 | Expanded browser acceptance | Playwright gate under validation | PENDING |
 | Local user browser smoke | User confirmed app opens and works | PASS (basic smoke only) |
@@ -60,7 +60,7 @@
 **Stage 01: IN_PROGRESS / NOT COMPLETE.**  
 **Stage 02: BLOCKED.**
 
-The architecture has advanced to a consolidated, reviewable candidate (0.9.0), with reconstructed and derived evidence artifacts. It is not ready for final 1.0.0 approval. No gap is closed by this report.
+The architecture has advanced to a consolidated, reviewable candidate (0.9.0), with reconstructed and derived evidence artifacts. GAP-031 and GAP-032 are closed by their documented dispositions; GAP-033–039 remain partial/open. It is not ready for final 1.0.0 approval.
 
 ## 6. Exit criteria for re-review
 
