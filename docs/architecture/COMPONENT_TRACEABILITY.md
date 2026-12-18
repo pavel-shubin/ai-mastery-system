@@ -90,3 +90,7 @@ Cross-cutting platform components used in this matrix: Identity & Access, API Ga
 5. The current MVP implements only a subset of the ten modules; planned modules remain architecture components, not delivered product capabilities.
 
 **Disposition:** Initial matrix created. GAP-031 and GAP-032 remain OPEN until independent review, source verification, and AUDIT-03.5 acceptance.
+
+## Reverse mapping
+
+The companion [COMPONENT_REQUIREMENT_TRACEABILITY.md](COMPONENT_REQUIREMENT_TRACEABILITY.md) maps each layer, module, cross-cutting component, data store and interface back to FR/NFR/AC evidence. Together, these files provide initial forward and reverse traceability; both remain subject to Package D review.
