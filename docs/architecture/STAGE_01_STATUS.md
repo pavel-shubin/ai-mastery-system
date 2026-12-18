@@ -13,7 +13,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | Gate | Required outcome | Current status | Evidence |
 |---|---|---|---|
 | Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
-| Package A — requirements/decisions | Reconstructed requirements, ADR registry, full traceability, source gaps dispositioned | IN PROGRESS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
+| Package A — requirements/decisions | Reconstructed requirements/ADR provenance accepted; forward/reverse traceability independently reviewed | COMPLETE WITH LIMITATIONS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
 | AUDIT-03.5 | Final traceability audit passes | PASS WITH LIMITATIONS | AUDIT_03_5_FINAL_TRACEABILITY.md |
 | Package B — API/data/reliability | Module contracts, data ownership (including verified MVP SQL schema), storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md (including physical MVP schema); API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
@@ -28,10 +28,10 @@ This is the single status entry point for Stage 01. A task is complete only when
 
 | Package | GitHub issue | Work completed so far | Remaining |
 |---|---|---|---|
-| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Approved reconstructed provenance disposition and independent matrix review complete; GAP-031/032 closed |
+| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Package A complete; Issue #3 closed; GAP-031/032 closed; preserve UNKNOWN historical ADR fields |
 | B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Package-level directions approved; complete schemas, target ownership, storage/job semantics and verification evidence; GAP-033–036 partial/open |
 | C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Package-level security principles approved; complete sandbox/secrets details, resource sizing and operational verification; GAP-037–039 partial/open |
-| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | Candidate architecture; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 preliminary/blocked; 19-file link and identifier checks | Independent review, resolve findings, re-run audits to PASS |
+| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 preliminary/blocked | Complete detailed B/C evidence, verify AC-03–AC-12, close remaining gaps and pass AUDIT-05/06 |
 | E — MVP quality and release | [#7](https://github.com/shubinlabs/ai-mastery-system/issues/7) | 18 Python tests; API smoke tests; Docker Compose validation/build/start/health; Playwright UI tests; PR #1/#2 merged; Pages deploy successful | Observe latest docs-only CI; complete independent locale/reload/accessibility checks; preserve future Academy Mentor/exercise/assessment as Stage 02 scope |
 
 ## 3. Latest successful quality evidence
