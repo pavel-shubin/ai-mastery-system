@@ -154,6 +154,9 @@ These are architecture package decisions, not evidence that the current vanilla-
 - [ADR_REGISTRY.md](ADR_REGISTRY.md): reconstructed ADR-001–ADR-010 and partially verified ADR-011–ADR-027 titles/decision anchors.
 - [COMPONENT_TRACEABILITY.md](COMPONENT_TRACEABILITY.md): requirement-to-component/layer/decision/evidence matrix.
 - [AUDIT_03_5_FINAL_TRACEABILITY.md](AUDIT_03_5_FINAL_TRACEABILITY.md): evidence-based audit result.
+- [AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md](AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md): preliminary cross-document consistency audit.
+- [AUDIT_05_ACCEPTANCE_CRITERIA.md](AUDIT_05_ACCEPTANCE_CRITERIA.md): criterion-by-criterion evidence assessment.
+- [AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md](AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md): blocked final review disposition.
 
 The original full FR/NFR/AC and ADR source wording is not present in the current canonical repository tree. Reconstruction is explicitly labelled and must not be represented as verbatim historical content.
 
