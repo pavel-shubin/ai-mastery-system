@@ -25,7 +25,7 @@
 | AUDIT-03.3 | API/data architecture draft review | DRAFT REVIEWED |
 | AUDIT-03.4 | Integration/infrastructure draft review | DRAFT REVIEWED |
 | AUDIT-03.5 | Final traceability report | BLOCKED / NOT PASSED |
-| AUDIT-04 | Cross-document consistency | PRELIMINARY / BLOCKED |
+| AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
 | AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
 | AUDIT-06 | Final architecture review | BLOCKED |
 | GAP-031–039 | Supporting artifacts created, but not all approved/verified | OPEN |
@@ -41,7 +41,7 @@
 3. GAP-033–039 have reviewable draft artifacts, but detailed contracts, data ownership, storage/job semantics, security controls and resource profiles require decisions and evidence.
 4. The current MVP does not implement central authentication/RBAC, agent sandboxing, workload identities, managed secrets, audit service, backup/restore automation or the other eight module APIs. These are explicit later-stage implementation gaps; they are not automatically Stage 01 architecture blockers if the target controls, boundaries, test plans and deferred delivery gates are approved. The current MVP must remain localhost-only.
 5. Full browser UI acceptance and the expanded Playwright gate must pass.
-6. AUDIT-04 and AUDIT-05 are preliminary and blocked; no final consistency/acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP requires a later migration plan; this is a delivery/roadmap gap, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
+6. AUDIT-04 passed with open provenance/approval findings. AUDIT-05 remains preliminary/blocked; no final acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP requires a later migration plan; this is a delivery/roadmap gap, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
 
 ## 4. Risk disposition
 
