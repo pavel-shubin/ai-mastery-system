@@ -75,3 +75,7 @@ The architecture has advanced to a consolidated, reviewable candidate (0.9.0), w
 - User explicitly accepts Stage 01.
 
 Only then may the architecture document be promoted from candidate to AI Mastery System Architecture 1.0.0 and Stage 01 be marked COMPLETE.
+
+## 8. User decision recorded — 2026-12-19
+
+The user approved the recommended Stage 01 Acceptance Package A–E. This closes the consolidated human review of the proposed architecture dispositions, including reconstructed provenance policy and API/data/reliability and security/infrastructure directions. It does not close technical findings or acceptance gates. GAP-032 is dispositioned as closed by approved reconstruction; GAP-031 and GAP-033–039 remain open/partial pending evidence. AUDIT-03.5 remains blocked, AUDIT-05 remains preliminary/blocked, and AUDIT-06 remains blocked/not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED. A separate explicit user acceptance is required after all gates pass.
