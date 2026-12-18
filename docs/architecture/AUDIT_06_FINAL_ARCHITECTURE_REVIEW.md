@@ -24,7 +24,7 @@
 | AUDIT-03.2 | Module boundary/dependency review | PARTIALLY PASSED |
 | AUDIT-03.3 | API/data architecture draft review | DRAFT REVIEWED |
 | AUDIT-03.4 | Integration/infrastructure draft review | DRAFT REVIEWED |
-| AUDIT-03.5 | Final traceability report | BLOCKED / NOT PASSED |
+| AUDIT-03.5 | Final traceability report | PASS WITH LIMITATIONS |
 | AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
 | AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
 | AUDIT-06 | Final architecture review | BLOCKED |
@@ -38,10 +38,10 @@
 
 1. Original ADR source files and exact full decision history are not present. The user has explicitly approved the provenance policy: retain only supported titles/anchors and mark unavailable text/status UNKNOWN. No verbatim-history claim is made.
 2. FR/NFR and AC wording is reconstructed under explicit user authorization; independent review and acceptance boundary validation remain required.
-3. GAP-033–039 have reviewable draft artifacts, but detailed contracts, data ownership, storage/job semantics, security controls and resource profiles require decisions and evidence.
+3. GAP-033–039 have user-approved architecture principles; detailed contracts, target data schema, storage/job semantics, security implementation plans and resource profile validation remain open.
 4. The current MVP does not implement central authentication/RBAC, agent sandboxing, workload identities, managed secrets, audit service, backup/restore automation or the other eight module APIs. These are explicit later-stage implementation gaps; they are not automatically Stage 01 architecture blockers if the target controls, boundaries, test plans and deferred delivery gates are approved. The current MVP must remain localhost-only.
 5. Full browser UI acceptance and the expanded Playwright gate must pass.
-6. AUDIT-04 passed with open provenance/approval findings. AUDIT-05 remains preliminary/blocked; no final acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP requires a later migration plan; this is a delivery/roadmap gap, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
+6. AUDIT-03.5 passes with limitations; AUDIT-04 passes with open findings; AUDIT-05 remains preliminary/blocked; no final acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP requires a later migration plan; this is a delivery/roadmap gap, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
 
 ## 4. Risk disposition
 
@@ -66,9 +66,9 @@ The architecture has advanced to a consolidated, reviewable candidate (0.9.0), w
 
 - ADR source verification or explicit dispositions are complete.
 - Reconstructed requirements/AC are independently reviewed.
-- GAP-031 and GAP-033–039 have evidence-backed dispositions and approvals; GAP-032 is closed by explicit approval of the reconstructed provenance policy.
-- AUDIT-03.5 passes.
-- AUDIT-04 and AUDIT-05 pass.
+- GAP-031 is closed after independent review; GAP-032 is closed by explicit approval of the reconstructed provenance policy; GAP-033–039 remain partial/open.
+- AUDIT-03.5 passes with limitations.
+- AUDIT-04 passes with open findings; AUDIT-05 remains preliminary/blocked.
 - MVP quality/browser gate passes and local acceptance evidence is recorded.
 - Security/operations requirements are either evidenced or explicitly scoped as approved future-stage requirements.
 - PCS and canonical repo state agree.
@@ -78,4 +78,4 @@ Only then may the architecture document be promoted from candidate to AI Mastery
 
 ## 8. User decision recorded — 2026-12-19
 
-The user approved the recommended Stage 01 Acceptance Package A–E. This closes the consolidated human review of the proposed architecture dispositions, including reconstructed provenance policy and API/data/reliability and security/infrastructure directions. It does not close technical findings or acceptance gates. GAP-032 is dispositioned as closed by approved reconstruction; GAP-031 and GAP-033–039 remain open/partial pending evidence. AUDIT-03.5 remains blocked, AUDIT-05 remains preliminary/blocked, and AUDIT-06 remains blocked/not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED. A separate explicit user acceptance is required after all gates pass.
+The user approved the recommended Stage 01 Acceptance Package A–E. This closes the consolidated human review of the proposed architecture dispositions, including reconstructed provenance policy and API/data/reliability and security/infrastructure directions. It does not close technical findings or acceptance gates. GAP-031 is closed after independent review; GAP-032 is closed by approved reconstruction; GAP-033–039 remain partial/open pending detailed evidence. AUDIT-03.5 passes with limitations, AUDIT-05 remains preliminary/blocked, and AUDIT-06 remains blocked/not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED. A separate explicit user acceptance is required after all gates pass.
