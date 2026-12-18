@@ -40,10 +40,10 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
     def test_deep_track_has_lab_knowledge_check_and_acceptance(self):
         for index, lesson in enumerate(PROMPT_ENGINEERING_LESSONS, start=1):
             with self.subTest(lesson=index):
-                self.assertIn("## Lab", lesson["advanced_content"])
+                self.assertRegex(lesson["advanced_content"], r"## (Lab|Capstone)")
                 self.assertIn("## Knowledge check", lesson["advanced_content"])
                 self.assertIn("## Completion criteria", lesson["advanced_content"])
-                self.assertIn("## Лабораторная работа", lesson["advanced_content_ru"])
+                self.assertRegex(lesson["advanced_content_ru"], r"## (Лабораторная работа|Итоговый проект)")
                 self.assertIn("## Проверка знаний", lesson["advanced_content_ru"])
                 self.assertIn("## Критерии завершения", lesson["advanced_content_ru"])
 
