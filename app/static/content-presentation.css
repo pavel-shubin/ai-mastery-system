@@ -51,3 +51,7 @@
 :root[data-theme="light"] .lesson-reading-label{background:#f0f0f3;color:#555;border-color:#d8d8df}
 :root[data-theme="light"] .status{background:#eaf7f0;border-color:#c8e7d5;color:#24764f}
 :root[data-theme="light"] .empty{color:#666;border-color:#d5d5dc}
+
+.ams-content h5,.lesson-content h5{font-size:1rem;font-weight:650;line-height:1.4;letter-spacing:.012em;color:var(--ams-reading-heading);margin:1.35em 0 .5em}
+:root[data-theme="light"] .ams-content h5,:root[data-theme="light"] .lesson-content h5{color:#202026}
+.theme-toggle{white-space:nowrap}
