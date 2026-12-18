@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Reverse Component-to-Requirement Traceability
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED / RECONSTRUCTED — REVIEW REQUIRED  
+**Status:** USER-APPROVED RECONSTRUCTED BASELINE MAPPING — INDEPENDENT ROW REVIEW OPEN  
 **Related gap:** GAP-031  
 **Companion:** COMPONENT_TRACEABILITY.md (requirement-to-component direction)
 
@@ -76,3 +76,7 @@ This reverse matrix starts from each approved architecture component and maps it
 5. Bidirectional mappings are initial and require independent review by Package D.
 
 **Disposition:** Reverse traceability matrix added. GAP-031 has complete initial forward and reverse mapping drafts; it remains OPEN until independent review and source/provenance findings are dispositioned.
+
+## 7. User approval and review boundary — 2026-12-19
+
+The reconstructed requirements and decision provenance used by this reverse matrix are approved under the limitations in [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md). Mapping correctness is not thereby certified. GAP-031 remains OPEN pending independent row-by-row review of forward and reverse mappings, decision anchors, layer/module ownership and evidence paths.
