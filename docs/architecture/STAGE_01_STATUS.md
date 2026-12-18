@@ -57,6 +57,7 @@ Remaining test limitations: direct reload-and-restore assertion, rendered diagra
 ## 4. Architecture evidence index
 
 - [Architecture 1.0.0 candidate](ARCHITECTURE_1.0.0_CANDIDATE.md)
+- [AI Academy architecture traceability](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md)
 - [ADR registry](ADR_REGISTRY.md)
 - [Requirements baseline](REQUIREMENTS_BASELINE.md)
 - [Component traceability](COMPONENT_TRACEABILITY.md)
@@ -71,14 +72,20 @@ Remaining test limitations: direct reload-and-restore assertion, rendered diagra
 - [AUDIT-05](AUDIT_05_ACCEPTANCE_CRITERIA.md)
 - [AUDIT-06](AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md)
 
-## 5. Release / branch status
+## 5. Resolved platform stack and Academy source
+
+- Platform Architecture Package 3 was explicitly approved by the user on 2026-12-16 with React + Next.js + TypeScript. The retrieved approval record has no ADR identifier.
+- The Library AI Academy 1.0 proposal's Vanilla stack recommendation is superseded for target platform architecture. The current Vanilla MVP is a legacy implementation baseline; migration planning belongs to Stage 05 / implementation stages.
+- The Academy source requires independent UI-language and learning-content-language selection, six AI Mentor modes, exercises/assessments, learning paths and skills. These are target scope, not current MVP implementation. Independent UI/content locale selection remains NOT VERIFIED.
+
+## 6. Release / branch status
 
 - PR #1 restores the full MVP history from mvp/bootstrap to main. It remains open/unmerged pending checks on the latest branch head and release-gate confirmation.
 - PR #2 adds the bilingual static website and Pages deployment. It remains open and dirty/not mergeable until PR #1 is integrated and the PR is re-evaluated.
 - Do not force-push, rewrite history, or delete PostgreSQL volumes.
 - Stage 02 remains blocked until Stage 01 passes and receives explicit user acceptance.
 
-## 6. Definition of done
+## 7. Definition of done
 
 Stage 01 is complete only when:
 1. All nine gaps have evidence-backed dispositions and required approvals.
