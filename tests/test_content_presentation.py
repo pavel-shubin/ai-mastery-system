@@ -45,7 +45,8 @@ class ContentPresentationTests(unittest.TestCase):
 
     def test_renderer_creates_heading_anchors_for_toc(self):
         self.assertIn("data-reading-heading", self.renderer)
-        self.assertIn('id="lesson-toc"', self.html)
+        # The reader creates separate panel/modal TOCs at render time.
+        self.assertIn('lesson-toc-"+suffix', self.html)
         self.assertIn("data-heading-link", self.html)
         self.assertIn("is-active", self.html)
 
@@ -54,10 +55,11 @@ class ContentPresentationTests(unittest.TestCase):
         self.assertIn(".lesson-reading-progress{position:sticky;top:0", self.styles)
         self.assertIn("height:14px;margin:0 0 18px", self.styles)
         self.assertIn("background:#171717", self.styles)
-        self.assertIn("readingStorageKey", self.html)
+        # Position is scoped by locale, lesson ID and version.
+        self.assertIn("function readingStorageKey(id,version)", self.html)
         self.assertIn('localStorage.getItem(key)', self.html)
         self.assertIn('localStorage.setItem(key', self.html)
-        self.assertIn("initLessonReading(id,version)", self.html)
+        self.assertIn("readingStorageKey(l.id,version)", self.html)
 
     def test_academy_lessons_open_in_side_panel_and_support_fullscreen_navigation(self):
         self.assertIn('id="academy-lesson-panel"', self.html)
