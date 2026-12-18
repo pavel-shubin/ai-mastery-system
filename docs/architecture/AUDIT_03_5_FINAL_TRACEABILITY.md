@@ -18,7 +18,7 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 | Approved architecture baseline | README.md | CONFIRMED repository content | Six layers, ten modules, local-first deployment. |
 | Requirements baseline | docs/architecture/REQUIREMENTS_BASELINE.md | RECONSTRUCTED under user authorization | FR/NFR and AC identifier coverage. |
 | ADR registry | docs/architecture/ADR_REGISTRY.md | RECONSTRUCTED / partially verified | Decision directions and known status anchors. |
-| Component traceability | docs/architecture/COMPONENT_TRACEABILITY.md | RECONSTRUCTED / DERIVED | FR/NFR/AC mapping to components and layers. |
+| Component traceability | docs/architecture/COMPONENT_TRACEABILITY.md and COMPONENT_REQUIREMENT_TRACEABILITY.md | RECONSTRUCTED / DERIVED | Forward and reverse FR/NFR/AC mapping to components and layers. |
 | API/data/reliability contracts | docs/architecture/API_DATA_RELIABILITY.md, MODULE_API_CONTRACTS.md, DATA_OWNERSHIP_MATRIX.md | DERIVED / PROPOSED | GAP-033–036 design coverage. |
 | Security/infrastructure | docs/architecture/SECURITY_INFRASTRUCTURE.md, SECURITY_CONTROL_MATRIX.md, INFRASTRUCTURE_PROFILES.md | DERIVED / PROPOSED | GAP-037–039 design coverage. |
 | Original ADR source files | Not present in current canonical branch tree | UNKNOWN / UNAVAILABLE | Historical decision verification incomplete. |
@@ -37,7 +37,7 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 | AC-to-requirement/component/evidence mapping | PARTIAL | Matrix created; criteria are reconstructed and need review. |
 | ADR-001–ADR-010 reconstructed with provenance | PASS (reconstruction task) | Registry labels all entries RECONSTRUCTED and distinguishes accepted/proposed/superseded directions. |
 | ADR-011–ADR-027 individually verified against canonical source records | FAIL | Current repository tree has no ADR source files; ADR-013, 016, 018–022, 024, 025, 027 remain unverified; several other entries have only prior-context anchors. |
-| Bidirectional traceability from every component/interface/data store back to an approved decision or requirement | PARTIAL | Initial mapping exists; not all concrete implementation elements have verified source anchors. |
+| Bidirectional traceability from every component/interface/data store back to an approved decision or requirement | PARTIAL | Forward and reverse matrices now exist; independent row-by-row review and source anchors remain incomplete. |
 | Architecture proposals distinguished from approved decisions | PASS | API/data and security/infrastructure documents explicitly label DERIVED / PROPOSED. |
 | Cross-document consistency | PARTIAL | No direct contradiction found among current drafts, but full audit is deferred to AUDIT-04. |
 | GAP-031 disposition | OPEN | Traceability matrix created; independent review/evidence not complete. |
@@ -61,10 +61,10 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 **Remediation:** Review reconstructed statements against approved decisions and confirm each objective acceptance measure.  
 **Owner package:** A (#3), then D (#6).
 
-### F-03.5-03 — Traceability matrix requires independent verification
+### F-03.5-03 — Bidirectional traceability matrices require independent verification
 
 **Severity:** HIGH  
-**Evidence:** Initial FR/NFR/AC mapping now exists, but no independent line-by-line audit or evidence link exists for each mapping.  
+**Evidence:** Forward and reverse FR/NFR/AC mappings now exist, including layers, modules, cross-cutting services, data stores and interfaces; no independent line-by-line review/evidence approval exists yet.  
 **Impact:** Architecture completeness cannot yet be certified.  
 **Remediation:** Package D checks every row, validates layer/module ownership and verifies evidence paths.  
 **Owner package:** D (#6).
