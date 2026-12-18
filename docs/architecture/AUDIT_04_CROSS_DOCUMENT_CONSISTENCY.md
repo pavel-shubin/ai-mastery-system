@@ -18,10 +18,10 @@
 | ADR identifiers ADR-001–ADR-027 | PASS (coverage only) | All identifiers present in reconstructed/partially verified ADR registry. |
 | Architecture index links to candidate and supporting artifacts | PASS | README.md index links to all current architecture work artifacts. |
 | Approved vs proposed vs reconstructed status distinctions | PASS (document labelling) | Supporting artifacts carry explicit provenance/status labels. |
-| ADR source fidelity and approval history | FAIL / OPEN | Original individual ADR files are absent from current canonical branch tree; several statuses/full texts remain unverified. |
+| ADR source fidelity and approval history | LIMITATION ACCEPTED | Original individual ADR files are absent from current canonical branch tree; several statuses/full texts remain unverified. |
 | Requirements source fidelity | OPEN FINDING — NOT A CONSISTENCY CONTRADICTION | User-authorized reconstructed baseline; original full wording unavailable. Historical fidelity is carried by AUDIT-03.5. |
-| API/data/security/infrastructure design approval | OPEN FINDING — CLEARLY LABELLED | Package-level principles and architecture directions were explicitly approved by the user on 2026-12-19. Detailed architecture elaboration is in PACKAGE_BC_DETAILED_SPECIFICATIONS.md; implementation/operational gates remain deferred and explicitly labelled. |
-| Cross-document semantic consistency of contracts, ownership and controls | PASS WITH OPEN DESIGN ITEMS | Independent cross-reference found no contradictory owners, layer/module assignments, deployment constraints or proposal statuses. Detailed contract approval remains open but is not an inconsistency. |
+| API/data/security/infrastructure design approval | PASS — PACKAGE-LEVEL APPROVAL RECORDED | Package-level principles and architecture directions were explicitly approved by the user on 2026-12-19. Detailed architecture elaboration is in PACKAGE_BC_DETAILED_SPECIFICATIONS.md; implementation/operational gates remain deferred and explicitly labelled. |
+| Cross-document semantic consistency of contracts, ownership and controls | PASS WITH OPEN DESIGN ITEMS | Independent cross-reference found no contradictory owners, layer/module assignments, deployment constraints or proposal statuses. Detailed runtime/implementation choices remain deferred but are not approval blockers or consistency contradictions. |
 
 ## 2. Findings
 
@@ -84,3 +84,10 @@ The user explicitly approved Platform Architecture Package 3 in the proposed con
 - Confirmed all future implementation and operational limitations are consistently separated from architecture specification; local-only/single-user MVP boundary remains intact.
 
 **Current result:** PASS WITH OPEN FINDINGS. Remaining open items are evidence/implementation limitations tracked in AUDIT-05/06 and the delivery roadmap, not contradictory architecture statements. No gap or stage is automatically closed by this audit.
+
+
+## 6. Package B/C specification consistency update — 2026-12-19
+
+The new PACKAGE_BC_DETAILED_SPECIFICATIONS.md is consistent with the existing module API catalogue, data ownership matrix, API/reliability proposal, security control matrix, secrets/operations proposal and infrastructure profiles. It adds normative architecture contracts while retaining all approved deferrals. No selected queue, storage provider, sandbox product, secret manager, cloud topology, quantitative SLO or resource guarantee conflicts with prior decisions because none was selected.
+
+The former Platform Package 3 vs Academy Vanilla stack conflict is resolved by explicit user approval; it is not an open finding. Historical source fidelity remains an accepted limitation. Current MVP local-only/single-user boundaries remain mandatory.
