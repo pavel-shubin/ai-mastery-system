@@ -112,14 +112,14 @@ The user explicitly approved all recommended dispositions in STAGE_01_ACCEPTANCE
 
 Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending all gates and separate explicit final user acceptance. Older branch/PR/run details above are historical and must be refreshed before operational reliance.
 
-- [Independent traceability review — 2026-12-19](TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md): structural identifier coverage PASS; three semantic mapping findings remain; GAP-031 open.
+- [Independent traceability review — 2026-12-19](TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md): structural identifier coverage PASS; three semantic findings corrected and re-reviewed; GAP-031 closed.
 
 
 ## 9. Canonical state after approval and independent review — 2026-12-19
 
 - Canonical main HEAD: 2153f3d8982e2eda2ed3038654b32f83e8d60489. Working branch mvp/bootstrap was fast-forwarded without history rewrite and verified identical to main.
 - Current documentation CI for this head: [run 50411886704](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50411886704) is IN_PROGRESS; Python unit tests, JS syntax and Docker Compose config validation have passed; Docker build/start is running; API and Playwright smoke steps have not yet completed. A second branch-triggered run is queued.
-- Independent traceability review: structural ID coverage passes (18 FR, 15 NFR, 13 AC in both directions; six layers, ten modules, nine cross-cutting components and six store/interface rows). Three semantic findings remain; see TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md. GAP-031 is CLOSED after independent review.
+- Independent traceability review: structural ID coverage passes (18 FR, 15 NFR, 13 AC in both directions; six layers, ten modules, nine cross-cutting components and six store/interface rows). Three semantic findings were corrected and re-reviewed; see TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md. GAP-031 is CLOSED after independent review.
 - GAP-032 is CLOSED BY USER-APPROVED RECONSTRUCTION DISPOSITION. GAP-033–039 remain PARTIAL / OPEN.
-- AUDIT-03.5 remains BLOCKED / NOT PASSED; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
+- AUDIT-03.5 is PASS WITH LIMITATIONS; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
 - Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED. The user has not given final Stage 01 acceptance.
