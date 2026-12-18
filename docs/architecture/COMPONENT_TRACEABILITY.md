@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Requirement-to-Component Traceability
 
 **Artifact version:** 0.1.0  
-**Status:** RECONSTRUCTED / DERIVED — REVIEW REQUIRED  
+**Status:** USER-APPROVED RECONSTRUCTED BASELINE MAPPING — INDEPENDENT ROW REVIEW OPEN  
 **Stage:** 01  
 **Related gaps:** GAP-031, GAP-032  
 **Source baseline:** [Requirements Baseline](REQUIREMENTS_BASELINE.md), [ADR Registry](ADR_REGISTRY.md)
@@ -94,3 +94,7 @@ Cross-cutting platform components used in this matrix: Identity & Access, API Ga
 ## Reverse mapping
 
 The companion [COMPONENT_REQUIREMENT_TRACEABILITY.md](COMPONENT_REQUIREMENT_TRACEABILITY.md) maps each layer, module, cross-cutting component, data store and interface back to FR/NFR/AC evidence. Together, these files provide initial forward and reverse traceability; both remain subject to Package D review.
+
+## 7. User approval and review boundary — 2026-12-19
+
+The reconstructed requirements and decision provenance used by this matrix are approved under the limitations in [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md). Mapping correctness is not thereby certified. GAP-031 remains OPEN pending independent row-by-row review of forward and reverse mappings, decision anchors, layer/module ownership and evidence paths.
