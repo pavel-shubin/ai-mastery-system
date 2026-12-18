@@ -59,6 +59,7 @@ Remaining test limitations: independent UI-language/content-language selection, 
 ## 4. Architecture evidence index
 
 - [Architecture 1.0.0 candidate](ARCHITECTURE_1.0.0_CANDIDATE.md)
+- [Stage 01 acceptance package](STAGE_01_ACCEPTANCE_PACKAGE.md)
 - [AI Academy architecture traceability](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md)
 - [ADR registry](ADR_REGISTRY.md)
 - [Requirements baseline](REQUIREMENTS_BASELINE.md)
