@@ -38,8 +38,8 @@ The following register reflects only approval anchors explicitly recoverable fro
 
 | ADR | Known decision anchor | Current status | Evidence / limitation |
 |---|---|---|---|
-| ADR-011 | Personal infrastructure initially for one owner, with future multi-user expansion | ACCEPTED (prior-context evidence) / source file unverified | User-approved decision recorded in prior context; exact original wording/file unavailable in current repo tree. |
-| ADR-012 | Internet access restricted to authenticated users; no public self-registration | ACCEPTED (prior-context evidence) / source file unverified | User-approved decision recorded in prior context; exact original wording/file unavailable in current repo tree. |
+| ADR-011 | Target Usage Model — personal infrastructure initially for one owner, with future multi-user expansion | ACCEPTED (prior-context evidence) / source file unverified | User-approved decision recorded in prior context; exact original wording/file unavailable in current repo tree. |
+| ADR-012 | Network Access Model — internet access restricted to authenticated users; no public self-registration | ACCEPTED (prior-context evidence) / source file unverified | User-approved decision recorded in prior context; exact original wording/file unavailable in current repo tree. |
 | ADR-013 | Authentication Model | RECONSTRUCTED title from prior context; decision details/status unverified | No canonical ADR file or exact approval record in current repo tree. |
 | ADR-014 | Data Storage Architecture | RECONSTRUCTED title from prior context; PostgreSQL/data-platform direction recorded | Exact scope, status transitions and full wording require source recovery. |
 | ADR-015 | Infrastructure Strategy — Local-First, Portable by Design | ACCEPTED direction recorded in prior context / source file unverified | Supersedes ADR-002; current README confirms local-first Mac/Docker/localhost baseline and portability. |
