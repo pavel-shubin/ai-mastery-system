@@ -15,11 +15,11 @@
 | AC-05 | Authoritative data ownership and controlled access | Proposed entity ownership/lifecycle matrix exists; physical schema mapping and owner authorization incomplete | PARTIAL |
 | AC-06 | Object storage metadata, access, lifecycle and failure handling | Storage protocol proposal exists; no approved adapter or runtime verification | PARTIAL |
 | AC-07 | Background job/event delivery, retries, idempotency and recovery | Reliability protocol proposal exists; no approved queue/worker implementation or fault-injection evidence | PARTIAL |
-| AC-08 | Identity, RBAC, least privilege and future isolation | Security package principles recorded; current MVP does not implement central auth/RBAC; localhost-only boundary remains | NOT MET |
-| AC-09 | Agent sandbox, tool scopes, approval and audit | Security control matrix defines target controls; Agent Lab runtime and tests are not implemented | NOT MET |
+| AC-08 | Identity, RBAC, least privilege and future isolation | Approved Security package principles plus SECURITY_CONTROL_MATRIX; current MVP is localhost-only and does not implement auth/RBAC; detailed policy and implementation verification plan need approval | PARTIAL |
+| AC-09 | Agent sandbox, tool scopes, approval and audit | Security package and control matrix define target controls; Agent Lab runtime is a later module implementation; detailed sandbox/tool/approval contracts and verification plan need review/approval | PARTIAL |
 | AC-10 | Secrets delivery, rotation, revocation and redaction | Local .env ignore and placeholder example exist; managed delivery/rotation/redaction verification incomplete | PARTIAL |
 | AC-11 | Local-first, portable infrastructure profiles | Current Compose topology is localhost-only with private DB; proposed profiles exist but resource envelopes are unmeasured/unapproved | PARTIAL |
-| AC-12 | Operations, backup/restore, observability and controlled updates | Health endpoint/logging and CI exist; backup/restore drill, operational monitoring and recovery evidence absent | NOT MET |
+| AC-12 | Operations, backup/restore, observability and controlled updates | Operations package and infrastructure profiles define target concerns; health/CI exist; backup/restore runbook, recovery objectives and verification plan are incomplete | PARTIAL |
 | AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | AUDIT-03.5 blocked; AUDIT-04/05/06 not passed; user has not accepted Stage 01 | NOT MET |
 
 ## 2. Automated MVP evidence
@@ -34,7 +34,7 @@ The expanded Playwright gate is tracked in MVP_ACCEPTANCE_MATRIX.md and must be 
 
 ## 3. Result
 
-AUDIT-05 is **PRELIMINARY — BLOCKED / NOT PASSED**. Only AC-01 currently passes. AC-02–AC-07, AC-10–AC-11 are partial; AC-08, AC-09, AC-12 and AC-13 are not met by current evidence.
+AUDIT-05 is **PRELIMINARY — BLOCKED / NOT PASSED**. Only AC-01 currently passes. AC-02–AC-12 are partial; AC-13 is not met. For AC-08/09, missing runtime implementation is a later delivery gap; Stage 01 still requires approved architecture-level controls and verification plans.
 
 This is a truthful Stage 01 architecture acceptance assessment, not a statement that all target capabilities must already be delivered in the MVP. Where the acceptance criterion is architectural, an approved specification and verification plan may be sufficient; where it requires operational evidence, a draft proposal is not sufficient.
 
