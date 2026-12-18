@@ -37,7 +37,7 @@ class ContentPresentationTests(unittest.TestCase):
         for marker in (
             "renderDiagram", "flowchart", "ams-diagram-svg",
             "data-diagram-node", "data-diagram-select",
-            "tabindex=\\"0\\"", "aria-pressed"
+            'tabindex="0"', "aria-pressed"
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, self.renderer)
