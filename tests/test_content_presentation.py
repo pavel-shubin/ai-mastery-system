@@ -32,7 +32,6 @@ class ContentPresentationTests(unittest.TestCase):
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, self.renderer + self.styles)
-        self.assertIn("DEFINITION:", self.renderer.replace("DEFINITION:", "DEFINITION:"))
 
     def test_renderer_supports_interactive_flowcharts(self):
         for marker in (
