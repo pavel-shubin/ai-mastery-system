@@ -2,7 +2,7 @@ name: Deploy AMS public site to GitHub Pages
 
 on:
   push:
-    branches: [pages/ams-public-site]
+    branches: [main]
     paths:
       - "public-site/**"
       - ".github/workflows/deploy-pages.yml"
