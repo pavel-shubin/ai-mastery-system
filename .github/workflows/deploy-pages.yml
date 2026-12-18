@@ -1,11 +1,13 @@
-name: Deploy AMS public site to GitHub Pages
+
+name: Deploy AMS application to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - mvp/bootstrap
     paths:
-      - "public-site/**"
-      - ".github/workflows/deploy-pages.yml"
+      - "app/static/**"
+      - ".github/workflows/static.yml"
   workflow_dispatch:
 
 permissions:
@@ -20,15 +22,24 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload static site
+
+      - name: Prepare AMS application
+        run: |
+          mkdir -p dist
+          cp -R app/static/. dist/
+          touch dist/.nojekyll
+
+      - name: Upload application
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public-site
+          path: dist
 
   deploy:
     environment:
@@ -39,6 +50,7 @@ jobs:
     permissions:
       pages: write
       id-token: write
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
