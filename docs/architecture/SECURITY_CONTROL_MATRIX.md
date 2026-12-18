@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Security Control Matrix
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED from approved Security package — implementation evidence incomplete  
+**Status:** USER-APPROVED TARGET SECURITY PRINCIPLES — DETAILED POLICY / IMPLEMENTATION EVIDENCE OPEN  
 **Gap:** GAP-037, GAP-038  
 **Scope:** Target architecture controls and current MVP boundary; not a production-security certification.
 
@@ -57,3 +57,7 @@ The approved Security package establishes central identity, RBAC, workload ident
 The current MVP is a single-user local application and does not implement central authentication/RBAC, agent sandboxing, workload identities, connector isolation, or managed secrets. The localhost-only boundary is therefore a required safety control, not merely a convenience. Do not enable LAN, public, cloud, or multi-user exposure until the applicable controls are implemented and tested.
 
 **Disposition:** Security principles are confirmed at architecture-package level. Implementation gaps are explicit. GAP-037 and GAP-038 remain OPEN pending detailed approval and test evidence.
+
+## 6. User approval boundary — 2026-12-19
+
+The user approved central identity, RBAC, workload identities, sandboxing, allowlisted tools, human approval gates, audit and the stated secret-handling principles as target architecture direction. This is not a production-security certification and does not mean these controls exist in the current MVP. Detailed policy, technologies, tests and implementation remain later-stage work. GAP-037–038 remain PARTIAL / OPEN.
