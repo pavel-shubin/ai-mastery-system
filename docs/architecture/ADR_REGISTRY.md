@@ -74,3 +74,15 @@ The following register reflects only approval anchors explicitly recoverable fro
 - Update this register with source links and commit IDs; do not overwrite reconstructed history with guessed text.
 
 **Disposition:** ADR-001–ADR-010 reconstructed under explicit user authorization. ADR-011/012 and the known anchors ADR-014/015/017/023/026 have partial prior-context evidence but lack canonical source files in the current repo tree. ADR-013 and ADR-018–022/024/025/027 have reconstructed titles but unverified decision text/status. ADR-016 has a known local-network-access constraint but its separate ADR approval record remains unverified. AUDIT-03.5 cannot receive a full PASS on this evidence set.
+
+## 6. Approved architecture package decisions (not individual ADR records)
+
+The following user-approved package decision is recorded separately from the numbered ADR registry:
+
+| Package | User approval | Approved direction | ADR identifier |
+|---|---|---|---|
+| Stage 01 Package 3 — Platform Architecture | Explicitly approved "в предложенной конфигурации" on 2026-12-16 | React + Next.js + TypeScript; REST/OpenAPI platform direction | No ADR identifier was present in the retrieved approval record; do not invent one. |
+
+The Library AI Academy 1.0 Architecture Proposal recommends retaining Vanilla HTML/CSS/JavaScript. That recommendation is superseded for target platform architecture by the approved Package 3 decision. The current Vanilla MVP is a legacy implementation baseline; migration planning belongs to Stage 05 / implementation stages.
+
+This package approval is not an ADR number and must not be retroactively assigned one without source evidence.
