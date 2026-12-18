@@ -153,7 +153,7 @@ The source requires input validation, SQL-injection protection, safe user-conten
 - This source is a component Architecture Proposal, not a final implementation report.
 - Stage 01 must account for the full target architecture and interfaces, but Stage 02 owns curriculum completeness and the learning content itself.
 - The current MVP is a partial implementation, not AI Academy 1.0 complete.
-- The platform frontend stack conflict (React/Next.js/TypeScript vs Vanilla HTML/CSS/JavaScript) is a decision blocker for final architecture approval.
+- The target frontend stack is resolved: approved Platform Architecture Package 3 specifies React + Next.js + TypeScript. The Academy proposal's Vanilla stack note is superseded for the target platform; the current Vanilla MVP requires a later migration plan.
 - The independent UI/content language requirement must be represented in the final API and settings model.
 - The source API routes should be reconciled with existing implemented endpoints without breaking Prompt Lab/Dashboard compatibility.
 
