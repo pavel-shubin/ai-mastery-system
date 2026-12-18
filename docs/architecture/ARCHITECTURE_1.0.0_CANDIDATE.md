@@ -153,6 +153,7 @@ These are approved Platform package decisions, not evidence that the current Van
 - [REQUIREMENTS_BASELINE.md](REQUIREMENTS_BASELINE.md): reconstructed FR-001–FR-018, NFR-001–NFR-015 and AC-01–AC-13.
 - [ADR_REGISTRY.md](ADR_REGISTRY.md): reconstructed ADR-001–ADR-010 and partially verified ADR-011–ADR-027 titles/decision anchors.
 - [COMPONENT_TRACEABILITY.md](COMPONENT_TRACEABILITY.md): requirement-to-component/layer/decision/evidence matrix.
+- [COMPONENT_REQUIREMENT_TRACEABILITY.md](COMPONENT_REQUIREMENT_TRACEABILITY.md): reverse component/layer-to-requirement/AC matrix.
 - [AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md): source-based M1 Academy architecture, API, data, localization, Mentor and acceptance traceability.
 - [AUDIT_03_5_FINAL_TRACEABILITY.md](AUDIT_03_5_FINAL_TRACEABILITY.md): evidence-based audit result.
 - [AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md](AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md): preliminary cross-document consistency audit.
