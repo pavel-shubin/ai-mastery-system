@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Security, Secrets and Infrastructure
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED / PROPOSED — REVIEW REQUIRED — NOT APPROVED  
+**Status:** USER-APPROVED SECURITY / OPERATIONS PRINCIPLES — DETAILED DESIGN / VERIFICATION OPEN  
 **Gaps:** GAP-037, GAP-038, GAP-039
 
 This working proposal is derived from the approved Security and Operations packages, the local-first deployment decision, and the existing Docker Compose MVP. It is not a recovered historical specification or new approved decision.
@@ -142,3 +142,8 @@ GAP-037–GAP-039 remain OPEN. This artifact is a derived proposal only. The use
 
 - [Security Control Matrix](SECURITY_CONTROL_MATRIX.md) maps target controls to evidence and explicitly identifies what the current MVP does not implement.
 - [Infrastructure Profiles](INFRASTRUCTURE_PROFILES.md) proposes Light, Standard and Extended service/resource envelopes, network invariants and operations requirements. Resource figures are planning values only, not measured or approved host limits.
+
+
+## 6. User approval boundary — 2026-12-19
+
+The user approved the target security principles, secret lifecycle principles, local-first localhost-only network constraints, and Light/Standard/Extended as planning profiles only. Exact sandbox and production secret-manager technologies, resource envelopes, backup/restore objectives, operational runbooks and verification remain open. GAP-037–039 remain PARTIAL / OPEN.
