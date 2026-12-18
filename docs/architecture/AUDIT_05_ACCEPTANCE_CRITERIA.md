@@ -9,7 +9,7 @@
 | AC | Acceptance subject | Evidence currently available | Result |
 |---|---|---|---|
 | AC-01 | Exact six-layer and ten-module architecture baseline | README and consolidated candidate preserve all names/order; structural inventory confirms coverage | PASS |
-| AC-02 | FR/NFR traceability to components, decisions and verification | Full initial matrix created; identifiers all present; mappings reconstructed and require independent review | PARTIAL |
+| AC-02 | FR/NFR traceability to components, decisions and verification | All IDs present in forward/reverse matrices; independent review completed and three semantic mapping findings corrected; provenance limitations explicitly approved | PASS WITH LIMITATIONS |
 | AC-03 | Module responsibilities, boundaries, dependencies and ownership | Ten-module API catalogue and data ownership matrix created; detailed contracts are proposed, not approved | PARTIAL |
 | AC-04 | Versioned APIs, typed schemas and defined errors | REST/OpenAPI + Pydantic are confirmed package-level direction; proposed common contract and route catalogue exists; full schemas not implemented | PARTIAL |
 | AC-05 | Authoritative data ownership and controlled access | Proposed entity ownership/lifecycle matrix exists; physical schema mapping and owner authorization incomplete | PARTIAL |
@@ -20,7 +20,7 @@
 | AC-10 | Secrets delivery, rotation, revocation and redaction | Local .env ignore and placeholder example exist; managed delivery/rotation/redaction verification incomplete | PARTIAL |
 | AC-11 | Local-first, portable infrastructure profiles | Current Compose topology is localhost-only with private DB; proposed profiles exist but resource envelopes are unmeasured/unapproved | PARTIAL |
 | AC-12 | Operations, backup/restore, observability and controlled updates | Operations package and infrastructure profiles define target concerns; health/CI exist; backup/restore runbook, recovery objectives and verification plan are incomplete | PARTIAL |
-| AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | AUDIT-03.5 blocked; AUDIT-04/05/06 not passed; user has not accepted Stage 01 | NOT MET |
+| AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | AUDIT-03.5 passes with limitations; AUDIT-04 passes with open findings; AUDIT-05/06 not passed; user has not given final Stage 01 acceptance | NOT MET |
 
 ## 2. Automated MVP evidence
 
@@ -34,13 +34,13 @@ The expanded Playwright gate is tracked in MVP_ACCEPTANCE_MATRIX.md and must be 
 
 ## 3. Result
 
-AUDIT-05 is **PRELIMINARY — BLOCKED / NOT PASSED**. Only AC-01 currently passes. AC-02–AC-12 are partial; AC-13 is not met. For AC-08/09, missing runtime implementation is a later delivery gap; Stage 01 still requires approved architecture-level controls and verification plans.
+AUDIT-05 is **PRELIMINARY — BLOCKED / NOT PASSED**. AC-01 passes; AC-02 passes with reconstructed-provenance limitations; AC-03–AC-12 remain partial; AC-13 is not met. For AC-08/09, missing runtime implementation is a later delivery gap; Stage 01 still requires approved architecture-level controls and verification plans.
 
 This is a truthful Stage 01 architecture acceptance assessment, not a statement that all target capabilities must already be delivered in the MVP. Where the acceptance criterion is architectural, an approved specification and verification plan may be sufficient; where it requires operational evidence, a draft proposal is not sufficient.
 
 ## 4. Required next actions
 
-1. Package D independently reviews reconstructed AC wording and verifies every criterion's intended acceptance boundary.
+1. Package D continues verification of AC-03–AC-12 against detailed contracts and objective evidence; AC-02 traceability review is complete.
 2. Packages B/C obtain decisions for proposed contracts and profiles.
 3. Define approved evidence thresholds for architecture-level versus implementation-level criteria.
 4. Run missing security, backup/restore, and operational verification before final AUDIT-06.
@@ -48,4 +48,4 @@ This is a truthful Stage 01 architecture acceptance assessment, not a statement 
 
 ## 4. User approval of acceptance baseline and architecture proposals — 2026-12-19
 
-The user explicitly approved the reconstructed FR/NFR/AC baseline and architecture directions in packages B and C, with all caveats retained. This resolves the human approval requirement for the reconstructed baseline and proposal-level architecture directions. It does not convert partial evidence into PASS: AC-02–AC-12 remain PARTIAL until mappings, detailed contracts, security/operations plans and verification evidence are complete. AC-13 remains NOT MET until AUDIT-03.5, AUDIT-04/05/06 and all GAP dispositions pass and the user separately accepts Stage 01. AUDIT-05 remains PRELIMINARY — BLOCKED / NOT PASSED.
+The user explicitly approved the reconstructed FR/NFR/AC baseline and architecture directions in packages B and C, with all caveats retained. This resolves the human approval requirement for the reconstructed baseline and proposal-level architecture directions. AC-02 is PASS WITH LIMITATIONS after independent mapping review. AC-03–AC-12 remain PARTIAL until detailed contracts, security/operations plans and verification evidence are complete. AC-13 remains NOT MET until AUDIT-03.5, AUDIT-04/05/06 and all GAP dispositions pass and the user separately accepts Stage 01. AUDIT-05 remains PRELIMINARY — BLOCKED / NOT PASSED.
