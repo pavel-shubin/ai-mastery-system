@@ -73,6 +73,19 @@ try {
   await page.locator("#academy-lesson-panel .lesson-reading-title").waitFor();
   await page.getByRole("button", { name: "Open full screen" }).click();
   await page.locator("#lesson-modal").waitFor({ state: "visible" });
+  if (await page.locator("#lesson-toc-modal [data-heading-link]").count() === 0) {
+    throw new Error("Lesson reader should generate a table of contents");
+  }
+  const firstTitle = await page.locator("#lesson-modal-body .lesson-reading-title").innerText();
+  await page.getByRole("button", { name: /Next article/ }).click();
+  await page.waitForFunction(title => document.querySelector("#lesson-modal-body .lesson-reading-title")?.textContent !== title, firstTitle);
+  await page.getByRole("button", { name: /Previous article/ }).click();
+  await page.waitForFunction(title => document.querySelector("#lesson-modal-body .lesson-reading-title")?.textContent === title, firstTitle);
+  await page.locator("#lesson-modal-body").evaluate(el => {
+    el.scrollTop = el.scrollHeight;
+    el.dispatchEvent(new Event("scroll"));
+  });
+  await page.waitForFunction(() => Object.keys(localStorage).some(key => key.startsWith("ams-reading:en:")));
   await page.getByRole("button", { name: "Close lesson" }).click();
   await page.locator("#lesson-modal").waitFor({ state: "hidden" });
 
