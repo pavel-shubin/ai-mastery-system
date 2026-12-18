@@ -1,0 +1,86 @@
+import { chromium } from "playwright";
+
+const baseURL = "http://127.0.0.1:8000";
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+
+try {
+  await page.addInitScript(() => {
+    localStorage.setItem("ams-academy-locale", "en");
+    localStorage.setItem("ams-academy-course-modes", JSON.stringify({}));
+    localStorage.setItem("ams-academy-course-versions", JSON.stringify({}));
+    localStorage.setItem("ams-academy-lesson-versions", JSON.stringify({}));
+  });
+  await page.goto(baseURL, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "AI Academy" }).click();
+  await page.locator("#academy-courses .course").first().waitFor();
+  if (await page.locator("#academy-courses .course").count() !== 5) {
+    throw new Error("Browser should render all five Academy courses");
+  }
+
+  const a2 = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
+  await a2.getByRole("button", { name: "A · Practical" }).click();
+  await a2.getByRole("button", { name: "Continue learning" }).click();
+  if (await page.locator("#academy-lesson-list .lesson-link").count() !== 10) {
+    throw new Error("A-only mode should show ten lessons");
+  }
+  await page.getByRole("button", { name: "Back to courses" }).click();
+
+  const a2Again = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
+  await a2Again.getByRole("button", { name: "B · Deep" }).click();
+  await a2Again.getByRole("button", { name: "Continue learning" }).click();
+  if (await page.locator("#academy-lesson-list .lesson-link").count() !== 10) {
+    throw new Error("B-only mode should show ten lessons");
+  }
+  if (!(await page.locator("#academy-lesson-list .lesson-link").first().innerText()).includes("Stack B")) {
+    throw new Error("B-only mode should begin with Stack B");
+  }
+  await page.getByRole("button", { name: "Back to courses" }).click();
+
+  const a2Third = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
+  await a2Third.getByRole("button", { name: "A → B" }).click();
+  await a2Third.getByRole("button", { name: "Continue learning" }).click();
+  if (await page.locator("#academy-lesson-list .lesson-link").count() !== 20) {
+    throw new Error("AB mode should show twenty lessons");
+  }
+  await page.getByRole("button", { name: "Back to courses" }).click();
+
+  const a2Fourth = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
+  await a2Fourth.getByRole("button", { name: "B → A" }).click();
+  await a2Fourth.getByRole("button", { name: "Continue learning" }).click();
+  if (await page.locator("#academy-lesson-list .lesson-link").count() !== 20) {
+    throw new Error("BA mode should show twenty lessons");
+  }
+  if (!(await page.locator("#academy-lesson-list .lesson-link").first().innerText()).includes("Stack B")) {
+    throw new Error("BA mode should begin with Stack B");
+  }
+
+  await page.locator("#academy-lesson-list .lesson-link").first().click();
+  await page.locator("#academy-lesson-panel .lesson-reading-title").waitFor();
+  await page.getByRole("button", { name: "Open full screen" }).click();
+  await page.locator("#lesson-modal").waitFor({ state: "visible" });
+  await page.getByRole("button", { name: "Close lesson" }).click();
+  await page.locator("#lesson-modal").waitFor({ state: "hidden" });
+
+  await page.getByRole("button", { name: "Back to courses" }).click();
+  await page.getByRole("button", { name: "Content templates" }).click();
+  await page.locator("#content-template-select").waitFor();
+  if (await page.locator("#content-template-select option").count() !== 7) {
+    throw new Error("Expected seven editorial templates");
+  }
+
+  await page.getByRole("button", { name: "Switch color theme" }).click();
+  if (await page.locator("html").getAttribute("data-theme") !== "light") {
+    throw new Error("Theme toggle did not switch to light mode");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const columns = await page.locator(".shell").evaluate(el => getComputedStyle(el).gridTemplateColumns);
+  if (columns.trim().split(/\\s+/).length !== 1) {
+    throw new Error("Mobile shell should collapse to one column");
+  }
+
+  console.log("Browser smoke tests passed: Academy, A/B/AB/BA modes, lesson reader/fullscreen, templates, theme and mobile layout.");
+} finally {
+  await browser.close();
+}
