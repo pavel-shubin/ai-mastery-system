@@ -21,16 +21,16 @@ This is the single status entry point for Stage 01. A task is complete only when
 | AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
 | MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c and ababdc1; post-merge main quality run PASS on b76c9e08; latest docs-only main run pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
-| Release integration | PR #1 then PR #2 safely integrated and verified | NOT MERGED | PR #1 and PR #2 |
-| Explicit user acceptance | User accepts Stage 01 and Architecture 1.0.0 | NOT RECEIVED | Required final approval |
+| Release integration | PR #1 and PR #2 safely integrated and verified | PASS | PR #1/#2 merged; Pages deploy 50407471338; post-merge app tests 50407471335 |
+| Explicit user acceptance | Package A–E dispositions approved; separate final Stage 01 acceptance still required | PENDING FINAL GATES | STAGE_01_USER_DECISION_2026-12-19.md |
 
 ## 2. Work packages
 
 | Package | GitHub issue | Work completed so far | Remaining |
 |---|---|---|---|
-| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Verify original ADR sources/statuses or obtain explicit dispositions; independent review; close GAP-031/032 |
-| B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Approve detailed contracts; map physical MVP schema; verify storage/reliability criteria; close GAP-033–036 |
-| C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Approve profile/controls; verify resource availability and operational evidence; close GAP-037–039 |
+| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Approved reconstructed provenance disposition recorded; independently review every traceability row; GAP-032 disposition closed; GAP-031 remains open |
+| B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Package-level directions approved; complete schemas, target ownership, storage/job semantics and verification evidence; GAP-033–036 partial/open |
+| C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Package-level security principles approved; complete sandbox/secrets details, resource sizing and operational verification; GAP-037–039 partial/open |
 | D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | Candidate architecture; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 preliminary/blocked; 19-file link and identifier checks | Independent review, resolve findings, re-run audits to PASS |
 | E — MVP quality and release | [#7](https://github.com/shubinlabs/ai-mastery-system/issues/7) | 18 Python tests; API smoke tests; Docker Compose validation/build/start/health; Playwright UI tests; PR #1/#2 merged; Pages deploy successful | Observe latest docs-only CI; complete independent locale/reload/accessibility checks; preserve future Academy Mentor/exercise/assessment as Stage 02 scope |
 
