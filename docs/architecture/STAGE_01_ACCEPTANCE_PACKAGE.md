@@ -1,7 +1,7 @@
 # Stage 01 — Architecture Acceptance Package
 
-**Version:** 0.1.0-draft  
-**Status:** USER APPROVED — ARCHITECTURE PACKAGE DISPOSITIONS RECORDED (2026-12-19); FINAL STAGE ACCEPTANCE NOT GRANTED  
+**Version:** 0.2.0  
+**Status:** USER APPROVED — ARCHITECTURE PACKAGE DISPOSITIONS RECORDED (2026-12-19); TECHNICAL GATES IN PROGRESS; FINAL STAGE ACCEPTANCE NOT GRANTED  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Current candidate:** 0.9.0  
 **Dashboard:** [STAGE_01_STATUS.md](STAGE_01_STATUS.md)
@@ -13,17 +13,17 @@ This document consolidates the human decisions needed to close Stage 01. The use
 | Gate | Current result |
 |---|---|
 | Six approved layers / ten approved modules / eight-stage roadmap | PASS |
-| Forward + reverse requirement/component traceability drafts | PRESENT; independent review pending |
+| Forward + reverse requirement/component traceability | PASS — independent review completed; GAP-031 closed |
 | Physical MVP SQLAlchemy schema inventory | VERIFIED |
 | Cross-document link audit | 19 Markdown files; zero broken relative links |
 | AUDIT-04 Cross-Document Consistency | PASS WITH OPEN FINDINGS |
 | Python/API/Docker/Playwright release gates | PASS on tested release commits |
 | PR #1 and PR #2 | MERGED |
 | GitHub Pages deployment | PASS |
-| AUDIT-03.5 Final Traceability | BLOCKED / NOT PASSED |
+| AUDIT-03.5 Final Traceability | PASS WITH LIMITATIONS |
 | AUDIT-05 Acceptance Criteria | PRELIMINARY / PARTIAL |
 | AUDIT-06 Final Architecture Review | BLOCKED / NOT PASSED |
-| GAP-031–039 | OPEN |
+| GAP-031–032 | CLOSED BY VERIFIED EVIDENCE / APPROVED DISPOSITION; GAP-033–039 | ARCHITECTURE SPECIFIED; IMPLEMENTATION GATES OPEN |
 | Explicit Stage 01 user acceptance | NOT RECEIVED |
 
 ## 2. Bundled recommended approval package
@@ -48,6 +48,8 @@ The following package is recommended for one consolidated review. Individual ite
 
 ### B. Module API, data ownership and reliability
 
+**Decision status:** USER APPROVED (2026-12-19). Detailed architecture contract baseline is now recorded in [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md).
+
 **Artifacts**
 - MODULE_API_CONTRACTS.md
 - DATA_OWNERSHIP_MATRIX.md
@@ -64,6 +66,8 @@ The following package is recommended for one consolidated review. Individual ite
 **Open caveat:** exact API schemas, storage adapter, queue technology, quantitative reliability targets and full target physical schema still need detailed design/approval.
 
 ### C. Security, secrets and infrastructure
+
+**Decision status:** USER APPROVED (2026-12-19). Detailed target control and operations baseline is now recorded in [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md).
 
 **Artifacts**
 - SECURITY_CONTROL_MATRIX.md
@@ -112,7 +116,14 @@ The following target capabilities are not present in the current MVP and should 
 - React/Next.js/TypeScript frontend migration from the current Vanilla MVP.
 - Independent UI-language/content-language selection in the current MVP (the target architecture must support it).
 
-## 4. Final completion gate
+## 4. Current technical gate status
+
+- Package A: complete with provenance limitations; GAP-031 and GAP-032 closed by evidence/approved disposition.
+- Packages B/C: architecture-level contracts and controls elaborated in PACKAGE_BC_DETAILED_SPECIFICATIONS.md; GAP-033–039 now have explicit architecture dispositions. Runtime/operational evidence remains deferred and is not claimed as delivered.
+- AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS at architecture level; AC-13 pending final gates.
+- AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 evidence review complete but final integrated review pending; AUDIT-06 pending integrated re-review.
+
+## 5. Final completion gate
 
 Stage 01 may be marked COMPLETE only after:
 1. The user accepts or edits the reconstructed requirements/ADR provenance.
@@ -132,3 +143,10 @@ Stage 01 may be marked COMPLETE only after:
 The user explicitly approved all recommended dispositions in sections A–E, with all caveats, provenance labels and deferred details retained. Canonical decision record: [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md).
 
 This approval closes the human review of the package, not the Stage 01 completion gates. GAP-032 is dispositioned as accepted reconstruction; GAP-031 and GAP-033–039 remain open/partial pending independent verification and detailed evidence. AUDIT-03.5, AUDIT-05 and AUDIT-06 are not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+
+
+## 6. Package B/C technical specification supplement — 2026-12-19
+
+See [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md) for the consolidated detailed architecture contract. It covers API error/success envelope, validation, idempotency, compatibility, ownership/classification, physical MVP schema boundary, storage lifecycle/failure protocol, job/event delivery/recovery, agent security, secrets lifecycle, infrastructure profiles and backup/restore procedure.
+
+The detailed specification supports architecture-level PASS WITH LIMITATIONS for AC-03–AC-12. It does not close runtime/operational delivery gates: those remain explicitly listed in AUDIT_05_ACCEPTANCE_CRITERIA.md and the future implementation stages. GAP-033–039 are not represented as operationally delivered.
