@@ -45,3 +45,7 @@ This is a truthful Stage 01 architecture acceptance assessment, not a statement 
 3. Define approved evidence thresholds for architecture-level versus implementation-level criteria.
 4. Run missing security, backup/restore, and operational verification before final AUDIT-06.
 5. Obtain explicit user acceptance before marking AC-13 or Stage 01 complete.
+
+## 4. User approval of acceptance baseline and architecture proposals — 2026-12-19
+
+The user explicitly approved the reconstructed FR/NFR/AC baseline and architecture directions in packages B and C, with all caveats retained. This resolves the human approval requirement for the reconstructed baseline and proposal-level architecture directions. It does not convert partial evidence into PASS: AC-02–AC-12 remain PARTIAL until mappings, detailed contracts, security/operations plans and verification evidence are complete. AC-13 remains NOT MET until AUDIT-03.5, AUDIT-04/05/06 and all GAP dispositions pass and the user separately accepts Stage 01. AUDIT-05 remains PRELIMINARY — BLOCKED / NOT PASSED.
