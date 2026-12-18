@@ -102,3 +102,26 @@
 
 .ams-diagram-canvas{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 .ams-diagram-svg{min-width: min(100%, 640px)}
+
+
+/* AI Academy lesson reader: inline right pane with an optional fullscreen view */
+.lesson-panel-reader{min-width:0;max-height:calc(100vh - 230px);overflow:auto;overscroll-behavior:contain;padding:clamp(16px,2vw,26px)}
+.lesson-panel-reader .lesson-content-wrap{max-width:none}
+.lesson-panel-reader .lesson-reading-layout{grid-template-columns:145px minmax(0,1fr);gap:18px}
+.lesson-panel-reader .lesson-content{max-width:none;padding:clamp(15px,1.8vw,24px);font-size:14px;line-height:1.8}
+.lesson-panel-reader .lesson-toc{max-height:calc(100vh - 360px)}
+.lesson-reader-actions{justify-content:flex-end;margin:0 0 10px}
+.lesson-reader-actions .btn,.lesson-modal-navigation .btn{font-size:12px}
+.lesson-modal-navigation{gap:7px}
+.lesson-modal-navigation .btn:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:1100px){
+ .lesson-panel-reader .lesson-reading-layout{grid-template-columns:1fr;gap:10px}
+ .lesson-panel-reader .lesson-toc{position:relative;top:auto;max-height:150px;overflow:auto;border-right:0;border-bottom:1px solid var(--ams-reading-line);padding:0 0 8px}
+ .lesson-panel-reader .lesson-toc a{display:inline-block;padding:5px 8px;border-left:0;border-bottom:2px solid transparent}
+ .lesson-panel-reader .lesson-toc a.is-active{border-left:0;border-bottom-color:var(--ams-reading-accent)}
+}
+@media(max-width:740px){
+ .lesson-panel-reader{max-height:none;overflow:visible;padding:16px}
+ .lesson-modal-navigation{flex-wrap:nowrap}
+ .lesson-modal-navigation .btn{padding:7px 9px;font-size:11px}
+}
