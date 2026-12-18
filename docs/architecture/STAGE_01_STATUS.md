@@ -17,7 +17,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | AUDIT-03.5 | Final traceability audit passes | PASS WITH LIMITATIONS | AUDIT_03_5_FINAL_TRACEABILITY.md |
 | Package B — API/data/reliability | Architecture contracts for APIs, ownership, storage and jobs/events defined; implementation gates explicitly deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #4; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle, infrastructure and operations architecture defined; runtime/operational gates deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #5; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; SECURITY_CONTROL_MATRIX.md; SECURITY_INFRASTRUCTURE.md; INFRASTRUCTURE_PROFILES.md |
-| AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
+| AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS — 23 Markdown files rechecked; zero broken relative links | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-12 architecture dispositions verified; AC-13 held for final integration and explicit acceptance | PRELIMINARY — READY FOR INDEPENDENT REVIEW | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review after independent AUDIT-05 and integrated evidence reconciliation | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
 | MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c and ababdc1; post-merge main quality run PASS on b76c9e08; latest docs-only main run pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
@@ -146,3 +146,16 @@ Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending al
 - Infrastructure/operations: Light/Standard/Extended semantics, no invented SLOs, measurement protocol, backup/restore procedure and controlled updates.
 - AC-03–AC-12 are provisionally PASS WITH LIMITATIONS at architecture-specification level. Runtime/operational evidence remains explicitly deferred and must be implemented/tested before enabling those capabilities.
 - Package B/C issues remain open pending independent review and any required corrections. AUDIT-05 is not yet passed; AUDIT-06 remains blocked. Stage 01 remains IN_PROGRESS; Stage 02 blocked.
+
+
+## 12. Latest Package B/C and integrated audit checkpoint — 2026-12-19
+
+- Added PACKAGE_BC_DETAILED_SPECIFICATIONS.md for GAP-033–039 / AC-03–AC-12.
+- Package B/C architecture baselines are complete: API envelope/version/idempotency/compatibility; ownership/classification/migration; storage access/integrity/lifecycle/failure; jobs/events retry/idempotency/recovery; agent manifest/sandbox/approval/audit; secrets lifecycle; infrastructure profiles and backup/restore procedure.
+- AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS at architecture-specification level; AC-13 pending final gates.
+- AUDIT-04 refreshed: 23 architecture Markdown files checked; zero broken relative links; platform stack precedence resolved; approved Package B/C principles and deferred implementation boundaries consistent. Result remains PASS WITH OPEN FINDINGS.
+- AUDIT-05 evidence review is complete but final integrated review remains pending.
+- AUDIT-06 remains PRELIMINARY / NOT PASSED until current-head CI, final PCS reconciliation and final integrated review complete.
+- Implementation/operational gates remain explicit: operation-level OpenAPI, target Academy/multi-user schema, storage adapter, queue/worker fault tests, agent sandbox, managed secrets, host resource measurement and restore drill.
+- Latest working branch head at this checkpoint: 993387ef185cc89416e82f8d457fc0e70085d511. Latest-head CI is still being observed.
+- Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED; separate final user acceptance is still required.
