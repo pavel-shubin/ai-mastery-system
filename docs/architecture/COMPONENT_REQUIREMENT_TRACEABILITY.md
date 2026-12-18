@@ -37,10 +37,10 @@ This reverse matrix starts from each approved architecture component and maps it
 
 | Component | Primary requirements | Supporting NFRs | Acceptance criteria | Ownership / boundary |
 |---|---|---|---|---|
-| Identity & Access / RBAC | FR-014 | NFR-001, NFR-002, NFR-010 | AC-08 | Platform-owned identity authority; server-side authorization. |
-| API Gateway / Application API | FR-001, FR-013 | NFR-007, NFR-008 | AC-02, AC-04 | Versioned REST/OpenAPI and typed schemas. |
+| Identity & Access / RBAC | FR-007, FR-013, FR-014 | NFR-001, NFR-002, NFR-010 | AC-08, AC-09 | Platform-owned identity authority; server-side authorization for agent execution, permission-scoped connectors and user access. |
+| API Gateway / Application API | FR-001–FR-018 as exposed by module APIs | NFR-007, NFR-008 | AC-02, AC-03, AC-04 | Shared versioned REST/OpenAPI interface, typed schemas and module-owned authorization contracts. |
 | Model Gateway | FR-005, FR-012, FR-013 | NFR-001, NFR-004, NFR-008 | AC-04, AC-10 | Central provider routing and server-side credential boundary. |
-| Storage Service | FR-004, FR-015 | NFR-001, NFR-005, NFR-007 | AC-05, AC-06 | Provider-neutral object operations; metadata ownership separated from bytes. |
+| Storage Service | FR-004, FR-006, FR-009, FR-015 | NFR-001, NFR-005, NFR-007 | AC-05, AC-06 | Provider-neutral object operations; metadata ownership separated from bytes for knowledge, development and research artifacts. |
 | Job/Event Service | FR-008, FR-016 | NFR-006, NFR-015 | AC-07, AC-12 | Durable state, idempotency, retry, dead-letter and correlation. |
 | Secrets Boundary | FR-012, FR-013, FR-018 | NFR-001, NFR-004 | AC-08, AC-10, AC-11 | Restricted injection, rotation, revocation and redaction. |
 | Observability & Audit | FR-017, FR-018 | NFR-001, NFR-004, NFR-015 | AC-09, AC-12 | Restricted audit/operations ownership; secret-safe events. |
@@ -51,7 +51,7 @@ This reverse matrix starts from each approved architecture component and maps it
 
 | Store / interface | Requirements | Acceptance criteria | Evidence |
 |---|---|---|---|
-| PostgreSQL relational store | FR-015, FR-018; NFR-005, NFR-007 | AC-05, AC-11, AC-12 | DATA_OWNERSHIP_MATRIX.md; physical schema inventory below. |
+| PostgreSQL relational store | FR-002–FR-011, FR-014–FR-018; NFR-005, NFR-007, NFR-010, NFR-015 | AC-03, AC-05, AC-08, AC-12 | DATA_OWNERSHIP_MATRIX.md; verified MVP tables plus target module-owned relational metadata and lifecycle. |
 | pgvector index | FR-004, FR-009, FR-015; NFR-005 | AC-05, AC-06 | API_DATA_RELIABILITY.md; Knowledge Hub retrieval boundary. |
 | Object Storage | FR-004, FR-006, FR-009, FR-015; NFR-005 | AC-05, AC-06 | Storage Service Protocol; DATA_OWNERSHIP_MATRIX.md. |
 | REST/OpenAPI | FR-001–FR-018 as exposed by module APIs; NFR-008 | AC-02, AC-04 | MODULE_API_CONTRACTS.md; generated OpenAPI verification plan. |
