@@ -234,7 +234,7 @@ def seed_additional_lessons(db: Session):
     if prompt_course is None:
         prompt_course = Course(
             title='A2 — Prompt Engineering',
-            description='Practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts.',
+            description='Ten bilingual lessons covering practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts. Recommended sequence: Stack A followed by Stack B.',
             level='Beginner',
             sort_order=3
         )
