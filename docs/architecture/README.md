@@ -10,7 +10,7 @@ This directory contains reconstructed and derived working artifacts for the Stag
 |---|---|---|---|
 | [Requirements baseline](REQUIREMENTS_BASELINE.md) | FR-001–FR-018, NFR-001–NFR-015, AC-01–AC-13 | RECONSTRUCTED / REVIEW REQUIRED | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) |
 | [API, data and reliability contracts](API_DATA_RELIABILITY.md) | GAP-033–036 | DERIVED / PROPOSED | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) |
-| [Security and infrastructure](SECURITY_INFRASTRUCTURE.md) | GAP-037–039 | DERIVED / PROPOSED | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) |
+| [Security and infrastructure](SECURITY_INFRASTRUCTURE.md) | GAP-037–039 | DERIVED / PROPOSED | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) |\n| [ADR registry](ADR_REGISTRY.md) | ADR-001–ADR-027 | RECONSTRUCTED / PARTIALLY VERIFIED | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) |\n| [Component traceability](COMPONENT_TRACEABILITY.md) | FR/NFR/AC → components, layers and evidence | RECONSTRUCTED / DERIVED | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) |\n| [AUDIT-03.5 report](AUDIT_03_5_FINAL_TRACEABILITY.md) | Final architecture traceability | BLOCKED / NOT PASSED | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) |
 
 ## Approved architecture baseline
 
