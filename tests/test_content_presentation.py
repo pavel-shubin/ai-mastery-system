@@ -59,6 +59,17 @@ class ContentPresentationTests(unittest.TestCase):
         self.assertIn('localStorage.setItem(key', self.html)
         self.assertIn("initLessonReading(id,version)", self.html)
 
+    def test_academy_lessons_open_in_side_panel_and_support_fullscreen_navigation(self):
+        self.assertIn('id="academy-lesson-panel"', self.html)
+        self.assertIn('class="panel lesson-panel-reader"', self.html)
+        self.assertIn('function openLessonFullscreen()', self.html)
+        self.assertIn('function navigateLesson(direction)', self.html)
+        self.assertIn('onclick="navigateLesson(-1)"', self.html)
+        self.assertIn('onclick="navigateLesson(1)"', self.html)
+        self.assertIn('renderLessonInto("academy-lesson-panel"', self.html)
+        self.assertIn('renderLessonInto("lesson-modal-body"', self.html)
+        self.assertIn(".lesson-panel-reader", self.styles)
+
     def test_bilingual_template_registry_has_seven_document_types(self):
         for template_id in (
             'id:"course"', 'id:"module"', 'id:"lesson"', 'id:"article"',
