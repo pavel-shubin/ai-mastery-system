@@ -15,10 +15,10 @@ This is the single status entry point for Stage 01. A task is complete only when
 | Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
 | Package A — requirements/decisions | Reconstructed requirements/ADR provenance accepted; forward/reverse traceability independently reviewed | COMPLETE WITH LIMITATIONS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
 | AUDIT-03.5 | Final traceability audit passes | PASS WITH LIMITATIONS | AUDIT_03_5_FINAL_TRACEABILITY.md |
-| Package B — API/data/reliability | Architecture contracts for APIs, ownership, storage and jobs/events defined; implementation gates explicitly deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #4; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
+| Package B — API/data/reliability | Architecture contracts for APIs, ownership, storage and jobs/events defined; implementation gates explicitly deferred | ARCHITECTURE SPEC COMPLETE — REVIEWED | Issue #4; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle, infrastructure and operations architecture defined; runtime/operational gates deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #5; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; SECURITY_CONTROL_MATRIX.md; SECURITY_INFRASTRUCTURE.md; INFRASTRUCTURE_PROFILES.md |
 | AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS — 23 Markdown files rechecked; zero broken relative links | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
-| AUDIT-05 | AC-01–AC-12 architecture dispositions verified; AC-13 held for final integration and explicit acceptance | PRELIMINARY — READY FOR INDEPENDENT REVIEW | AUDIT_05_ACCEPTANCE_CRITERIA.md |
+| AUDIT-05 | AC-01–AC-12 architecture dispositions verified; AC-13 held for final integration and explicit acceptance | PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED REVIEW PENDING | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review after independent AUDIT-05 and integrated evidence reconciliation | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
 | MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c and ababdc1; post-merge main quality run PASS on b76c9e08; latest docs-only main run pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
 | Release integration | PR #1 and PR #2 safely integrated and verified | PASS | PR #1/#2 merged; Pages deploy 50407471338; post-merge app tests 50407471335 |
@@ -28,10 +28,10 @@ This is the single status entry point for Stage 01. A task is complete only when
 
 | Package | GitHub issue | Work completed so far | Remaining |
 |---|---|---|---|
-| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Package A complete; Issue #3 closed; GAP-031/032 closed; preserve UNKNOWN historical ADR fields |
-| B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Package-level directions approved; complete schemas, target ownership, storage/job semantics and verification evidence; GAP-033–036 partial/open |
-| C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Package-level security principles approved; complete sandbox/secrets details, resource sizing and operational verification; GAP-037–039 partial/open |
-| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 preliminary/blocked | Complete detailed B/C evidence, verify AC-03–AC-12, close remaining gaps and pass AUDIT-05/06 |
+| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC provenance disposition; ADR registry; independently reviewed forward/reverse traceability; AUDIT-03.5 | COMPLETE WITH LIMITATIONS; GAP-031/032 closed; preserve UNKNOWN historical ADR fields |
+| B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/classification/lifecycle matrix; detailed API/storage/job-event contract specification | Architecture specification complete and reviewed; operation-level schemas, adapters/workers and runtime tests remain delivery gates |
+| C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; detailed agent security/secrets lifecycle; Light/Standard/Extended operations and backup/restore baseline | Architecture specification complete and reviewed; runtime security services, measured profiles and restore drill remain delivery gates |
+| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 preliminary pending final integration; AUDIT-06 preliminary/not passed | Complete detailed B/C evidence, verify AC-03–AC-12, close remaining gaps and pass AUDIT-05/06 |
 | E — MVP quality and release | [#7](https://github.com/shubinlabs/ai-mastery-system/issues/7) | 18 Python tests; API smoke tests; Docker Compose validation/build/start/health; Playwright UI tests; PR #1/#2 merged; Pages deploy successful | Observe latest docs-only CI; complete independent locale/reload/accessibility checks; preserve future Academy Mentor/exercise/assessment as Stage 02 scope |
 
 ## 3. Latest successful quality evidence
@@ -159,3 +159,13 @@ Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending al
 - Implementation/operational gates remain explicit: operation-level OpenAPI, target Academy/multi-user schema, storage adapter, queue/worker fault tests, agent sandbox, managed secrets, host resource measurement and restore drill.
 - Latest working branch head at this checkpoint: 993387ef185cc89416e82f8d457fc0e70085d511. Latest-head CI is still being observed.
 - Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED; separate final user acceptance is still required.
+
+
+## 13. Canonical evidence reconciliation — 2026-12-19
+
+- Package A–E approval remains recorded; no repeated approval requested.
+- Package B/C detailed specifications reviewed against six supporting architecture artifacts; all 23 architecture Markdown files have zero broken relative links.
+- AUDIT-04 remains PASS WITH OPEN FINDINGS; the remaining findings are accepted historical provenance limitations and deferred implementation boundaries, not unresolved architecture contradictions.
+- AUDIT-05 criterion evidence: AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 pending integrated final gates.
+- AUDIT-06 remains PRELIMINARY / NOT PASSED pending latest-head CI, final PCS reconciliation and explicit final review.
+- Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
