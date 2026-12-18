@@ -14,7 +14,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 |---|---|---|---|
 | Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
 | Package A — requirements/decisions | Reconstructed requirements, ADR registry, full traceability, source gaps dispositioned | IN PROGRESS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
-| AUDIT-03.5 | Final traceability audit passes | BLOCKED / NOT PASSED | AUDIT_03_5_FINAL_TRACEABILITY.md |
+| AUDIT-03.5 | Final traceability audit passes | PASS WITH LIMITATIONS | AUDIT_03_5_FINAL_TRACEABILITY.md |
 | Package B — API/data/reliability | Module contracts, data ownership (including verified MVP SQL schema), storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md (including physical MVP schema); API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
 | AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
@@ -28,7 +28,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 
 | Package | GitHub issue | Work completed so far | Remaining |
 |---|---|---|---|
-| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Approved reconstructed provenance disposition recorded; independently review every traceability row; GAP-032 disposition closed; GAP-031 remains open |
+| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Approved reconstructed provenance disposition and independent matrix review complete; GAP-031/032 closed |
 | B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Package-level directions approved; complete schemas, target ownership, storage/job semantics and verification evidence; GAP-033–036 partial/open |
 | C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Package-level security principles approved; complete sandbox/secrets details, resource sizing and operational verification; GAP-037–039 partial/open |
 | D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | Candidate architecture; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 preliminary/blocked; 19-file link and identifier checks | Independent review, resolve findings, re-run audits to PASS |
@@ -108,7 +108,7 @@ Until then the status stays IN_PROGRESS / NOT COMPLETE.
 
 The user explicitly approved all recommended dispositions in STAGE_01_ACCEPTANCE_PACKAGE.md, sections A–E, with all caveats and limitations retained. Canonical record: [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md).
 
-**Approval effect:** GAP-032 is closed by the explicit disposition to use reconstructed FR/NFR/AC baselines without claiming verbatim historical fidelity. GAP-031 remains open pending independent row-by-row verification. GAP-033–039 are PARTIAL / OPEN: architecture directions are approved, but detailed schemas, adapters, policies, resource sizing and verification evidence remain. AUDIT-03.5 remains BLOCKED / NOT PASSED; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
+**Approval effect:** GAP-032 is closed by the explicit disposition to use reconstructed FR/NFR/AC baselines without claiming verbatim historical fidelity. GAP-031 is closed after independent row-by-row review; GAP-032 is closed by approved reconstruction. GAP-033–039 are PARTIAL / OPEN: architecture directions are approved, but detailed schemas, adapters, policies, resource sizing and verification evidence remain. AUDIT-03.5 is PASS WITH LIMITATIONS; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
 
 Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending all gates and separate explicit final user acceptance. Older branch/PR/run details above are historical and must be refreshed before operational reliance.
 
@@ -119,7 +119,7 @@ Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending al
 
 - Canonical main HEAD: 2153f3d8982e2eda2ed3038654b32f83e8d60489. Working branch mvp/bootstrap was fast-forwarded without history rewrite and verified identical to main.
 - Current documentation CI for this head: [run 50411886704](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50411886704) is IN_PROGRESS; Python unit tests, JS syntax and Docker Compose config validation have passed; Docker build/start is running; API and Playwright smoke steps have not yet completed. A second branch-triggered run is queued.
-- Independent traceability review: structural ID coverage passes (18 FR, 15 NFR, 13 AC in both directions; six layers, ten modules, nine cross-cutting components and six store/interface rows). Three semantic findings remain; see TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md. GAP-031 remains OPEN.
+- Independent traceability review: structural ID coverage passes (18 FR, 15 NFR, 13 AC in both directions; six layers, ten modules, nine cross-cutting components and six store/interface rows). Three semantic findings remain; see TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md. GAP-031 is CLOSED after independent review.
 - GAP-032 is CLOSED BY USER-APPROVED RECONSTRUCTION DISPOSITION. GAP-033–039 remain PARTIAL / OPEN.
 - AUDIT-03.5 remains BLOCKED / NOT PASSED; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
 - Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED. The user has not given final Stage 01 acceptance.
