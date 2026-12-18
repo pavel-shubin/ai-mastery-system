@@ -19,8 +19,8 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 | Requirements baseline | docs/architecture/REQUIREMENTS_BASELINE.md | RECONSTRUCTED under user authorization | FR/NFR and AC identifier coverage. |
 | ADR registry | docs/architecture/ADR_REGISTRY.md | RECONSTRUCTED / partially verified | Decision directions and known status anchors. |
 | Component traceability | docs/architecture/COMPONENT_TRACEABILITY.md | RECONSTRUCTED / DERIVED | FR/NFR/AC mapping to components and layers. |
-| API/data/reliability contracts | docs/architecture/API_DATA_RELIABILITY.md | DERIVED / PROPOSED | GAP-033–036 design coverage. |
-| Security/infrastructure | docs/architecture/SECURITY_INFRASTRUCTURE.md | DERIVED / PROPOSED | GAP-037–039 design coverage. |
+| API/data/reliability contracts | docs/architecture/API_DATA_RELIABILITY.md, MODULE_API_CONTRACTS.md, DATA_OWNERSHIP_MATRIX.md | DERIVED / PROPOSED | GAP-033–036 design coverage. |
+| Security/infrastructure | docs/architecture/SECURITY_INFRASTRUCTURE.md, SECURITY_CONTROL_MATRIX.md, INFRASTRUCTURE_PROFILES.md | DERIVED / PROPOSED | GAP-037–039 design coverage. |
 | Original ADR source files | Not present in current canonical branch tree | UNKNOWN / UNAVAILABLE | Historical decision verification incomplete. |
 | Original full FR/NFR/AC texts | Not present in current canonical branch tree | UNKNOWN / UNAVAILABLE | Reconstruction is authorized but not source-equivalent. |
 
