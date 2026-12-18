@@ -29,11 +29,11 @@
 | MVP-11 | Unknown lesson returns 404 | API smoke test | CI PASS on run 50404711297 |
 | MVP-12 | Browser A/B/AB/BA mode selection and lesson counts | Playwright browser test | CI PASS on push run 50405643347; A/B/AB/BA modes exercised in headless browser |
 | MVP-13 | Browser reader side panel and fullscreen open/close | Playwright browser test | CI PASS on push run 50405643347 |
-| MVP-14 | Browser fullscreen previous/next navigation | CI PASS on push run 50405643347 | NOT VERIFIED |
+| MVP-14 | Browser fullscreen previous/next navigation | Playwright browser test | CI PASS on push run 50405643347 |
 | MVP-15 | Generated table of contents and reading-position restore | Existing structural tests + browser test extension | CI PASS for generated TOC and local reading-position storage in Playwright run 50405643347; full reload/restore behavior still needs direct assertion |
-| MVP-16 | Seven bilingual templates appear in Academy | Playwright browser test + structural test | PENDING latest run |
-| MVP-17 | Theme toggle | Playwright browser test + structural test | PENDING latest run |
-| MVP-18 | Responsive mobile layout | Playwright browser test + structural CSS checks | PENDING latest run |
+| MVP-16 | Seven bilingual templates appear in Academy | Playwright browser test + structural test | CI PASS on push run 50405643347 |
+| MVP-17 | Theme toggle | Playwright browser test + structural test | CI PASS on push run 50405643347 |
+| MVP-18 | Responsive mobile layout | Playwright browser test + structural CSS checks | CI PASS on push run 50405643347 |
 | MVP-19 | Localized content, diagrams, callouts, and template syntax render correctly in real browser | Manual/browser content coverage | PARTIAL; renderer structural tests pass, diagram/callout coverage in browser remains incomplete |
 | MVP-20 | User's local Docker app opens in browser | User confirmation | USER SMOKE PASS |
 
