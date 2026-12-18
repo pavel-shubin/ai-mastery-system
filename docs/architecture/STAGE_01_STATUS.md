@@ -13,14 +13,14 @@ This is the single status entry point for Stage 01. A task is complete only when
 | Gate | Required outcome | Current status | Evidence |
 |---|---|---|---|
 | Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
-| Package A — requirements/decisions | Reconstructed requirements, ADR registry, full traceability, source gaps dispositioned | IN PROGRESS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md |
+| Package A — requirements/decisions | Reconstructed requirements, ADR registry, full traceability, source gaps dispositioned | IN PROGRESS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
 | AUDIT-03.5 | Final traceability audit passes | BLOCKED / NOT PASSED | AUDIT_03_5_FINAL_TRACEABILITY.md |
-| Package B — API/data/reliability | Module contracts, data ownership (including verified MVP SQL schema), storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
+| Package B — API/data/reliability | Module contracts, data ownership (including verified MVP SQL schema), storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md (including physical MVP schema); API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
 | AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
-| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c; post-merge main quality run PASS | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
+| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c and ababdc1; post-merge main quality run PASS on b76c9e08; latest docs-only main run pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
 | Release integration | PR #1 then PR #2 safely integrated and verified | NOT MERGED | PR #1 and PR #2 |
 | Explicit user acceptance | User accepts Stage 01 and Architecture 1.0.0 | NOT RECEIVED | Required final approval |
 
@@ -31,13 +31,15 @@ This is the single status entry point for Stage 01. A task is complete only when
 | A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Verify original ADR sources/statuses or obtain explicit dispositions; independent review; close GAP-031/032 |
 | B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Approve detailed contracts; map physical MVP schema; verify storage/reliability criteria; close GAP-033–036 |
 | C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Approve profile/controls; verify resource availability and operational evidence; close GAP-037–039 |
-| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | Candidate architecture; preliminary AUDIT-04/05/06; cross-document link and identifier checks | Independent review, resolve findings, re-run audits to PASS |
-| E — MVP quality and release | [#7](https://github.com/shubinlabs/ai-mastery-system/issues/7) | 18 Python tests; API smoke tests; Docker Compose validation/build/start/health; Playwright UI tests | Observe current-head CI; finish diagram/callout/accessibility coverage; ordered PR integration |
+| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | Candidate architecture; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 preliminary/blocked; 19-file link and identifier checks | Independent review, resolve findings, re-run audits to PASS |
+| E — MVP quality and release | [#7](https://github.com/shubinlabs/ai-mastery-system/issues/7) | 18 Python tests; API smoke tests; Docker Compose validation/build/start/health; Playwright UI tests; PR #1/#2 merged; Pages deploy successful | Observe latest docs-only CI; complete independent locale/reload/accessibility checks; preserve future Academy Mentor/exercise/assessment as Stage 02 scope |
 
 ## 3. Latest successful quality evidence
 
-**Push run:** [50406759970](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50406759970) — SUCCESS.  
-**PR run:** [50406766757](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50406766757) — SUCCESS.
+**Push run:** [50407026691](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407026691) — SUCCESS.  
+**PR run:** [50407033546](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407033546) — SUCCESS.  
+**Post-merge main run:** [50407471335](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407471335) — SUCCESS.  
+**Latest documentation-only main run:** [50408342700](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50408342700) — IN PROGRESS at last check.
 
 All steps passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4:
 - Python unit tests.
@@ -85,7 +87,7 @@ Remaining test limitations: independent UI-language/content-language selection, 
 - PR #2 added the bilingual static website and Pages workflow and was merged with normal merge commit b76c9e08b1921de3440db79fc72782c528afb41a.
 - Pages deployment succeeded: [run 50407471338](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407471338). Intended URL: https://shubinlabs.github.io/ai-mastery-system/.
 - Main application quality workflow passed after merge: [run 50407471335](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407471335).
-- Working branch mvp/bootstrap was fast-forwarded to main at b76c9e08b1921de3440db79fc72782c528afb41a; no force push or history rewrite was used.
+- Working branch mvp/bootstrap was fast-forwarded to main after integration; no force push or history rewrite was used. Keep it fast-forward synchronized after documentation updates.
 - Do not force-push, rewrite history, or delete PostgreSQL volumes.
 - Stage 02 remains blocked until Stage 01 passes and receives explicit user acceptance.
 
