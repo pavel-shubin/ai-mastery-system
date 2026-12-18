@@ -111,3 +111,5 @@ The user explicitly approved all recommended dispositions in STAGE_01_ACCEPTANCE
 **Approval effect:** GAP-032 is closed by the explicit disposition to use reconstructed FR/NFR/AC baselines without claiming verbatim historical fidelity. GAP-031 remains open pending independent row-by-row verification. GAP-033–039 are PARTIAL / OPEN: architecture directions are approved, but detailed schemas, adapters, policies, resource sizing and verification evidence remain. AUDIT-03.5 remains BLOCKED / NOT PASSED; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
 
 Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending all gates and separate explicit final user acceptance. Older branch/PR/run details above are historical and must be refreshed before operational reliance.
+
+- [Independent traceability review — 2026-12-19](TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md): structural identifier coverage PASS; three semantic mapping findings remain; GAP-031 open.
