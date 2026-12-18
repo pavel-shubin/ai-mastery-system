@@ -111,3 +111,8 @@ This result does not authorize Stage 02, does not close any gap, and does not ma
 The user explicitly approved the reconstructed requirements and ADR disposition in Stage 01 Acceptance Package section A. FR-001–FR-018, NFR-001–NFR-015 and AC-01–AC-13 are accepted as reconstructed baselines, not verbatim historical texts. ADR-001–ADR-010 are accepted as reconstructed records. ADR-011–ADR-027 are accepted only to the extent of recovered titles/anchors; unavailable original wording, rationale, alternatives, dates and status remain UNKNOWN. No historical facts are invented.
 
 This resolves the need to recover original verbatim requirement/ADR texts as a prerequisite for the chosen baseline. GAP-032 is CLOSED BY APPROVED DISPOSITION, with historical fidelity limitation retained. It does not validate traceability mappings or prove all decisions. GAP-031 remains OPEN pending independent row-by-row review of forward and reverse matrices. AUDIT-03.5 remains BLOCKED / NOT PASSED until that review and all other evidence checks pass.
+
+
+## 9. Independent traceability review — 2026-12-19
+
+[TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md](TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md) verifies all 18 FR, 15 NFR and 13 AC identifiers in baseline/forward/reverse matrices, plus six layer rows, ten module rows, nine cross-cutting component rows and six store/interface rows. Structural coverage passes. Three semantic findings remain: PostgreSQL reverse mapping omits module-owned relational requirements; API Gateway mapping is inconsistent with REST/OpenAPI interface mapping; Identity & Access mapping under-represents agent and connector requirements. GAP-031 remains OPEN pending correction/re-review; AUDIT-03.5 remains BLOCKED / NOT PASSED.
