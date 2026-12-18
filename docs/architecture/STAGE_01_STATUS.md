@@ -15,7 +15,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
 | Package A — requirements/decisions | Reconstructed requirements, ADR registry, full traceability, source gaps dispositioned | IN PROGRESS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md |
 | AUDIT-03.5 | Final traceability audit passes | BLOCKED / NOT PASSED | AUDIT_03_5_FINAL_TRACEABILITY.md |
-| Package B — API/data/reliability | Module contracts, data ownership, storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
+| Package B — API/data/reliability | Module contracts, data ownership (including verified MVP SQL schema), storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
 | AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
@@ -61,6 +61,7 @@ Remaining test limitations: independent UI-language/content-language selection, 
 - [ADR registry](ADR_REGISTRY.md)
 - [Requirements baseline](REQUIREMENTS_BASELINE.md)
 - [Component traceability](COMPONENT_TRACEABILITY.md)
+- [Reverse component traceability](COMPONENT_REQUIREMENT_TRACEABILITY.md)
 - [Module API contracts](MODULE_API_CONTRACTS.md)
 - [Data ownership matrix](DATA_OWNERSHIP_MATRIX.md)
 - [API/data/reliability](API_DATA_RELIABILITY.md)
