@@ -28,7 +28,7 @@ The exact authentication mechanism, error schema, pagination envelope, API versi
 
 | Module | Proposed resource surface | Core operations | Authoritative owner | Dependencies | Authorization boundary |
 |---|---|---|---|---|---|
-| M1 AI Academy | /academy/courses, /academy/lessons, /academy/progress, /academy/learning-paths | List course/lesson; retrieve localized/versioned lesson; update progress; manage learning paths | AI Academy | Identity, Knowledge Hub read contract, storage for media | academy:read; academy:progress:write; academy:content:manage |
+| M1 AI Academy | Source proposal: /academy/curriculum, /academy/tracks, /academy/courses, /academy/courses/{id}, /academy/courses/{id}/lessons, /academy/lessons/{id}, /academy/lessons/{id}/complete, /academy/progress, /academy/progress/summary, /academy/exercises/{id}/submissions, /academy/assessments/{id}/attempts, /academy/learning-path, /academy/recommendations, /academy/skills, /academy/skills/profile, /academy/mentor/conversations, /academy/settings | Curriculum/catalogue; localized/versioned lesson; completion/progress; exercise submissions; assessment attempts; learning path/recommendations; skill profile; Mentor conversation; settings | AI Academy | Identity, Knowledge Hub, Storage, Model Gateway for Mentor, Job/Event for assessments/recommendations | academy:read; academy:progress:write; academy:practice:submit; academy:assessment:attempt; academy:mentor:use; academy:settings:write; academy:content:manage |
 | M2 Prompt Lab | /prompts, /prompts/{id}/versions, /prompts/{id}/evaluations | Create/read/update/archive prompt; create version; compare versions; submit evaluation | Prompt Lab | Identity, Model Gateway, Knowledge Hub | prompts:read; prompts:write; prompts:evaluate |
 | M3 Knowledge Hub | /knowledge/items, /knowledge/sources, /knowledge/search, /knowledge/collections | Ingest source; create/update item; retrieve; search; manage collection; export/delete | Knowledge Hub | Identity, Storage, vector index, Job/Event Service | knowledge:read; knowledge:write; knowledge:admin |
 | M4 Model Intelligence | /models, /providers, /models/{id}/capabilities, /models/compare | List/refresh model metadata; retrieve capabilities; compare; mark source freshness | Model Intelligence | Model Gateway, external metadata adapters, Research Lab | models:read; models:curate |
@@ -89,3 +89,7 @@ The current MVP implements portions of M1 AI Academy and M2 Prompt Lab plus plat
 - Verify error responses and logs do not expose secrets or sensitive payloads.
 
 **Disposition:** This catalogue establishes a reviewable contract baseline. GAP-033 remains OPEN until all operation schemas are versioned, security scopes are approved, and Package D independently verifies ownership and compatibility.
+
+### M1 — Academy source contract reconciliation
+
+The detailed Academy 1.0 source proposal and its full endpoint groups are mapped in [AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md). Its paths are target contract proposals. Existing implemented routes differ in places; additive compatibility or a migration plan is required before changing existing API paths. The source also requires independent UI-language and learning-content-language settings, which the current smoke suite does not yet prove.
