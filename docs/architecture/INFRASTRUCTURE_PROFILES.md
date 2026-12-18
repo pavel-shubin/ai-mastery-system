@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Infrastructure Profiles
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED / PROPOSED — REVIEW REQUIRED  
+**Status:** USER-APPROVED PLANNING PROFILE MODEL — RESOURCE ENVELOPES UNMEASURED / UNAPPROVED  
 **Gap:** GAP-039  
 **Decision basis:** Approved local-first Mac deployment, Docker Compose, localhost-only exposure, cloud deferred, portability retained. The resource envelopes below are planning proposals, not approved host requirements or measured capacity guarantees.
 
@@ -88,3 +88,7 @@ Each deployable profile must define:
 The architecture record does not currently contain approved latency, throughput, availability, recovery-time (RTO), recovery-point (RPO), retention, or maximum-dataset targets. Those values must be derived from workload expectations and explicitly approved; the resource envelopes above do not imply SLO compliance.
 
 **Disposition:** A concrete, reviewable initial profile proposal now exists. GAP-039 remains OPEN until host resource availability is checked, profile values are approved, and backup/restore and operational checks are demonstrated.
+
+## 7. User approval boundary — 2026-12-19
+
+The user approved Light, Standard and Extended as planning profile categories only. The numeric CPU/RAM/disk envelopes in this document remain planning estimates, not approved host requirements or measured capacity guarantees. Validate against actual host/workload and backup/restore evidence before enforcing or declaring profiles operationally ready. GAP-039 remains PARTIAL / OPEN.
