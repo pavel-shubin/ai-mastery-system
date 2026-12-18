@@ -34,7 +34,7 @@
 | MVP-16 | Seven bilingual templates appear in Academy | Playwright browser test + structural test | CI PASS on push run 50405643347 |
 | MVP-17 | Theme toggle | Playwright browser test + structural test | CI PASS on push run 50405643347 |
 | MVP-18 | Responsive mobile layout | Playwright browser test + structural CSS checks | CI PASS on push run 50405643347 |
-| MVP-19 | Localized content, diagrams, callouts, and template syntax render correctly in real browser | Manual/browser content coverage | PARTIAL; renderer structural tests pass, diagram/callout coverage in browser remains incomplete |
+| MVP-19 | Localized content, diagrams, callouts, and template syntax render correctly in real browser | API + Playwright renderer sample + structural tests | PARTIAL: RU/EN API and callout/SVG diagram sample pass in run 50406759970; full content corpus/template syntax and accessibility review remain open |
 | MVP-20 | User's local Docker app opens in browser | User confirmation | USER SMOKE PASS |\n| MVP-21 | UI language and learning-content language can be selected independently | Academy 1.0 source requirement; end-to-end test not yet present | NOT VERIFIED — current browser test uses one Academy locale |\n| MVP-22 | Full Academy 1.0 scope: twelve directions, exercises, assessments, competencies, recommendations and learning history | Academy 1.0 source proposal; current MVP inventory | DEFERRED TO STAGE 02 — architecture must support it; not a Stage 01 MVP implementation gate |\n| MVP-23 | Six AI Mentor modes, contextual tutoring, review and assessment | Academy 1.0 source proposal | DEFERRED — AI Mentor is not implemented in current MVP |
 
 ## 3. Target architecture capabilities outside MVP scope
@@ -63,4 +63,4 @@ PR #1 may be integrated only when:
 
 PR #2 follows PR #1 and requires its own Pages build/deploy validation after the base branch changes.
 
-**Current decision:** the expanded push-triggered browser gate passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4. Await the matching PR-triggered gate on the latest head before integration.
+**Current decision:** the expanded push-triggered browser gate passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4. Push and PR browser gates passed on commit ababdc14ee12404f8ae78bce25ec543ba14357ad (runs 50406759970 and 50406766757). Latest documentation-only audit changes still require their own checks before integration.
