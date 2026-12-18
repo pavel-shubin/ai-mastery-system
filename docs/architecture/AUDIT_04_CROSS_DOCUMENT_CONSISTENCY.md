@@ -55,3 +55,18 @@ AUDIT-04 is **PRELIMINARY — BLOCKED / NOT PASSED**. Structural checks pass, bu
 2. Packages B and C obtain required review/approval for their detailed contracts and profiles.
 3. Package D validates every ownership/dependency/contract relationship against the approved source decisions.
 4. Re-run AUDIT-04 after those reviews; preserve this preliminary result in history.
+
+### AUD-04-05 — Platform frontend stack decision conflict
+
+**Severity:** HIGH  
+**Evidence:** The prior architecture package continuity records React/Next.js/TypeScript as the target Platform stack. The user's Library contains AI Academy 1.0 — Детальная архитектура и план реализации (version 1.0.0, status Architecture Proposal), which explicitly specifies preserving Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose and Vanilla HTML/CSS/JavaScript, and discourages a heavy frontend framework without justification. The delivered MVP currently uses Vanilla HTML/CSS/JavaScript.  
+**Impact:** The final target frontend stack cannot be stated as unambiguous until the approved Platform package source and the Academy proposal's precedence/supersession are reconciled.  
+**Remediation:** Recover the approved Platform package decision or obtain explicit user disposition. Do not begin a frontend framework migration before resolution.  
+**Owner package:** A (#3) and D (#6).
+
+### AUD-04-06 — Academy 1.0 detailed source proposal located
+
+**Severity:** MEDIUM  
+**Evidence:** A 25-page AI Academy 1.0 Architecture Proposal was found in the user's Library. It defines the Academy hierarchy, twelve learning directions, bilingual UI/content with independent language selection, six AI Mentor modes, learning paths/skills, data entities, API groups, security and acceptance criteria.  
+**Impact:** Earlier M1 API/data matrices were too generic to fully represent Academy-specific target scope.  
+**Remediation:** Added AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md and aligned M1 API/data proposals. Stage 02 owns curriculum implementation; Stage 01 must preserve the architectural contracts. Independent UI/content locale selection remains unverified in the current MVP.
