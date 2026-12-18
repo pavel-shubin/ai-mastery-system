@@ -38,7 +38,7 @@ Do not rename, remove, add, or reorder layers or modules without explicit approv
 
 Stage 01 — AI Mastery System Architecture 1.0.0 is not complete. AUDIT-03.5 and AUDIT-04–06 remain open; GAP-031–039 require resolution and evidence. Do not start Stage 02 until Stage 01 passes its acceptance criteria and receives explicit approval.
 
-See the PCS repository's AMS continuity registers for the authoritative session state.
+See the PCS repository's AMS continuity registers for the authoritative session state. For the live Stage 01 work packages, audit gates, evidence and release status, see the [Stage 01 execution dashboard](docs/architecture/STAGE_01_STATUS.md).
 
 ## Start locally
 
