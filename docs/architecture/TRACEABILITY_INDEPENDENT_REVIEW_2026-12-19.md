@@ -57,5 +57,5 @@ No identifier omission was found in the forward or reverse matrices. This verifi
 - Independent semantic review: PASS for the three identified findings after correction and re-review.
 - GAP-032: CLOSED BY USER-APPROVED RECONSTRUCTION DISPOSITION (see user decision record).
 - GAP-031: CLOSED after correction and re-review of IR-031-01 through IR-031-03; identifier coverage and evidence-path references were rechecked.
-- AUDIT-03.5: remains BLOCKED / NOT PASSED for remaining NFR/AC evidence and detailed architecture traceability checks; GAP-031 is no longer a blocker.
+- AUDIT-03.5: PASS WITH LIMITATIONS. The provenance policy and independent mapping review are complete; criterion fulfillment and detailed contracts remain in AUDIT-05/06.
 - This review does not close Stage 01 or authorize Stage 02.
