@@ -146,7 +146,7 @@ Confirmed package-level decisions:
 - Engineering: contract-first design, test layers, quality gates, SemVer and controlled CI/CD.
 - Operations: local observability, backup/DR, controlled updates and resource profiles.
 
-These are architecture package decisions, not evidence that the current vanilla-JS MVP already implements the target platform stack or all quality controls. A detailed AI Academy 1.0 proposal in the user's Library instead says to preserve the current Vanilla HTML/CSS/JavaScript stack. This creates an unresolved decision conflict; see AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md. The target frontend stack must be resolved from authoritative approved package sources before final architecture approval.
+These are approved Platform package decisions, not evidence that the current Vanilla-JS MVP already implements the target platform stack or all quality controls. The user approved React + Next.js + TypeScript in Platform Architecture Package 3 on 2026-12-16. The AI Academy proposal's recommendation to preserve Vanilla HTML/CSS/JavaScript is superseded for the target platform; see AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md. The current MVP remains a legacy implementation baseline; migration planning belongs to Stage 05/implementation planning.
 
 ## 11. Requirements and decision traceability
 
