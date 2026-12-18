@@ -47,12 +47,13 @@ const renderDiagram=function(source){
  if(!nodes.length)return '<div class="ams-diagram-fallback">Diagram syntax not recognized. Use flowchart LR and connections such as A[Input] --&gt; B[Output].</div>';
  const vertical=direction==="TB"||direction==="TD"||direction==="BT";
  const width=vertical?250:Math.max(250,nodes.length*190+30),height=vertical?nodes.length*112+35:142;
- const positions={};
- nodes.forEach(function(node,index){positions[node.id]=vertical?{x:48,y:18+index*112}:{x:20+index*190,y:35}});
+ const positions={},reverse=direction==="RL"||direction==="BT";
+ nodes.forEach(function(node,index){const slot=reverse?nodes.length-1-index:index;positions[node.id]=vertical?{x:48,y:18+slot*112}:{x:20+slot*190,y:35}});
  const marker="ams-arrow-"+(++diagramSequence),parts=['<svg class="ams-diagram-svg" viewBox="0 0 '+width+" "+height+'" role="group" aria-label="Interactive process diagram"><defs><marker id="'+marker+'" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="currentColor"></path></marker></defs>'];
  edges.forEach(function(edge){
   const a=positions[edge[0]],b=positions[edge[1]];if(!a||!b)return;
-  const x1=vertical?a.x+76:a.x+150,y1=vertical?a.y+58:a.y+29,x2=vertical?b.x+76:b.x-10,y2=vertical?b.y-10:b.y+29;
+  const forward=vertical?a.y<b.y:a.x<b.x;
+  const x1=vertical?a.x+76:(forward?a.x+152:a.x-10),y1=vertical?(forward?a.y+58:a.y-10):a.y+29,x2=vertical?b.x+76:(forward?b.x-10:b.x+152),y2=vertical?(forward?b.y-10:b.y+58):b.y+29;
   parts.push('<path class="ams-diagram-edge" d="M'+x1+" "+y1+" L"+x2+" "+y2+'" marker-end="url(#'+marker+')"></path>');
  });
  nodes.forEach(function(node){
