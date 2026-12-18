@@ -20,7 +20,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | AUDIT-04 | Cross-document consistency passes | PRELIMINARY / BLOCKED | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
-| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on ababdc1 (including callout/SVG diagram); latest docs-only head checks pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
+| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c; post-merge main quality run PASS | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
 | Release integration | PR #1 then PR #2 safely integrated and verified | NOT MERGED | PR #1 and PR #2 |
 | Explicit user acceptance | User accepts Stage 01 and Architecture 1.0.0 | NOT RECEIVED | Required final approval |
 
@@ -52,7 +52,7 @@ All steps passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4:
 - Seven templates, theme toggle and mobile layout.
 - Non-destructive Compose cleanup (no volume deletion).
 
-Remaining test limitations: direct reload-and-restore assertion, rendered diagram/callout browser coverage and full WCAG 2.2 AA accessibility audit.
+Remaining test limitations: independent UI-language/content-language selection, full reload-and-restore after a fresh page load, complete content-corpus coverage and full WCAG 2.2 AA accessibility audit. Target Academy Mentor/exercises/assessment are later-stage scope.
 
 ## 4. Architecture evidence index
 
