@@ -27,14 +27,14 @@
 | MVP-09 | Foundation and advanced progress remain independent | API writes and subsequent course reads | CI PASS on run 50404711297 |
 | MVP-10 | Prompt Lab create/list/update/delete | API smoke test | CI PASS on run 50404711297 |
 | MVP-11 | Unknown lesson returns 404 | API smoke test | CI PASS on run 50404711297 |
-| MVP-12 | Browser A/B/AB/BA mode selection and lesson counts | Playwright browser test | PENDING latest run; first attempt exposed a test synchronization issue, now corrected with explicit waits |
-| MVP-13 | Browser reader side panel and fullscreen open/close | Playwright browser test | PENDING latest run |
-| MVP-14 | Browser fullscreen previous/next navigation | Planned extension to Playwright test | NOT VERIFIED |
-| MVP-15 | Generated table of contents and reading-position restore | Existing structural tests + browser test extension | PARTIAL; full browser persistence check not yet evidenced |
+| MVP-12 | Browser A/B/AB/BA mode selection and lesson counts | Playwright browser test | CI PASS on push run 50405643347; A/B/AB/BA modes exercised in headless browser |
+| MVP-13 | Browser reader side panel and fullscreen open/close | Playwright browser test | CI PASS on push run 50405643347 |
+| MVP-14 | Browser fullscreen previous/next navigation | CI PASS on push run 50405643347 | NOT VERIFIED |
+| MVP-15 | Generated table of contents and reading-position restore | Existing structural tests + browser test extension | CI PASS for generated TOC and local reading-position storage in Playwright run 50405643347; full reload/restore behavior still needs direct assertion |
 | MVP-16 | Seven bilingual templates appear in Academy | Playwright browser test + structural test | PENDING latest run |
 | MVP-17 | Theme toggle | Playwright browser test + structural test | PENDING latest run |
 | MVP-18 | Responsive mobile layout | Playwright browser test + structural CSS checks | PENDING latest run |
-| MVP-19 | Localized content, diagrams, callouts, and template syntax render correctly in real browser | Manual/browser content coverage | PARTIAL; renderer structural tests pass, complete content matrix not run |
+| MVP-19 | Localized content, diagrams, callouts, and template syntax render correctly in real browser | Manual/browser content coverage | PARTIAL; renderer structural tests pass, diagram/callout coverage in browser remains incomplete |
 | MVP-20 | User's local Docker app opens in browser | User confirmation | USER SMOKE PASS |
 
 ## 3. Target architecture capabilities outside MVP scope
@@ -63,4 +63,4 @@ PR #1 may be integrated only when:
 
 PR #2 follows PR #1 and requires its own Pages build/deploy validation after the base branch changes.
 
-**Current decision:** do not merge PR #1 yet while the expanded Playwright gate is still being validated.
+**Current decision:** the expanded push-triggered browser gate passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4. Await the matching PR-triggered gate on the latest head before integration.
