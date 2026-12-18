@@ -22,6 +22,9 @@ try {
   const a2 = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2.getByRole("button", { name: "A · Practical" }).click();
   await a2.getByRole("button", { name: "Continue learning" }).click();
+  await page.locator("#academy-detail").waitFor({ state: "visible" });
+  await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
+  await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 10);
   if (await page.locator("#academy-lesson-list .lesson-link").count() !== 10) {
     throw new Error("A-only mode should show ten lessons");
   }
@@ -30,6 +33,8 @@ try {
   const a2Again = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2Again.getByRole("button", { name: "B · Deep" }).click();
   await a2Again.getByRole("button", { name: "Continue learning" }).click();
+  await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
+  await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 10);
   if (await page.locator("#academy-lesson-list .lesson-link").count() !== 10) {
     throw new Error("B-only mode should show ten lessons");
   }
@@ -41,6 +46,8 @@ try {
   const a2Third = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2Third.getByRole("button", { name: "A → B" }).click();
   await a2Third.getByRole("button", { name: "Continue learning" }).click();
+  await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
+  await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 20);
   if (await page.locator("#academy-lesson-list .lesson-link").count() !== 20) {
     throw new Error("AB mode should show twenty lessons");
   }
@@ -49,6 +56,8 @@ try {
   const a2Fourth = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2Fourth.getByRole("button", { name: "B → A" }).click();
   await a2Fourth.getByRole("button", { name: "Continue learning" }).click();
+  await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
+  await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 20);
   if (await page.locator("#academy-lesson-list .lesson-link").count() !== 20) {
     throw new Error("BA mode should show twenty lessons");
   }
