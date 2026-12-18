@@ -1,7 +1,7 @@
 # AMS Stage 01 — Execution Dashboard
 
 **Current stage:** 01 — AI Mastery System Architecture 1.0.0  
-**Overall status:** <strong>IN_PROGRESS / NOT COMPLETE</strong>  
+**Overall status:** IN_PROGRESS / NOT COMPLETE  
 **Target architecture document:** 0.9.0-candidate  
 **Last evidence refresh:** 2026-12-19  
 **Canonical branch:** mvp/bootstrap
@@ -103,3 +103,11 @@ Stage 01 is complete only when:
 6. The user explicitly accepts Stage 01.
 
 Until then the status stays IN_PROGRESS / NOT COMPLETE.
+
+## 8. User approval of package A–E — 2026-12-19
+
+The user explicitly approved all recommended dispositions in STAGE_01_ACCEPTANCE_PACKAGE.md, sections A–E, with all caveats and limitations retained. Canonical record: [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md).
+
+**Approval effect:** GAP-032 is closed by the explicit disposition to use reconstructed FR/NFR/AC baselines without claiming verbatim historical fidelity. GAP-031 remains open pending independent row-by-row verification. GAP-033–039 are PARTIAL / OPEN: architecture directions are approved, but detailed schemas, adapters, policies, resource sizing and verification evidence remain. AUDIT-03.5 remains BLOCKED / NOT PASSED; AUDIT-04 remains PASS WITH OPEN FINDINGS; AUDIT-05 remains PRELIMINARY / BLOCKED; AUDIT-06 remains BLOCKED / NOT PASSED.
+
+Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending all gates and separate explicit final user acceptance. Older branch/PR/run details above are historical and must be refreshed before operational reliance.
