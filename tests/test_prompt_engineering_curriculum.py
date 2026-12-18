@@ -49,12 +49,15 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
                 self.assertIn("## Проверка знаний", lesson["advanced_content_ru"])
                 self.assertIn("## Критерии завершения", lesson["advanced_content_ru"])
 
-    def test_all_track_variants_reference_their_local_lesson_diagram(self):
+    def test_all_track_variants_reference_locale_specific_lesson_diagrams(self):
         for index, lesson in enumerate(PROMPT_ENGINEERING_LESSONS, start=1):
-            expected = f"/a2-visuals/a2-{index:02d}.svg"
+            english = f"/a2-visuals/en/a2-{index:02d}.svg"
+            russian = f"/a2-visuals/ru/a2-{index:02d}.svg"
             with self.subTest(lesson=index):
-                for field in ("content", "content_ru", "advanced_content", "advanced_content_ru"):
-                    self.assertIn(expected, lesson[field], f"{field} missing {expected}")
+                for field in ("content", "advanced_content"):
+                    self.assertIn(english, lesson[field], f"{field} missing {english}")
+                for field in ("content_ru", "advanced_content_ru"):
+                    self.assertIn(russian, lesson[field], f"{field} missing {russian}")
 
     def test_titles_are_unique(self):
         titles = [lesson["title"] for lesson in PROMPT_ENGINEERING_LESSONS]
