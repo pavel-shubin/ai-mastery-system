@@ -1,0 +1,98 @@
+# AMS Stage 01 — Execution Dashboard
+
+**Current stage:** 01 — AI Mastery System Architecture 1.0.0  
+**Overall status:** <strong>IN_PROGRESS / NOT COMPLETE</strong>  
+**Target architecture document:** 0.9.0-candidate  
+**Last evidence refresh:** 2026-12-19  
+**Canonical branch:** mvp/bootstrap
+
+This is the single status entry point for Stage 01. A task is complete only when its evidence is verified and its required approval is recorded. Document creation or a green CI run does not automatically close an architecture gap.
+
+## 1. Overall completion gates
+
+| Gate | Required outcome | Current status | Evidence |
+|---|---|---|---|
+| Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
+| Package A — requirements/decisions | Reconstructed requirements, ADR registry, full traceability, source gaps dispositioned | IN PROGRESS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md |
+| AUDIT-03.5 | Final traceability audit passes | BLOCKED / NOT PASSED | AUDIT_03_5_FINAL_TRACEABILITY.md |
+| Package B — API/data/reliability | Module contracts, data ownership, storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
+| Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
+| AUDIT-04 | Cross-document consistency passes | PRELIMINARY / BLOCKED | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
+| AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
+| AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
+| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on ababdc1 (including callout/SVG diagram); latest docs-only head checks pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
+| Release integration | PR #1 then PR #2 safely integrated and verified | NOT MERGED | PR #1 and PR #2 |
+| Explicit user acceptance | User accepts Stage 01 and Architecture 1.0.0 | NOT RECEIVED | Required final approval |
+
+## 2. Work packages
+
+| Package | GitHub issue | Work completed so far | Remaining |
+|---|---|---|---|
+| A — Requirements and ADRs | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) | Reconstructed FR/NFR/AC; ADR-001–010 reconstructed; ADR-011–027 titles/anchors recovered; traceability matrix; AUDIT-03.5 report | Verify original ADR sources/statuses or obtain explicit dispositions; independent review; close GAP-031/032 |
+| B — API, data and reliability | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) | Ten-module API catalogue; data ownership/lifecycle matrix; storage and job/event proposals | Approve detailed contracts; map physical MVP schema; verify storage/reliability criteria; close GAP-033–036 |
+| C — Security and infrastructure | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) | Security control matrix; secrets lifecycle; proposed Light/Standard/Extended profiles | Approve profile/controls; verify resource availability and operational evidence; close GAP-037–039 |
+| D — Integrated audit | [#6](https://github.com/shubinlabs/ai-mastery-system/issues/6) | Candidate architecture; preliminary AUDIT-04/05/06; cross-document link and identifier checks | Independent review, resolve findings, re-run audits to PASS |
+| E — MVP quality and release | [#7](https://github.com/shubinlabs/ai-mastery-system/issues/7) | 18 Python tests; API smoke tests; Docker Compose validation/build/start/health; Playwright UI tests | Observe current-head CI; finish diagram/callout/accessibility coverage; ordered PR integration |
+
+## 3. Latest successful quality evidence
+
+**Push run:** [50406759970](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50406759970) — SUCCESS.  
+**PR run:** [50406766757](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50406766757) — SUCCESS.
+
+All steps passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4:
+- Python unit tests.
+- Browser JavaScript syntax.
+- Docker Compose configuration.
+- Playwright Chromium installation.
+- Docker image build and Compose startup.
+- Application health and PostgreSQL connectivity.
+- API/curriculum smoke tests.
+- Browser A/B/AB/BA mode selection, real callout and interactive SVG flowchart rendering.
+- Lesson side panel/fullscreen, TOC, previous/next navigation and local reading-position storage.
+- Seven templates, theme toggle and mobile layout.
+- Non-destructive Compose cleanup (no volume deletion).
+
+Remaining test limitations: direct reload-and-restore assertion, rendered diagram/callout browser coverage and full WCAG 2.2 AA accessibility audit.
+
+## 4. Architecture evidence index
+
+- [Architecture 1.0.0 candidate](ARCHITECTURE_1.0.0_CANDIDATE.md)
+- [AI Academy architecture traceability](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md)
+- [ADR registry](ADR_REGISTRY.md)
+- [Requirements baseline](REQUIREMENTS_BASELINE.md)
+- [Component traceability](COMPONENT_TRACEABILITY.md)
+- [Module API contracts](MODULE_API_CONTRACTS.md)
+- [Data ownership matrix](DATA_OWNERSHIP_MATRIX.md)
+- [API/data/reliability](API_DATA_RELIABILITY.md)
+- [Security controls](SECURITY_CONTROL_MATRIX.md)
+- [Infrastructure profiles](INFRASTRUCTURE_PROFILES.md)
+- [MVP acceptance matrix](MVP_ACCEPTANCE_MATRIX.md)
+- [AUDIT-03.5](AUDIT_03_5_FINAL_TRACEABILITY.md)
+- [AUDIT-04](AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md)
+- [AUDIT-05](AUDIT_05_ACCEPTANCE_CRITERIA.md)
+- [AUDIT-06](AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md)
+
+## 5. Resolved platform stack and Academy source
+
+- Platform Architecture Package 3 was explicitly approved by the user on 2026-12-16 with React + Next.js + TypeScript. The retrieved approval record has no ADR identifier.
+- The Library AI Academy 1.0 proposal's Vanilla stack recommendation is superseded for target platform architecture. The current Vanilla MVP is a legacy implementation baseline; migration planning belongs to Stage 05 / implementation stages.
+- The Academy source requires independent UI-language and learning-content-language selection, six AI Mentor modes, exercises/assessments, learning paths and skills. These are target scope, not current MVP implementation. Independent UI/content locale selection remains NOT VERIFIED. The 25-page source is mapped in AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md.
+
+## 6. Release / branch status
+
+- PR #1 restores the full MVP history from mvp/bootstrap to main. It remains open/unmerged pending checks on the latest branch head and release-gate confirmation.
+- PR #2 adds the bilingual static website and Pages deployment. It remains open and dirty/not mergeable until PR #1 is integrated and the PR is re-evaluated.
+- Do not force-push, rewrite history, or delete PostgreSQL volumes.
+- Stage 02 remains blocked until Stage 01 passes and receives explicit user acceptance.
+
+## 7. Definition of done
+
+Stage 01 is complete only when:
+1. All nine gaps have evidence-backed dispositions and required approvals.
+2. AUDIT-03.5, AUDIT-04, AUDIT-05 and AUDIT-06 pass.
+3. Architecture 1.0.0 is internally consistent and approved.
+4. MVP release checks and PR integration are complete.
+5. PCS matches canonical GitHub state.
+6. The user explicitly accepts Stage 01.
+
+Until then the status stays IN_PROGRESS / NOT COMPLETE.

@@ -1,0 +1,63 @@
+name: Application tests
+
+on:
+  push:
+    branches:
+      - main
+      - mvp/bootstrap
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit, browser and configuration tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Python unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check app/static/content-presentation.js
+          node --check app/static/content-templates.js
+          node --check tests/browser_smoke.mjs
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+      - name: Install Playwright browser
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Build and start local-first application
+        run: docker compose up --build -d
+      - name: Wait for application health
+        run: |
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:8000/api/v1/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose ps
+          docker compose logs --tail=100 app db
+          exit 1
+      - name: Run API and curriculum smoke tests
+        run: python tests/smoke_api.py
+      - name: Run browser interaction smoke tests
+        run: node tests/browser_smoke.mjs
+      - name: Stop services without deleting persistent volumes
+        if: always()
+        run: docker compose down
