@@ -151,3 +151,10 @@ Queue/broker technology, persistence model, scheduling engine, retry limits, ret
 ## 6. Gap disposition
 
 GAP-033–GAP-036 remain OPEN until the user reviews and approves the relevant proposals, exact contracts are versioned, and verification evidence is recorded.
+
+## Detailed contract artifacts
+
+- [Module API Contract Catalogue](MODULE_API_CONTRACTS.md) expands GAP-033 with proposed route/resource surfaces, ownership, dependencies, authorization scopes, and common contract rules.
+- [Data Ownership and Lifecycle Matrix](DATA_OWNERSHIP_MATRIX.md) expands GAP-034 with entity families, write authority, consumers, storage class, and lifecycle responsibility.
+
+Both are DERIVED / PROPOSED. They do not represent implemented endpoints or approved physical schemas beyond the existing MVP routes and tables.
