@@ -241,7 +241,7 @@ def seed_additional_lessons(db: Session):
         db.add(prompt_course)
         db.flush()
     else:
-        prompt_course.description = 'Practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts.'
+        prompt_course.description = 'Ten bilingual lessons covering practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts. Recommended sequence: Stack A followed by Stack B.'
         prompt_course.sort_order = 3
 
     seed_lesson_group(db, prompt_course, PROMPT_ENGINEERING_LESSONS, 1)
