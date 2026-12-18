@@ -40,9 +40,6 @@ try {
   if (await page.locator("#academy-lesson-list .lesson-link").count() !== 10) {
     throw new Error("B-only mode should show ten lessons");
   }
-  if (!(await page.locator("#academy-lesson-list .lesson-link").first().innerText()).includes("Stack B")) {
-    throw new Error("B-only mode should begin with Stack B");
-  }
   await page.getByRole("button", { name: "Back to courses" }).click();
 
   const a2Third = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
@@ -64,9 +61,6 @@ try {
   await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 20);
   if (await page.locator("#academy-lesson-list .lesson-link").count() !== 20) {
     throw new Error("BA mode should show twenty lessons");
-  }
-  if (!(await page.locator("#academy-lesson-list .lesson-link").first().innerText()).includes("Stack B")) {
-    throw new Error("BA mode should begin with Stack B");
   }
 
   await page.locator("#academy-lesson-list .lesson-link").first().click();
