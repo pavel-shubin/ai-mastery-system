@@ -1,7 +1,7 @@
 # AUDIT-06 — Final Architecture Review
 
 **Version:** 0.1.0  
-**Status:** PRELIMINARY — RE-REVIEW REQUIRED  
+**Status:** PRELIMINARY — INTEGRATED EVIDENCE REVIEW IN PROGRESS  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Review type:** Preliminary final-gate disposition; not a final acceptance certificate.
 
@@ -21,29 +21,29 @@
 | Gate | Evidence | Status |
 |---|---|---|
 | AUDIT-03.1 | Approved layer/module baseline | APPROVED |
-| AUDIT-03.2 | Module boundary/dependency review | PARTIALLY PASSED |
-| AUDIT-03.3 | API/data architecture draft review | DRAFT REVIEWED |
-| AUDIT-03.4 | Integration/infrastructure draft review | DRAFT REVIEWED |
+| AUDIT-03.2 | Module boundary/dependency review | PASS WITH LIMITATIONS — detailed ten-module catalogue and ownership boundaries reviewed |
+| AUDIT-03.3 | API/data architecture review | PASS WITH LIMITATIONS — detailed API/data/storage/job contracts defined; runtime gates deferred |
+| AUDIT-03.4 | Integration/infrastructure review | PASS WITH LIMITATIONS — security/secrets/operations baseline defined; runtime gates deferred |
 | AUDIT-03.5 | Final traceability report | PASS WITH LIMITATIONS |
 | AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
-| AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
+| AUDIT-05 | Acceptance criteria | PRELIMINARY — AC-01 PASS, AC-02–12 PASS WITH LIMITATIONS, AC-13 PENDING |
 | AUDIT-06 | Final architecture review | BLOCKED |
 | GAP-031 | Forward/reverse matrices independently reviewed and corrected | CLOSED |
 | GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |
-| GAP-033–039 | Proposal directions approved; detailed contracts and evidence pending | PARTIAL / OPEN |
+| GAP-033–039 | Detailed architecture specifications recorded; delivery/operational gates explicitly deferred | ARCHITECTURE DISPOSITION READY FOR AUDIT |
 | Automated Python/API/Compose CI | Successful runs exist | PASS for executed scope |
-| Expanded browser acceptance | Playwright gate under validation | PENDING |
+| Expanded browser acceptance | Playwright gate passes on prior tested head; current-head CI and locale/reload/accessibility limitations tracked | PARTIAL |
 | Local user browser smoke | User confirmed app opens and works | PASS (basic smoke only) |
 | Explicit Stage 01 user acceptance | Package A–E dispositions approved; separate final Stage 01 acceptance not given | PENDING FINAL GATES |
 
 ## 3. Critical blockers
 
-1. Original ADR source files and exact full decision history are not present. The user has explicitly approved the provenance policy: retain only supported titles/anchors and mark unavailable text/status UNKNOWN. No verbatim-history claim is made.
-2. FR/NFR and AC wording is reconstructed under explicit user authorization; independent review and acceptance boundary validation remain required.
+1. Original ADR source files and exact full decision history are not present. This is no longer an unresolved approval blocker: the user explicitly approved the provenance disposition. Retain supported titles/anchors and mark unavailable text/status UNKNOWN; no verbatim-history claim is made.
+2. FR/NFR and AC wording is reconstructed under explicit user authorization and is accepted as such. Preserve RECONSTRUCTED labels; do not represent the text as verbatim source.
 3. PACKAGE_BC_DETAILED_SPECIFICATIONS.md now defines architecture-level API, data, storage, job/event, agent-security, secrets, infrastructure and operations contracts. Remaining items are implementation/operational gates, explicitly deferred and not represented as delivered.
 4. The current MVP does not implement central authentication/RBAC, agent sandboxing, workload identities, managed secrets, audit service, backup/restore automation or the other eight module APIs. These are explicit later-stage implementation gaps; they are not automatically Stage 01 architecture blockers if the target controls, boundaries, test plans and deferred delivery gates are approved. The current MVP must remain localhost-only.
-5. Full browser UI acceptance and the expanded Playwright gate must pass on the current canonical head; independent locale/reload/accessibility limitations remain.
-6. AUDIT-03.5 passes with limitations; AUDIT-04 passes with open findings; AUDIT-05 has architecture-level AC-03–AC-12 dispositions ready for independent review but is not yet passed; no final acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP requires a later migration plan; this is a delivery/roadmap gap, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
+5. The expanded Playwright gate has passed on prior tested release heads and the latest observed CI on the B/C specification commit. Current latest-head CI must be observed. Independent UI/content locale selection, full reload-and-restore, complete corpus and WCAG 2.2 AA remain unverified.
+6. AUDIT-03.5 passes with limitations; AUDIT-04 passes with open findings and has been revalidated against 23 Markdown files; AUDIT-05 criterion evidence review is complete but AC-13 and integrated final review remain pending; no final acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP migration is a later delivery/roadmap task, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
 
 ## 4. Risk disposition
 
@@ -76,7 +76,7 @@ The architecture has advanced to a consolidated, reviewable candidate (0.9.0), w
 - PCS and canonical repo state agree.
 - User explicitly accepts Stage 01.
 
-Only then may the architecture document be promoted from candidate to AI Mastery System Architecture 1.0.0 and Stage 01 be marked COMPLETE.
+Only after all gates pass and the user separately accepts Stage 01 may the architecture document be promoted from candidate to AI Mastery System Architecture 1.0.0 and Stage 01 be marked COMPLETE.
 
 ## 8. User decision recorded — 2026-12-19
 
@@ -88,3 +88,33 @@ The user approved the recommended Stage 01 Acceptance Package A–E. This closes
 [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md) provides the consolidated architecture-level evidence for GAP-033–039 and AC-03–AC-12. It resolves design ambiguity without selecting unapproved vendors or enabling future capabilities. The following remain implementation/operational gates, not hidden Stage 01 claims: operation-specific OpenAPI/compatibility CI; Academy target schema and multi-user migration; storage adapter tests; queue/worker fault tests; sandbox/workload identity runtime; managed secrets and rotation/redaction drills; measured host profiles and a successful restore drill.
 
 AUDIT-05 is submitted for independent re-review, not marked PASS. AUDIT-06 remains blocked pending that review and the integrated cross-document/evidence reconciliation. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+
+
+## 9. Integrated evidence review — 2026-12-19
+
+### 9.1 Package B/C specification review
+
+Reviewed PACKAGE_BC_DETAILED_SPECIFICATIONS.md against MODULE_API_CONTRACTS.md, DATA_OWNERSHIP_MATRIX.md, API_DATA_RELIABILITY.md, SECURITY_CONTROL_MATRIX.md, SECURITY_INFRASTRUCTURE.md and INFRASTRUCTURE_PROFILES.md.
+
+- API: ten module ownership boundaries retained; common envelope, error semantics, validation, idempotency, concurrency and compatibility are explicit. No route or module implementation is falsely claimed.
+- Data: one authoritative writer, consumers, classification, lifecycle and single-user MVP schema constraints are explicit. Multi-user is blocked pending migration and authorization tests.
+- Storage: object metadata, scoped access, integrity, lifecycle, failure states and reconciliation are defined. Adapter selection and runtime tests remain deferred.
+- Jobs/events: at-least-once delivery, idempotency, bounded retry, dead-letter, cancellation, outbox/inbox, deduplication and recovery are defined. Queue/worker remains unimplemented.
+- Security: agent manifest, workload identity, least privilege, sandbox boundary, tool allowlist, approval binding, audit and threat tests are defined. Agent execution remains unavailable in MVP.
+- Secrets: custody, scoped delivery, redaction, rotation/revocation and local .env rules are defined. Managed secret service remains unimplemented.
+- Infrastructure/operations: Light/Standard/Extended semantics, network/persistence invariants, observability, update and backup/restore procedure are defined. Resource values remain unmeasured; restore drill has not been executed.
+- No concrete vendor, broker, sandbox, secret manager, cloud deployment, quantitative SLO or host resource guarantee was silently selected.
+
+### 9.2 Cross-document revalidation
+
+All 23 architecture Markdown files were checked for relative links on mvp/bootstrap; zero broken relative links. The six-layer/ten-module baseline and FR/NFR/AC/ADR identifier inventories remain present. AUDIT-04 was refreshed to record this scope and the resolved Platform Package 3 precedence.
+
+### 9.3 Remaining blockers
+
+1. Observe the complete application-tests workflow on the latest documentation branch head, including all browser/API/Compose steps.
+2. Complete the integrated AUDIT-05/AC-13 review and verify that every GAP-033–039 disposition is explicit and traceable to deferred delivery gates.
+3. Reconcile PCS with the final canonical AMS commit and verify read-back.
+4. Preserve MVP UI acceptance limitations: independent UI/content locale, fresh reload restore, full content corpus and WCAG 2.2 AA are not verified.
+5. Obtain separate explicit user acceptance of Stage 01 only after all gates pass.
+
+**Current disposition:** AUDIT-06 remains PRELIMINARY / NOT PASSED pending the above gates. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
