@@ -80,8 +80,11 @@ Remaining test limitations: direct reload-and-restore assertion, rendered diagra
 
 ## 6. Release / branch status
 
-- PR #1 restores the full MVP history from mvp/bootstrap to main. It remains open/unmerged pending checks on the latest branch head and release-gate confirmation.
-- PR #2 adds the bilingual static website and Pages deployment. It remains open and dirty/not mergeable until PR #1 is integrated and the PR is re-evaluated.
+- PR #1 restored the full MVP history and was merged with normal merge commit 43b4e18c1fc4af0d3f60761c0735125edf7b1ae6.
+- PR #2 added the bilingual static website and Pages workflow and was merged with normal merge commit b76c9e08b1921de3440db79fc72782c528afb41a.
+- Pages deployment succeeded: [run 50407471338](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407471338). Intended URL: https://shubinlabs.github.io/ai-mastery-system/.
+- Main application quality workflow passed after merge: [run 50407471335](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50407471335).
+- Working branch mvp/bootstrap was fast-forwarded to main at b76c9e08b1921de3440db79fc72782c528afb41a; no force push or history rewrite was used.
 - Do not force-push, rewrite history, or delete PostgreSQL volumes.
 - Stage 02 remains blocked until Stage 01 passes and receives explicit user acceptance.
 
