@@ -17,7 +17,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | AUDIT-03.5 | Final traceability audit passes | BLOCKED / NOT PASSED | AUDIT_03_5_FINAL_TRACEABILITY.md |
 | Package B — API/data/reliability | Module contracts, data ownership, storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
 | Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
-| AUDIT-04 | Cross-document consistency passes | PRELIMINARY / BLOCKED | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
+| AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
 | MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c; post-merge main quality run PASS | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
