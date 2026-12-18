@@ -20,7 +20,7 @@
 | Domain / entity family | Authoritative owner | Write authority | Read consumers | Storage class | Lifecycle responsibility |
 |---|---|---|---|---|---|
 | User, role, permission, session | Identity & Access platform | Identity service only | All modules via identity contract | PostgreSQL; secret/token material protected separately | Account lifecycle, session expiry/revocation, role review, deletion/export. |
-| Course, lesson, learning path, learner progress | M1 AI Academy | AI Academy service | Experience, Knowledge Hub (approved published content), Research Lab | PostgreSQL; optional media via object store | Content versioning, localization, progress retention and user export. |
+| Curriculum, learning track, course, learning module, lesson, translations, learning path, progress, exercise/submission, assessment/question/attempt, skill/user-skill, recommendation, Mentor conversation/message | M1 AI Academy | AI Academy service | Experience, Prompt Lab, Knowledge Hub, Model Gateway (Mentor), Research Lab | PostgreSQL; attachments/media via object store | Curriculum versioning, independent UI/content locale settings, progress/attempt retention, submissions, competency evidence, mentor context and user export. |
 | Prompt, prompt version, prompt evaluation | M2 Prompt Lab | Prompt Lab service | Agent Lab, Development Studio, Research Lab | PostgreSQL; attachments via object store | Version history, archive, evaluation retention, user deletion/export. |
 | Knowledge item, source, collection, embedding metadata | M3 Knowledge Hub | Knowledge Hub service | All modules through retrieval contract | PostgreSQL + pgvector; source binaries in object store | Provenance, re-indexing, retention, deletion and source revocation. |
 | Model/provider catalogue and capability snapshot | M4 Model Intelligence | Model Intelligence service | Model Gateway, Research Lab, AI Radar | PostgreSQL | Source attribution, freshness, refresh and stale-record policy. |
@@ -78,3 +78,7 @@ The current MVP physically stores prompts, courses, lessons, translations, lesso
 - Backup/restore preserves relational integrity and object references.
 
 **Disposition:** Ownership and lifecycle proposal is now reviewable. GAP-034 remains OPEN until physical schema mapping, platform ownership approval, and cross-module access tests are complete.
+
+### M1 Academy schema source
+
+The detailed Academy 1.0 proposal identifies Curriculum, LearningTrack, Course/Translation, LearningModule, Lesson/Translation, Exercise/Translation, Assessment/Question/Translation, UserLearningProgress, ExerciseSubmission, AssessmentAttempt, Skill/UserSkill, LearningRecommendation, MentorConversation and MentorMessage. See [AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md). The current MVP implements only a subset of these entities.
