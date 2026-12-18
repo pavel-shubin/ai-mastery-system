@@ -51,6 +51,9 @@ class ContentPresentationTests(unittest.TestCase):
 
     def test_reading_progress_and_position_are_persisted_locally(self):
         self.assertIn('class="lesson-reading-progress"', self.html)
+        self.assertIn(".lesson-reading-progress{position:sticky;top:0", self.styles)
+        self.assertIn("height:14px;margin:0 0 18px", self.styles)
+        self.assertIn("background:#171717", self.styles)
         self.assertIn("readingStorageKey", self.html)
         self.assertIn('localStorage.getItem(key)', self.html)
         self.assertIn('localStorage.setItem(key', self.html)
