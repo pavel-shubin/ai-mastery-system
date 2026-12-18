@@ -329,6 +329,8 @@ def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"),
             "level": course.level, "lesson_count": len(lessons), "completed_lessons": completed,
             "progress_percent": round(completed / len(lessons) * 100) if lessons else 0,
             "version": version, "advanced_available": any(x["version_available"] for x in localized_lessons),
+            "track_mode": "dual" if course.title == "A2 — Prompt Engineering" else "standard",
+            "recommended_sequence": "AB" if course.title == "A2 — Prompt Engineering" else None,
             "lessons": localized_lessons})
     return result
 
