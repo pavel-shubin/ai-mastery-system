@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from .database import Base, engine, get_db
 from .models import Course, Lesson, LessonProgress, LessonTranslation, LessonVariant, LessonVariantProgress, Prompt
 from .academy_content import (FOUNDATION_ADDITIONAL_LESSONS, STARTER_LESSON_TRANSLATIONS, COURSE_TRANSLATIONS, FOUNDATION_NEXT_LESSONS, MODERN_TOOLS_LESSONS, MODERN_TOOLS_EXPANDED_LESSONS, EFFECTIVE_INTERACTION_LESSONS)
+from .prompt_engineering_content import PROMPT_ENGINEERING_LESSONS
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -198,8 +199,8 @@ def seed_additional_lessons(db: Session):
         course = db.query(Course).filter_by(title=course_data["title"]).first()
         if course is None:
             continue
-        course.sort_order = {"AI Foundations": 1, "Working Effectively with AI": 3,
-            "Building Your Personal AI Workflow": 4}.get(course.title, course.sort_order)
+        course.sort_order = {"AI Foundations": 1, "Working Effectively with AI": 4,
+            "Building Your Personal AI Workflow": 5}.get(course.title, course.sort_order)
         for lesson_title, _ in course_data["lessons"]:
             lesson = db.query(Lesson).filter_by(course_id=course.id, title=lesson_title).first()
             translation_data = STARTER_LESSON_TRANSLATIONS.get(lesson_title)
@@ -222,7 +223,51 @@ def seed_additional_lessons(db: Session):
     seed_lesson_group(db, modern, MODERN_TOOLS_EXPANDED_LESSONS, 4)
     working = db.query(Course).filter_by(title='Working Effectively with AI').first()
     if working is not None:
+        working.sort_order = 4
         seed_lesson_group(db, working, EFFECTIVE_INTERACTION_LESSONS, 4)
+
+    workflow = db.query(Course).filter_by(title='Building Your Personal AI Workflow').first()
+    if workflow is not None:
+        workflow.sort_order = 5
+
+    prompt_course = db.query(Course).filter_by(title='A2 — Prompt Engineering').first()
+    if prompt_course is None:
+        prompt_course = Course(
+            title='A2 — Prompt Engineering',
+            description='Practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts.',
+            level='Beginner',
+            sort_order=3
+        )
+        db.add(prompt_course)
+        db.flush()
+    else:
+        prompt_course.description = 'Practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts.'
+        prompt_course.sort_order = 3
+
+    seed_lesson_group(db, prompt_course, PROMPT_ENGINEERING_LESSONS, 1)
+
+    # Seed the separately authored Stack B lessons before the generic advanced
+    # variants are generated for the rest of the Academy curriculum.
+    for item in PROMPT_ENGINEERING_LESSONS:
+        lesson = db.query(Lesson).filter_by(course_id=prompt_course.id, title=item["title"]).first()
+        if lesson is None:
+            continue
+        for locale, suffix, content_key in (
+            ("en", " — Deep Track B", "advanced_content"),
+            ("ru", " — углублённый трек B", "advanced_content_ru")
+        ):
+            variant = db.query(LessonVariant).filter_by(
+                lesson_id=lesson.id, version="advanced", locale=locale
+            ).first()
+            if variant is None:
+                base_title = item["title"] if locale == "en" else item["title_ru"]
+                db.add(LessonVariant(
+                    lesson_id=lesson.id,
+                    version="advanced",
+                    locale=locale,
+                    title=base_title + suffix,
+                    content=item[content_key]
+                ))
     db.commit()
 
 @asynccontextmanager
