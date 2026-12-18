@@ -99,3 +99,6 @@
 :root[data-theme="light"] .content-template-preview{background:#fff;color:#34343a}
 @media(max-width:900px){.lesson-reading-layout{grid-template-columns:1fr;gap:12px}.lesson-toc{position:relative;top:auto;max-height:none;border-right:0;border-bottom:1px solid var(--ams-reading-line);padding:0 0 10px}.lesson-toc a{display:inline-block;max-width:100%;padding:5px 8px;border-left:0;border-bottom:2px solid transparent}.lesson-toc a[data-level="3"],.lesson-toc a[data-level="4"]{padding-left:8px}.lesson-toc a.is-active{border-left:0;border-bottom-color:var(--ams-reading-accent)}}
 @media(max-width:740px){.content-template-grid{grid-template-columns:1fr}.ams-diagram{padding:11px}.ams-diagram-key{gap:4px 10px}.lesson-reading-progress{margin-bottom:14px}}
+
+.ams-diagram-canvas{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.ams-diagram-svg{min-width: min(100%, 640px)}
