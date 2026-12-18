@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Requirements Baseline
 
 **Artifact version:** 0.1.0  
-**Status:** RECONSTRUCTED — REVIEW REQUIRED — NOT APPROVED  
+**Status:** USER APPROVED AS RECONSTRUCTED BASELINE — NOT VERBATIM; TRACEABILITY REVIEW OPEN  
 **Stage:** 01  
 **Historical fidelity:** Identifier ranges FR-001–FR-018, NFR-001–NFR-015, and AC-01–AC-13 are confirmed from prior project records. Their complete original wording was not preserved. The text below is a new reconstruction, not a verbatim historical specification. The user explicitly authorized reconstruction from approved AMS architecture decisions on 2026-12-16.
 
@@ -95,3 +95,7 @@ The original AC-01–AC-13 wording was not preserved. The following criteria are
 ## 6. Required review
 
 Package A must review every reconstructed statement against prior approved decisions and confirm or revise each mapping. Package D must independently review this baseline during AUDIT-04–06. This artifact does not close GAP-031 or GAP-032 until evidence review is complete.
+
+## 7. User approval — 2026-12-19
+
+The user approved this requirements and acceptance baseline as reconstructed working text, not verbatim historical source. Preserve all RECONSTRUCTED labels and unknown historical wording. This approval does not certify the traceability matrices or implementation evidence. See [Stage 01 user decision record](STAGE_01_USER_DECISION_2026-12-19.md).
