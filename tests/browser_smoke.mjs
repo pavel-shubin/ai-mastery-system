@@ -84,6 +84,27 @@ try {
   await page.locator("#lesson-modal").waitFor({ state: "hidden" });
 
   await page.getByRole("button", { name: "Back to courses" }).click();
+  const renderedContent = await page.evaluate(() => {
+    const sample = [
+      "> [!TIP] Browser smoke",
+      "> Callout body",
+      "",
+      "```mermaid",
+      "flowchart LR",
+      "A[Input] --> B[Output]",
+      "```"
+    ].join("\n");
+    const host = document.createElement("div");
+    host.innerHTML = window.AMSContent.render(sample);
+    return {
+      callout: Boolean(host.querySelector(".ams-callout")),
+      diagram: Boolean(host.querySelector(".ams-diagram-svg"))
+    };
+  });
+  if (!renderedContent.callout || !renderedContent.diagram) {
+    throw new Error("Browser renderer should display callouts and SVG diagrams");
+  }
+
   await page.getByRole("button", { name: "Content templates" }).click();
   await page.locator("#content-template-select").waitFor();
   if (await page.locator("#content-template-select option").count() !== 7) {
