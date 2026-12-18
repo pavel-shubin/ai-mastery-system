@@ -40,21 +40,21 @@ The following register reflects only approval anchors explicitly recoverable fro
 |---|---|---|---|
 | ADR-011 | Personal infrastructure initially for one owner, with future multi-user expansion | ACCEPTED (prior-context evidence) / source file unverified | User-approved decision recorded in prior context; exact original wording/file unavailable in current repo tree. |
 | ADR-012 | Internet access restricted to authenticated users; no public self-registration | ACCEPTED (prior-context evidence) / source file unverified | User-approved decision recorded in prior context; exact original wording/file unavailable in current repo tree. |
-| ADR-013 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-014 | Later PostgreSQL/data-platform decision anchor | ACCEPTED direction recorded in prior context / source file unverified | Exact title and full decision wording require source recovery. |
-| ADR-015 | Local-First, Portable by Design | ACCEPTED (prior-context evidence) / source file unverified | Supersedes ADR-002; current README confirms local-first Mac/Docker/localhost baseline and portability. |
-| ADR-016 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-017 | Model Gateway decision anchor | ACCEPTED direction recorded in prior context / source file unverified | Exact title and full decision wording require source recovery. |
-| ADR-018 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-019 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-020 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-021 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-022 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-023 | Human Approval / approval-gate decision anchor | ACCEPTED direction recorded in prior context / source file unverified | Exact title and full decision wording require source recovery. |
-| ADR-024 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-025 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
-| ADR-026 | Modular Monolith decision confirmation/implementation anchor | ACCEPTED direction recorded in prior context / source file unverified | Supports ADR-001; exact original text requires source recovery. |
-| ADR-027 | No reliable title/text/status recovered | UNVERIFIED | Do not infer. |
+| ADR-013 | Authentication Model | RECONSTRUCTED title from prior context; decision details/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-014 | Data Storage Architecture | RECONSTRUCTED title from prior context; PostgreSQL/data-platform direction recorded | Exact scope, status transitions and full wording require source recovery. |
+| ADR-015 | Infrastructure Strategy — Local-First, Portable by Design | ACCEPTED direction recorded in prior context / source file unverified | Supersedes ADR-002; current README confirms local-first Mac/Docker/localhost baseline and portability. |
+| ADR-016 | Local Network Access | RECONSTRUCTED title from prior context; localhost-only/no-LAN/no-public-access constraint confirmed | Exact original wording and whether separately approved from ADR-015 require source recovery. |
+| ADR-017 | AI Model Execution | RECONSTRUCTED title from prior context; hybrid AI execution direction recorded | Exact decision number, scope and full approval wording require source recovery. |
+| ADR-018 | Managed Data Disclosure | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-019 | Data Classification | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-020 | Backup & Disaster Recovery | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-021 | Secrets Management | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-022 | Observability | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-023 | Agent Autonomy | RECONSTRUCTED title from prior context; human approval gates and constrained autonomy are confirmed security principles | Exact scope, status and full original wording require source recovery. |
+| ADR-024 | Plugin Architecture | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-025 | Update & Versioning | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
+| ADR-026 | Application Architecture | ACCEPTED modular-monolith direction recorded in prior context / source file unverified | Supports ADR-001; exact original text requires source recovery. |
+| ADR-027 | Inter-Module Communication | RECONSTRUCTED title from prior context; decision/status unverified | No canonical ADR file or exact approval record in current repo tree. |
 
 ## 4. Consistency rules
 
@@ -73,4 +73,4 @@ The following register reflects only approval anchors explicitly recoverable fro
 - Reconcile each accepted decision with requirements, module contracts, security, infrastructure, and roadmap.
 - Update this register with source links and commit IDs; do not overwrite reconstructed history with guessed text.
 
-**Disposition:** ADR-001–ADR-010 reconstructed under explicit user authorization. ADR-011/012 and the known anchors ADR-014/015/017/023/026 have partial prior-context evidence but lack canonical source files in the current repo tree. ADR-013/016/018–022/024/025/027 remain UNVERIFIED. AUDIT-03.5 cannot receive a full PASS on this evidence set.
+**Disposition:** ADR-001–ADR-010 reconstructed under explicit user authorization. ADR-011/012 and the known anchors ADR-014/015/017/023/026 have partial prior-context evidence but lack canonical source files in the current repo tree. ADR-013 and ADR-018–022/024/025/027 have reconstructed titles but unverified decision text/status. ADR-016 has a known local-network-access constraint but its separate ADR approval record remains unverified. AUDIT-03.5 cannot receive a full PASS on this evidence set.
