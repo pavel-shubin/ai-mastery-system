@@ -9,7 +9,7 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| Relative links among architecture Markdown documents | PASS | Automated inventory checked 16 architecture Markdown files; zero broken relative links. |
+| Relative links among architecture Markdown documents | PASS | Automated inventory checked 17 architecture Markdown files; zero broken relative links. |
 | Approved six-layer baseline appears in consolidated candidate | PASS | All six names present and order preserved against README baseline. |
 | Approved ten-module baseline appears in consolidated candidate | PASS | All ten names present and order preserved against README baseline. |
 | Requirement identifiers FR-001–FR-018 | PASS (coverage) | All identifiers present in requirements baseline and component matrix. |
@@ -70,3 +70,9 @@ AUDIT-04 is **PRELIMINARY — BLOCKED / NOT PASSED**. Structural checks pass, bu
 **Evidence:** A 25-page AI Academy 1.0 Architecture Proposal was found in the user's Library. It defines the Academy hierarchy, twelve learning directions, bilingual UI/content with independent language selection, six AI Mentor modes, learning paths/skills, data entities, API groups, security and acceptance criteria.  
 **Impact:** Earlier M1 API/data matrices were too generic to fully represent Academy-specific target scope.  
 **Remediation:** Added AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md and aligned M1 API/data proposals. Stage 02 owns curriculum implementation; Stage 01 must preserve the architectural contracts. Independent UI/content locale selection remains unverified in the current MVP.
+
+### AUD-04-07 — Academy 1.0 source scope mapped
+
+**Severity:** LOW — MAPPED / REVIEW REQUIRED  
+**Evidence:** The user's Library contains the 25-page AI Academy 1.0 Architecture Proposal. It specifies curriculum hierarchy, twelve directions, independent UI/content language, six AI Mentor modes, learning paths, competencies, API groups, data entities, UI areas, security and acceptance criteria. The new AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md maps these requirements to M1 and Stage 02.  
+**Disposition:** Preserve this proposal as a component reference; do not treat its Vanilla frontend recommendation as current target stack because approved Platform Package 3 supersedes it. Full curriculum and Mentor implementation belong to later stages; independent UI/content locale selection remains unverified in the current MVP.
