@@ -1,60 +1,80 @@
 # AUDIT-05 — Acceptance Criteria Verification
 
-**Version:** 0.1.0  
-**Status:** PRELIMINARY — READY FOR INDEPENDENT REVIEW; NOT YET PASSED  
-**Source:** Reconstructed AC-01–AC-13 in REQUIREMENTS_BASELINE.md, explicitly authorized by the user because original full wording was unavailable.
+**Version:** 0.2.0  
+**Status:** PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED REVIEW PENDING  
+**Stage:** 01 — AI Mastery System Architecture 1.0.0  
+**Baseline:** Reconstructed AC-01–AC-13, explicitly approved as reconstructed on 2026-12-19.
 
-## 1. Criterion-by-criterion status
+## 1. Scope and method
 
-| AC | Acceptance subject | Evidence currently available | Result |
+This review checks each reconstructed acceptance criterion against the canonical architecture artifacts and observed MVP evidence. It separates architecture specification from implementation/operational readiness. A target design is not treated as an implemented feature. User-approved principles are not treated as approval of unselected vendors or quantitative targets.
+
+## 2. Criterion-by-criterion result
+
+| AC | Subject | Evidence | Result |
 |---|---|---|---|
-| AC-01 | Exact six-layer and ten-module architecture baseline | README and consolidated candidate preserve all names/order; structural inventory confirms coverage | PASS |
-| AC-02 | FR/NFR traceability to components, decisions and verification | All IDs present in forward/reverse matrices; independent review completed and three semantic mapping findings corrected; provenance limitations explicitly approved | PASS WITH LIMITATIONS |
-| AC-03 | Module responsibilities, boundaries, dependencies and ownership | Ten-module API catalogue and data ownership matrix created; detailed contracts are proposed, not approved | PASS WITH LIMITATIONS |
-| AC-04 | Versioned APIs, typed schemas and defined errors | REST/OpenAPI + Pydantic are confirmed package-level direction; proposed common contract and route catalogue exists; full schemas not implemented | PASS WITH LIMITATIONS |
-| AC-05 | Authoritative data ownership and controlled access | Proposed entity ownership/lifecycle matrix exists; physical schema mapping and owner authorization incomplete | PASS WITH LIMITATIONS |
-| AC-06 | Object storage metadata, access, lifecycle and failure handling | Storage protocol proposal exists; no approved adapter or runtime verification | PASS WITH LIMITATIONS |
-| AC-07 | Background job/event delivery, retries, idempotency and recovery | Reliability protocol proposal exists; no approved queue/worker implementation or fault-injection evidence | PASS WITH LIMITATIONS |
-| AC-08 | Identity, RBAC, least privilege and future isolation | Approved Security package principles plus SECURITY_CONTROL_MATRIX; current MVP is localhost-only and does not implement auth/RBAC; detailed policy and implementation verification plan need approval | PASS WITH LIMITATIONS |
-| AC-09 | Agent sandbox, tool scopes, approval and audit | Security package and control matrix define target controls; Agent Lab runtime is a later module implementation; detailed sandbox/tool/approval contracts and verification plan need review/approval | PASS WITH LIMITATIONS |
-| AC-10 | Secrets delivery, rotation, revocation and redaction | Local .env ignore and placeholder example exist; managed delivery/rotation/redaction verification incomplete | PASS WITH LIMITATIONS |
-| AC-11 | Local-first, portable infrastructure profiles | Current Compose topology is localhost-only with private DB; proposed profiles exist but resource envelopes are unmeasured/unapproved | PASS WITH LIMITATIONS |
-| AC-12 | Operations, backup/restore, observability and controlled updates | Operations package and infrastructure profiles define target concerns; health/CI exist; backup/restore runbook, recovery objectives and verification plan are incomplete | PASS WITH LIMITATIONS |
-| AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | AUDIT-03.5 passes with limitations; AUDIT-04 passes with open findings; AUDIT-05/06 not passed; user has not given final Stage 01 acceptance | NOT MET |
+| AC-01 | Six layers and ten modules in approved order | Architecture candidate, README and baseline inventory | PASS |
+| AC-02 | FR/NFR mapped to components, decisions and verification | Forward/reverse matrices; independent semantic review; provenance caveat accepted | PASS WITH LIMITATIONS |
+| AC-03 | Module responsibility, boundaries, dependencies, ownership | Ten-module API catalogue; ownership matrix; single-writer rule and dependencies in detailed specification | PASS WITH LIMITATIONS |
+| AC-04 | Versioned interfaces, typed validation and errors | REST/OpenAPI/Pydantic direction; common success/error semantics, versioning, idempotency and compatibility rules | PASS WITH LIMITATIONS |
+| AC-05 | Authoritative entity ownership and controlled access | Domain owner/consumer/lifecycle/classification matrix; seven-table physical MVP inventory; single-user/migration constraints | PASS WITH LIMITATIONS |
+| AC-06 | Object storage metadata, access, lifecycle and failure behavior | Provider-neutral logical operations, metadata, scoped grants, quarantine, integrity, lifecycle and reconciliation protocol | PASS WITH LIMITATIONS |
+| AC-07 | Background jobs/events delivery, retry, idempotency and recovery | Job state machine, at-least-once semantics, deduplication, outbox/inbox, retry/dead-letter/cancellation/recovery protocol | PASS WITH LIMITATIONS |
+| AC-08 | Identity, RBAC, least privilege and future isolation | Central identity, default-deny, server-side authorization, workload identity and multi-user migration boundaries | PASS WITH LIMITATIONS |
+| AC-09 | Agent sandbox, tool scopes, approval and audit | Agent manifest, isolated execution boundaries, allowlists, egress policy, bounded resources, approval binding and adversarial test plan | PASS WITH LIMITATIONS |
+| AC-10 | Secret delivery, rotation, revocation and redaction | Secret inventory/custody, scoped runtime injection, redaction, rotation/revocation sequence and local .env rules | PASS WITH LIMITATIONS |
+| AC-11 | Local-first, portable infrastructure profiles | Light/Standard/Extended semantics, service topology, loopback/private DB invariants, portability and measurement plan | PASS WITH LIMITATIONS |
+| AC-12 | Operations, backup/restore, observability and updates | Operational baseline, metrics/logging, controlled update sequence, backup/restore procedure and recovery measurement requirements | PASS WITH LIMITATIONS |
+| AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 integration and final user acceptance remain outstanding | PENDING FINAL GATES |
 
-## 2. Automated MVP evidence
+## 3. Limitations and deferred delivery gates
 
-The successful Docker/API CI runs are:
-- https://github.com/shubinlabs/ai-mastery-system/actions/runs/50404711297
-- https://github.com/shubinlabs/ai-mastery-system/actions/runs/50404716884
+The PASS WITH LIMITATIONS results for AC-03–AC-12 are strictly architecture-level. They do not assert runtime implementation, production readiness, operational drills or multi-user readiness.
 
-These establish Python unit tests, JS syntax, Compose config, Docker build/start, health and API/curriculum smoke tests. They do not satisfy all architecture criteria, particularly security, agent runtime, backup/restore, or full UI accessibility.
+Deferred implementation/operational gates:
+- Operation-specific OpenAPI generation, route authorization and compatibility CI (GAP-033).
+- Full Academy target schema and reversible user/tenant migration (GAP-034).
+- Storage adapter and integrity/access/failure/restore tests (GAP-035).
+- Queue/worker implementation and fault-injection suite (GAP-036).
+- Agent sandbox/workload identity implementation and adversarial tests (GAP-037).
+- Managed secret delivery and rotation/revocation/redaction drills (GAP-038).
+- Host measurements, approved resource limits, actual backup/restore drill and measured recovery objectives (GAP-039).
+- MVP UI limitations: independent UI/content locale selection, fresh reload/restore assertion, full corpus and WCAG 2.2 AA remain unverified in MVP_ACCEPTANCE_MATRIX.md.
 
-The expanded Playwright gate is tracked in MVP_ACCEPTANCE_MATRIX.md and must be observed passing on the latest branch head before the application UI acceptance portion can be upgraded.
+These gates must be completed before the respective capabilities are enabled or declared operationally ready. They are not waived by this architecture review.
 
-## 3. Result
+## 4. Findings and remediation
 
-AUDIT-05 is **PRELIMINARY — READY FOR INDEPENDENT REVIEW; NOT YET PASSED**. AC-01 passes; AC-02 passes with reconstructed-provenance limitations; AC-03–AC-12 have architecture-level PASS WITH LIMITATIONS dispositions supported by PACKAGE_BC_DETAILED_SPECIFICATIONS.md. AC-13 remains NOT MET. The limitations explicitly separate approved target architecture from implementation/operational gates; they do not certify future services or current MVP capabilities.
+| Finding | Severity | Evidence / impact | Required remediation |
+|---|---|---|---|
+| AUD-05-01 — per-operation API schemas are not fully enumerated | MEDIUM | Common contract rules and all ten module surfaces exist; operation-specific OpenAPI schemas and CI remain future implementation work | Generate schemas with each module implementation; enforce ownership, permissions, unique operation IDs and compatibility checks |
+| AUD-05-02 — target Academy and multi-user physical schema is not implemented | HIGH before multi-user release | Current MVP progress schema has no user_id/tenant_id; target Academy entity families are documented | Keep MVP single-user/local-only; design and test additive migration before multi-user or Academy practice/assessment release |
+| AUD-05-03 — storage and job runtime protocols are not implemented | MEDIUM before feature activation | Architecture protocols defined; no adapter/worker fault evidence | Implement only when required; complete protocol test suites before enabling |
+| AUD-05-04 — security and secret controls are not implemented as production services | HIGH before external exposure/agent execution | Security target controls defined; current MVP lacks auth/RBAC, sandbox, managed secret service and audit service | Maintain localhost-only; block external exposure and agent execution until security gates pass |
+| AUD-05-05 — operational recovery has not been demonstrated | HIGH before operational readiness | Backup/restore procedure and metrics defined; no restore drill or measured RTO/RPO | Execute restore drill and record measured recovery evidence before claiming backup readiness |
+| AUD-05-06 — UI acceptance limitations remain | MEDIUM | Browser tests pass current scope; locale independence, reload restore, full corpus and WCAG 2.2 AA not verified | Add independent tests/manual audit in the relevant product delivery stage |
 
-This is a truthful Stage 01 architecture acceptance assessment, not a statement that all target capabilities must already be delivered in the MVP. Where the acceptance criterion is architectural, an approved specification and verification plan may be sufficient; where it requires operational evidence, a draft proposal is not sufficient.
+No finding is silently waived. Owners are the respective module/platform implementation owners in the future delivery stage; Package D maintains the architecture disposition.
 
-## 4. Required next actions
+## 5. Result
 
-1. Package D continues verification of AC-03–AC-12 against detailed contracts and objective evidence; AC-02 traceability review is complete.
-2. Packages B/C obtain decisions for proposed contracts and profiles.
-3. Define approved evidence thresholds for architecture-level versus implementation-level criteria.
-4. Run missing security, backup/restore, and operational verification before final AUDIT-06.
-5. Obtain explicit user acceptance before marking AC-13 or Stage 01 complete.
+**AC-01: PASS. AC-02–AC-12: PASS WITH LIMITATIONS. AC-13: PENDING FINAL GATES.**
 
-## 4. User approval of acceptance baseline and architecture proposals — 2026-12-19
+AUDIT-05 remains **PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED REVIEW PENDING** until AUDIT-04 findings and AUDIT-06 integrated review are reconciled. This report does not grant final Stage 01 acceptance.
 
-The user explicitly approved the reconstructed FR/NFR/AC baseline and architecture directions in packages B and C, with all caveats retained. This resolves the human approval requirement for the reconstructed baseline and proposal-level architecture directions. AC-02 is PASS WITH LIMITATIONS after independent mapping review. AC-03–AC-12 remain PARTIAL until detailed contracts, security/operations plans and verification evidence are complete. AC-13 remains NOT MET until AUDIT-03.5, AUDIT-04/05/06 and all GAP dispositions pass and the user separately accepts Stage 01. AUDIT-05 remains PRELIMINARY — BLOCKED / NOT PASSED.
+## 6. Evidence index
 
+- [Package B/C Detailed Specifications](PACKAGE_BC_DETAILED_SPECIFICATIONS.md)
+- [Module API Contract Catalogue](MODULE_API_CONTRACTS.md)
+- [Data Ownership and Lifecycle Matrix](DATA_OWNERSHIP_MATRIX.md)
+- [API/Data/Reliability](API_DATA_RELIABILITY.md)
+- [Security Control Matrix](SECURITY_CONTROL_MATRIX.md)
+- [Security/Infrastructure](SECURITY_INFRASTRUCTURE.md)
+- [Infrastructure Profiles](INFRASTRUCTURE_PROFILES.md)
+- [MVP Functional Acceptance Matrix](MVP_ACCEPTANCE_MATRIX.md)
+- [AUDIT-03.5 Traceability](AUDIT_03_5_FINAL_TRACEABILITY.md)
+- [AUDIT-04 Cross-Document Consistency](AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md)
 
-## 5. Package B/C evidence update — 2026-12-19
+## 7. Governance
 
-The user-approved Package B/C directions have been elaborated in [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md). It defines API envelope/error/version/idempotency rules; ownership/classification/migration boundaries; storage metadata/access/lifecycle/failure states; job/event state, retry, deduplication, outbox/inbox and recovery; agent manifest, sandbox/identity/approval/audit controls; secret custody/delivery/rotation/revocation/redaction; and Light/Standard/Extended topology plus operations/backup/restore procedure.
-
-AC-03–AC-12 are now provisionally mapped as PASS WITH LIMITATIONS at the architecture-specification level. Implementation gates remain explicitly deferred: operation-level OpenAPI schemas and compatibility CI; target Academy/multi-user schema migration; storage adapter tests; queue/worker fault-injection; sandbox and workload identity implementation; managed secret rotation/redaction drills; host resource measurements and actual backup/restore drill. These are not silently waived and must be tracked in their implementation stages.
-
-Independent review of this evidence mapping and the complete AUDIT-05 report is still required before AUDIT-05 can be marked PASS. AC-13 remains NOT MET until AUDIT-05/06 pass, all gap dispositions and PCS are reconciled, and the user separately accepts Stage 01.
+AC-13 and Stage 01 cannot be auto-approved. AUDIT-06 must review this report and all evidence. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until all gates pass and the user separately accepts Stage 01.
