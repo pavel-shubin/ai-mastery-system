@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — API, Data and Reliability Contracts
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED / PROPOSED — REVIEW REQUIRED — NOT APPROVED  
+**Status:** USER-APPROVED ARCHITECTURE PRINCIPLES — DETAILED CONTRACTS / VERIFICATION OPEN  
 **Gaps:** GAP-033, GAP-034, GAP-035, GAP-036
 
 This working proposal is derived from the approved Data & API package (PostgreSQL, pgvector, Object Storage, REST/OpenAPI, Pydantic), the fixed six-layer/ten-module baseline, and the approved contract-first engineering principle. It is not a recovered historical specification and does not make new decisions approved.
@@ -158,3 +158,8 @@ GAP-033–GAP-036 remain OPEN until the user reviews and approves the relevant p
 - [Data Ownership and Lifecycle Matrix](DATA_OWNERSHIP_MATRIX.md) expands GAP-034 with entity families, write authority, consumers, storage class, and lifecycle responsibility.
 
 Both are DERIVED / PROPOSED. They do not represent implemented endpoints or approved physical schemas beyond the existing MVP routes and tables.
+
+
+## 7. User approval boundary — 2026-12-19
+
+The user approved the module API ownership boundaries, contract-first REST/OpenAPI/Pydantic direction, single authoritative writer per domain, provider-neutral storage boundary and job/event reliability principles. Exact API schemas, storage adapter, queue/worker technology, quantitative reliability targets, fault-injection and recovery evidence remain open. GAP-033–036 remain PARTIAL / OPEN; this approval does not authorize new distributed infrastructure or changes to current MVP persistence/API behavior.
