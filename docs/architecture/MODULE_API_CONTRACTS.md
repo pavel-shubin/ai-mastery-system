@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Module API Contract Catalogue
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED / PROPOSED — REVIEW REQUIRED  
+**Status:** USER-APPROVED CONTRACT DIRECTION — DETAILED SCHEMAS / VERIFICATION OPEN  
 **Gap:** GAP-033  
 **Contract style:** REST/OpenAPI, typed Pydantic schemas, versioned under /api/v1  
 **Decision basis:** The approved Data & API package confirms REST/OpenAPI and Pydantic. The routes below are proposed contract surfaces for the ten approved modules; they are not claims that all routes are implemented.
@@ -93,3 +93,8 @@ The current MVP implements portions of M1 AI Academy and M2 Prompt Lab plus plat
 ### M1 — Academy source contract reconciliation
 
 The detailed Academy 1.0 source proposal and its full endpoint groups are mapped in [AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md). Its paths are target contract proposals. Existing implemented routes differ in places; additive compatibility or a migration plan is required before changing existing API paths. The source also requires independent UI-language and learning-content-language settings, which the current smoke suite does not yet prove.
+
+
+## 7. User approval boundary — 2026-12-19
+
+The user approved the ten-module ownership boundaries and contract-first REST/OpenAPI/Pydantic direction. This does not approve every illustrative route or exact operation schema. Authentication scopes, error/pagination envelopes, idempotency behavior, compatibility rules and per-operation schemas require detailed design and verification. GAP-033 remains PARTIAL / OPEN.
