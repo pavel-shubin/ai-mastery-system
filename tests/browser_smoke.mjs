@@ -23,7 +23,7 @@ try {
   await page.locator("#prompt-list").waitFor();
   await page.getByRole("button", { name: "Overview" }).click();
 
-  await page.getByRole("button", { name: "AI Academy" }).click();
+  await page.locator('[data-view="academy"]').click();
   await page.locator("#academy-courses .course").first().waitFor();
   if (await page.locator("#academy-courses .course").count() !== 5) {
     throw new Error("Browser should render all five Academy courses");
