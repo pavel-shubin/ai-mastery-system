@@ -35,3 +35,19 @@
 :root[data-theme="light"] .nav button{color:#555}:root[data-theme="light"] .nav button.active,:root[data-theme="light"] .nav button:hover{background:#ededf1;color:#202026}
 :root[data-theme="light"] .btn{background:#f0f0f3;border-color:#d8d8df;color:#292930}:root[data-theme="light"] .btn.primary{background:#6878dc;border-color:#6878dc;color:#fff}
 :root[data-theme="light"] .lesson-reading-title,:root[data-theme="light"] .lesson-modal-heading{color:#202026}:root[data-theme="light"] .lesson-reading-meta,:root[data-theme="light"] .muted,:root[data-theme="light"] .sub{color:#666673}:root[data-theme="light"] .prompt p{color:#555}
+
+:root[data-theme="light"] .main{color:#242428}
+:root[data-theme="light"] .h1,:root[data-theme="light"] .section-head h2,:root[data-theme="light"] .course h3,:root[data-theme="light"] .module h3,:root[data-theme="light"] .prompt h3{color:#242428}
+:root[data-theme="light"] .nav-label,:root[data-theme="light"] .side-foot,:root[data-theme="light"] .module p,:root[data-theme="light"] .course p,:root[data-theme="light"] .course-meta{color:#666673}
+:root[data-theme="light"] .lesson-modal{background:#0005}
+:root[data-theme="light"] .lesson-content{color:#34343a}
+:root[data-theme="light"] .lesson-content em,:root[data-theme="light"] .ams-content em{color:#4b4b55}
+:root[data-theme="light"] .lesson-content a,:root[data-theme="light"] .ams-content a{color:#4657b5}
+:root[data-theme="light"] .lesson-content code,:root[data-theme="light"] .ams-content code{background:#ededf2;border-color:#d6d6df;color:#34344a}
+:root[data-theme="light"] .lesson-content .article-code,:root[data-theme="light"] .ams-content .article-code{background:#f1f1f4;color:#242428;border-color:#d8d8df}
+:root[data-theme="light"] .lesson-content .article-table th{background:#ededf1;color:#25252a}
+:root[data-theme="light"] .lesson-content .article-table td{border-color:#e2e2e7}
+:root[data-theme="light"] .lesson-content .article-table tr:nth-child(even) td{background:#f7f7f9}
+:root[data-theme="light"] .lesson-reading-label{background:#f0f0f3;color:#555;border-color:#d8d8df}
+:root[data-theme="light"] .status{background:#eaf7f0;border-color:#c8e7d5;color:#24764f}
+:root[data-theme="light"] .empty{color:#666;border-color:#d5d5dc}
