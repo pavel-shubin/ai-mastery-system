@@ -28,7 +28,9 @@
 | AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
 | AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
 | AUDIT-06 | Final architecture review | BLOCKED |
-| GAP-031 | Forward/reverse matrices independently reviewed and corrected | CLOSED |\n| GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |\n| GAP-033–039 | Proposal directions approved; detailed contracts and evidence pending | PARTIAL / OPEN |
+| GAP-031 | Forward/reverse matrices independently reviewed and corrected | CLOSED |
+| GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |
+| GAP-033–039 | Proposal directions approved; detailed contracts and evidence pending | PARTIAL / OPEN |
 | Automated Python/API/Compose CI | Successful runs exist | PASS for executed scope |
 | Expanded browser acceptance | Playwright gate under validation | PENDING |
 | Local user browser smoke | User confirmed app opens and works | PASS (basic smoke only) |
