@@ -1,0 +1,77 @@
+# AUDIT-06 — Final Architecture Review
+
+**Version:** 0.1.0  
+**Status:** BLOCKED — NOT PASSED  
+**Stage:** 01 — AI Mastery System Architecture 1.0.0  
+**Review type:** Preliminary final-gate disposition; not a final acceptance certificate.
+
+## 1. Review scope
+
+- Approved architecture baseline: six layers, ten modules, eight-stage roadmap.
+- Reconstructed requirements and acceptance criteria.
+- ADR-001–ADR-027 registry and decision provenance.
+- Module API contracts and data ownership.
+- Storage and background job/event reliability.
+- Security, secrets and infrastructure profiles.
+- MVP implementation boundary, automated checks and functional acceptance.
+- AUDIT-03.5, AUDIT-04 and AUDIT-05 findings.
+
+## 2. Evidence status
+
+| Gate | Evidence | Status |
+|---|---|---|
+| AUDIT-03.1 | Approved layer/module baseline | APPROVED |
+| AUDIT-03.2 | Module boundary/dependency review | PARTIALLY PASSED |
+| AUDIT-03.3 | API/data architecture draft review | DRAFT REVIEWED |
+| AUDIT-03.4 | Integration/infrastructure draft review | DRAFT REVIEWED |
+| AUDIT-03.5 | Final traceability report | BLOCKED / NOT PASSED |
+| AUDIT-04 | Cross-document consistency | PRELIMINARY / BLOCKED |
+| AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
+| AUDIT-06 | Final architecture review | BLOCKED |
+| GAP-031–039 | Supporting artifacts created, but not all approved/verified | OPEN |
+| Automated Python/API/Compose CI | Successful runs exist | PASS for executed scope |
+| Expanded browser acceptance | Playwright gate under validation | PENDING |
+| Local user browser smoke | User confirmed app opens and works | PASS (basic smoke only) |
+| Explicit Stage 01 user acceptance | Not given | NOT RECEIVED |
+
+## 3. Critical blockers
+
+1. Original ADR source files and exact full decision history are not present in the current canonical repository tree. Several decisions have reconstructed titles/anchors but unverified original status.
+2. FR/NFR and AC wording is reconstructed under explicit user authorization; independent review and acceptance boundary validation remain required.
+3. GAP-033–039 have reviewable draft artifacts, but detailed contracts, data ownership, storage/job semantics, security controls and resource profiles require decisions and evidence.
+4. The current MVP does not implement central authentication/RBAC, agent sandboxing, workload identities, managed secrets, audit service, backup/restore automation or the other eight module APIs.
+5. Full browser UI acceptance and the expanded Playwright gate must pass.
+6. AUDIT-04 and AUDIT-05 are preliminary and blocked; no final consistency/acceptance certification exists.
+
+## 4. Risk disposition
+
+| Risk | Severity | Required disposition |
+|---|---|---|
+| Incorrect historical ADR reconstruction | HIGH | Recover original sources or obtain explicit user-approved disposition for each unverified decision. |
+| Ambiguous module/data ownership | HIGH | Approve the detailed API and data ownership matrices. |
+| Unbounded agent or connector authority | HIGH | Keep Agent Lab execution unavailable until identity, sandbox, allowlists and approvals are implemented/tested. |
+| Secret exposure | HIGH | Keep app local-only; implement and test managed secret controls before any external exposure. |
+| Data loss during maintenance | HIGH | Preserve PostgreSQL volume; prohibit destructive volume deletion; create and test backup/restore runbook. |
+| False claim of architecture completion | HIGH | Keep Stage 01 IN_PROGRESS and Stage 02 blocked until all gates and explicit acceptance. |
+
+## 5. Final review result
+
+**AUDIT-06: BLOCKED / NOT PASSED.**  
+**Stage 01: IN_PROGRESS / NOT COMPLETE.**  
+**Stage 02: BLOCKED.**
+
+The architecture has advanced to a consolidated, reviewable candidate (0.9.0), with reconstructed and derived evidence artifacts. It is not ready for final 1.0.0 approval. No gap is closed by this report.
+
+## 6. Exit criteria for re-review
+
+- ADR source verification or explicit dispositions are complete.
+- Reconstructed requirements/AC are independently reviewed.
+- GAP-031–039 have evidence-backed dispositions and approvals.
+- AUDIT-03.5 passes.
+- AUDIT-04 and AUDIT-05 pass.
+- MVP quality/browser gate passes and local acceptance evidence is recorded.
+- Security/operations requirements are either evidenced or explicitly scoped as approved future-stage requirements.
+- PCS and canonical repo state agree.
+- User explicitly accepts Stage 01.
+
+Only then may the architecture document be promoted from candidate to AI Mastery System Architecture 1.0.0 and Stage 01 be marked COMPLETE.
