@@ -21,6 +21,7 @@ try {
 
   const a2 = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2.getByRole("button", { name: "A · Practical" }).click();
+  await a2.getByText("Stack A only").waitFor();
   await a2.getByRole("button", { name: "Continue learning" }).click();
   await page.locator("#academy-detail").waitFor({ state: "visible" });
   await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
@@ -32,6 +33,7 @@ try {
 
   const a2Again = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2Again.getByRole("button", { name: "B · Deep" }).click();
+  await a2Again.getByText("Stack B only").waitFor();
   await a2Again.getByRole("button", { name: "Continue learning" }).click();
   await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
   await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 10);
@@ -45,6 +47,7 @@ try {
 
   const a2Third = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2Third.getByRole("button", { name: "A → B" }).click();
+  await a2Third.getByText("A → B · recommended").waitFor();
   await a2Third.getByRole("button", { name: "Continue learning" }).click();
   await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
   await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 20);
@@ -55,6 +58,7 @@ try {
 
   const a2Fourth = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
   await a2Fourth.getByRole("button", { name: "B → A" }).click();
+  await a2Fourth.getByText("B → A").waitFor();
   await a2Fourth.getByRole("button", { name: "Continue learning" }).click();
   await page.locator("#academy-lesson-list .lesson-link").first().waitFor();
   await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 20);
