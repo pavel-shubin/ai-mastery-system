@@ -15,20 +15,20 @@ This document consolidates the human decisions needed to close Stage 01. The use
 | Six approved layers / ten approved modules / eight-stage roadmap | PASS |
 | Forward + reverse requirement/component traceability | PASS — independent review completed; GAP-031 closed |
 | Physical MVP SQLAlchemy schema inventory | VERIFIED |
-| Cross-document link audit | 19 Markdown files; zero broken relative links |
+| Cross-document link audit | 23 Markdown files; zero broken relative links |
 | AUDIT-04 Cross-Document Consistency | PASS WITH OPEN FINDINGS |
 | Python/API/Docker/Playwright release gates | PASS on tested release commits |
 | PR #1 and PR #2 | MERGED |
 | GitHub Pages deployment | PASS |
 | AUDIT-03.5 Final Traceability | PASS WITH LIMITATIONS |
-| AUDIT-05 Acceptance Criteria | PRELIMINARY / PARTIAL |
-| AUDIT-06 Final Architecture Review | BLOCKED / NOT PASSED |
+| AUDIT-05 Acceptance Criteria | PRELIMINARY — AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 pending |
+| AUDIT-06 Final Architecture Review | PRELIMINARY / NOT PASSED — integrated final gates pending |
 | GAP-031–032 | CLOSED BY VERIFIED EVIDENCE / APPROVED DISPOSITION; GAP-033–039 | ARCHITECTURE SPECIFIED; IMPLEMENTATION GATES OPEN |
 | Explicit Stage 01 user acceptance | NOT RECEIVED |
 
 ## 2. Bundled recommended approval package
 
-The following package is recommended for one consolidated review. Individual items may be edited or deferred.
+The following sections are the record of the user's explicit consolidated approval. The decision is final for the package-level dispositions; deferred implementation details remain separate delivery gates.
 
 ### A. Requirements and historical decision reconstruction
 
@@ -44,7 +44,7 @@ The following package is recommended for one consolidated review. Individual ite
 - For ADR-011–ADR-027, accept only the recovered titles/decision anchors where supported by prior context; keep full historical wording/status UNKNOWN where original source files are unavailable.
 - Do not invent missing dates, rationale, alternatives or approval history.
 
-**Open caveat:** the original ADR source files and full original requirement wording were not located in the canonical AMS repository or Library search. AUDIT-03.5 remains blocked until the user accepts this reconstructed provenance or supplies the originals.
+**Accepted limitation:** original ADR source files and full original requirement wording remain unavailable. The user approved the reconstruction/provenance disposition; AUDIT-03.5 passes with limitations. Do not claim original text was recovered.
 
 ### B. Module API, data ownership and reliability
 
@@ -63,7 +63,7 @@ The following package is recommended for one consolidated review. Individual ite
 - Preserve the current MVP's existing API routes and SQLAlchemy constraints until an additive compatibility/migration plan is approved.
 - Treat Academy exercises, assessments, skills, recommendations and AI Mentor entities as target/later-stage scope, not current physical tables.
 
-**Open caveat:** exact API schemas, storage adapter, queue technology, quantitative reliability targets and full target physical schema still need detailed design/approval.
+**Accepted deferral:** per-operation API schemas, adapter/broker selection, quantitative reliability targets and full target physical schema are implementation-stage details. Their architecture boundaries and verification gates are specified in PACKAGE_BC_DETAILED_SPECIFICATIONS.md.
 
 ### C. Security, secrets and infrastructure
 
@@ -80,7 +80,7 @@ The following package is recommended for one consolidated review. Individual ite
 - Accept Light/Standard/Extended as proposed infrastructure planning profiles, with the exact resource envelopes explicitly unmeasured and unapproved until host/workload validation.
 - Preserve local-first Docker Compose, app bound to 127.0.0.1:8000, private database network, no public/LAN exposure by default and no cloud-first migration.
 
-**Open caveat:** production secret manager, exact sandbox technology, quantitative resource limits, backup/restore objectives and operational runbooks remain to be specified and verified.
+**Accepted deferral:** secret-manager and sandbox product selection, numeric resource limits, measured recovery objectives and actual backup/restore drills remain implementation/operational gates. The target controls and verification procedure are specified in PACKAGE_BC_DETAILED_SPECIFICATIONS.md.
 
 ### D. Platform and Academy source precedence
 
@@ -126,8 +126,8 @@ The following target capabilities are not present in the current MVP and should 
 ## 5. Final completion gate
 
 Stage 01 may be marked COMPLETE only after:
-1. The user accepts or edits the reconstructed requirements/ADR provenance.
-2. The user accepts or edits the detailed API/data/reliability and security/infrastructure proposals.
+1. The package-level provenance and architecture dispositions have already been explicitly accepted on 2026-12-19; preserve that decision and do not request it again.
+2. Complete all technical evidence gates for Packages B/C and the integrated audits; do not treat deferred runtime/operational work as delivered.
 3. AUDIT-03.5 passes.
 4. AUDIT-04 remains passed.
 5. AUDIT-05 passes.
@@ -142,7 +142,7 @@ Stage 01 may be marked COMPLETE only after:
 
 The user explicitly approved all recommended dispositions in sections A–E, with all caveats, provenance labels and deferred details retained. Canonical decision record: [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md).
 
-This approval closes the human review of the package, not the Stage 01 completion gates. GAP-032 is dispositioned as accepted reconstruction; GAP-031 and GAP-033–039 remain open/partial pending independent verification and detailed evidence. AUDIT-03.5, AUDIT-05 and AUDIT-06 are not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+This approval closes the package-level human review, not the Stage 01 completion gates. GAP-031/032 are closed by verified evidence/approved disposition. GAP-033–039 now have detailed architecture specifications and evidence-backed deferred implementation gates; they are not claims of runtime delivery. AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 evidence review complete but final integration pending; AUDIT-06 preliminary/not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
 
 
 ## 6. Package B/C technical specification supplement — 2026-12-19
