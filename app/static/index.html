@@ -155,7 +155,7 @@ function renderLessonContent(source){
   const fence=line.match(/^\x60\x60\x60([a-zA-Z0-9_-]*)\s*$/);
   if(fence){flushParagraph();closeList();code=[];codeLang=fence[1]||"";continue}
   if(!line){flushParagraph();closeList();continue}
-  const imageLine=line.match(/^!\\[([^\\]]*)\\]\\((https?:\\/\\/[^ )]+|\\/(?!\\/)[^ )]+)(?:\\s+"([^"]*)")?\\)$/);
+  const imageLine=line.match(/^!\[([^\]]*)\]\((https?:\/\/[^ )]+|\/(?!\/)[^ )]+)(?:\s+"([^"]*)")?\)$/);
   if(imageLine){flushParagraph();closeList();const alt=esc(imageLine[1]);const src=imageLine[2];const title=imageLine[3]?esc(imageLine[3]):alt;out.push('<figure class="article-figure"><img src="'+src+'" alt="'+alt+'" title="'+title+'" loading="lazy"><figcaption>'+alt+'</figcaption></figure>');continue}
   if(i+1<lines.length&&isTableRow(line)&&isTableRule(lines[i+1].trim())){
    flushParagraph();closeList();
