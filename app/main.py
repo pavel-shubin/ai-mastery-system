@@ -192,6 +192,59 @@ def seed_lesson_group(db: Session, course: Course, items: list[dict], start_orde
         seed_lesson_translation(db, lesson, "ru", item["title_ru"], item["content_ru"])
 
 
+def sync_prompt_engineering_content(db: Session, course: Course):
+    """Refresh the canonical A2 lesson text and Stack B variants without touching progress."""
+    for item in PROMPT_ENGINEERING_LESSONS:
+        lesson = db.query(Lesson).filter_by(
+            course_id=course.id, title=item["title"]
+        ).first()
+        if lesson is None:
+            continue
+
+        # Keep the canonical English lesson in sync as well as both localized
+        # translations. Updating these content fields does not alter lesson IDs
+        # or either progress table.
+        lesson.content = item["content"]
+        for locale, title_key, content_key in (
+            ("en", "title", "content"),
+            ("ru", "title_ru", "content_ru"),
+        ):
+            translation = db.query(LessonTranslation).filter_by(
+                lesson_id=lesson.id, locale=locale
+            ).first()
+            if translation is None:
+                translation = LessonTranslation(
+                    lesson_id=lesson.id, locale=locale,
+                    title=item[title_key], content=item[content_key]
+                )
+                db.add(translation)
+            else:
+                translation.title = item[title_key]
+                translation.content = item[content_key]
+
+        # Stack B is authored specifically for A2. Replace stale generic or
+        # previous A2 variants with the canonical bilingual deep-track content.
+        for locale, title_key, content_key, suffix in (
+            ("en", "title", "advanced_content", " — Deep Track B"),
+            ("ru", "title_ru", "advanced_content_ru", " — углублённый трек B"),
+        ):
+            variant = db.query(LessonVariant).filter_by(
+                lesson_id=lesson.id, version="advanced", locale=locale
+            ).first()
+            variant_title = item[title_key] + suffix
+            if variant is None:
+                variant = LessonVariant(
+                    lesson_id=lesson.id, version="advanced", locale=locale,
+                    title=variant_title, content=item[content_key]
+                )
+                db.add(variant)
+            else:
+                variant.title = variant_title
+                variant.content = item[content_key]
+
+    db.commit()
+
+
 def seed_additional_lessons(db: Session):
     """Idempotently seed translations and the next bilingual curriculum slices."""
     # Translate the original nine starter lessons without changing their source text.
@@ -245,6 +298,7 @@ def seed_additional_lessons(db: Session):
         prompt_course.sort_order = 3
 
     seed_lesson_group(db, prompt_course, PROMPT_ENGINEERING_LESSONS, 1)
+    sync_prompt_engineering_content(db, prompt_course)
 
     # Seed the separately authored Stack B lessons before the generic advanced
     # variants are generated for the rest of the Academy curriculum.
