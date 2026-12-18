@@ -146,13 +146,14 @@ Confirmed package-level decisions:
 - Engineering: contract-first design, test layers, quality gates, SemVer and controlled CI/CD.
 - Operations: local observability, backup/DR, controlled updates and resource profiles.
 
-These are architecture package decisions, not evidence that the current vanilla-JS MVP already implements the target platform stack or all quality controls. The current implementation stack is recorded in README.md. Migration to a different frontend stack requires a separate implementation plan and is not implied by this architecture document.
+These are architecture package decisions, not evidence that the current vanilla-JS MVP already implements the target platform stack or all quality controls. A detailed AI Academy 1.0 proposal in the user's Library instead says to preserve the current Vanilla HTML/CSS/JavaScript stack. This creates an unresolved decision conflict; see AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md. The target frontend stack must be resolved from authoritative approved package sources before final architecture approval.
 
 ## 11. Requirements and decision traceability
 
 - [REQUIREMENTS_BASELINE.md](REQUIREMENTS_BASELINE.md): reconstructed FR-001–FR-018, NFR-001–NFR-015 and AC-01–AC-13.
 - [ADR_REGISTRY.md](ADR_REGISTRY.md): reconstructed ADR-001–ADR-010 and partially verified ADR-011–ADR-027 titles/decision anchors.
 - [COMPONENT_TRACEABILITY.md](COMPONENT_TRACEABILITY.md): requirement-to-component/layer/decision/evidence matrix.
+- [AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md](AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md): source-based M1 Academy architecture, API, data, localization, Mentor and acceptance traceability.
 - [AUDIT_03_5_FINAL_TRACEABILITY.md](AUDIT_03_5_FINAL_TRACEABILITY.md): evidence-based audit result.
 - [AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md](AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md): preliminary cross-document consistency audit.
 - [AUDIT_05_ACCEPTANCE_CRITERIA.md](AUDIT_05_ACCEPTANCE_CRITERIA.md): criterion-by-criterion evidence assessment.
