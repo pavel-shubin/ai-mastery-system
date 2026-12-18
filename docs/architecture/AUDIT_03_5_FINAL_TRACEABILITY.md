@@ -37,10 +37,10 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 | AC-to-requirement/component/evidence mapping | PARTIAL | Matrix created; criteria are reconstructed and need review. |
 | ADR-001–ADR-010 reconstructed with provenance | PASS (reconstruction task) | Registry labels all entries RECONSTRUCTED and distinguishes accepted/proposed/superseded directions. |
 | ADR-011–ADR-027 individually verified against canonical source records | NOT SOURCE-VERIFIED; USER-APPROVED PROVENANCE LIMITATION | User approved recovered titles/anchors only; unavailable full text/status remains explicitly UNKNOWN. This is an accepted provenance limitation, not a claim of source verification. |
-| Bidirectional traceability from every component/interface/data store back to an approved decision or requirement | PARTIAL | Forward and reverse matrices now exist; independent row-by-row review and source anchors remain incomplete. |
+| Bidirectional traceability from every component/interface/data store back to an approved decision or requirement | PASS WITH LIMITATIONS | Forward and reverse matrices cover all IDs/components; independent review corrected PostgreSQL, API Gateway and Identity & Access reverse mappings. Historical unknowns remain explicitly marked. |
 | Architecture proposals distinguished from approved decisions | PASS | API/data and security/infrastructure documents explicitly label DERIVED / PROPOSED. |
 | Cross-document consistency | PARTIAL | No direct contradiction found among current drafts, but full audit is deferred to AUDIT-04. |
-| GAP-031 disposition | OPEN | Traceability matrix created; independent review/evidence not complete. |
+| GAP-031 disposition | CLOSED | Forward/reverse matrices independently reviewed; three semantic mapping findings corrected and rechecked. |
 | GAP-032 disposition | CLOSED BY USER-APPROVED DISPOSITION | User accepted reconstructed FR/NFR/AC baselines without claiming verbatim historical fidelity; original wording remains unavailable. |
 
 ## 4. Findings
@@ -61,12 +61,12 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 **Disposition (2026-12-19):** User approved the reconstructed baseline as the working specification, not as verbatim history. Independent row-by-row traceability and objective evidence review remain required.  
 **Owner package:** A (#3), then D (#6).
 
-### F-03.5-03 — Bidirectional traceability matrices require independent verification
+### F-03.5-03 — Bidirectional traceability matrices require independent verification (RESOLVED)
 
 **Severity:** HIGH  
 **Evidence:** Forward and reverse FR/NFR/AC mappings now exist, including layers, modules, cross-cutting services, data stores and interfaces; no independent line-by-line review/evidence approval exists yet.  
 **Impact:** Architecture completeness cannot yet be certified.  
-**Remediation:** Package D checks every row, validates layer/module ownership and verifies evidence paths.  
+**Disposition (2026-12-19):** Independent review completed; structural identifier coverage passed and three semantic findings were corrected and rechecked. See TRACEABILITY_INDEPENDENT_REVIEW_2026-12-19.md. No remaining GAP-031 mapping blocker identified.  
 **Owner package:** D (#6).
 
 ### F-03.5-04 — Proposed architecture contracts are not approved or implemented evidence
@@ -81,7 +81,7 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 
 | Gap | Current evidence | Result |
 |---|---|---|
-| GAP-031 | Component traceability matrix created; independent review pending | OPEN |
+| GAP-031 | Forward/reverse matrices independently reviewed; PostgreSQL, API Gateway and Identity & Access mappings corrected | CLOSED |
 | GAP-032 | User-approved reconstructed FR/NFR/AC baseline; original wording unavailable and not claimed verbatim | CLOSED BY APPROVED DISPOSITION |
 | GAP-033 | API contracts matrix draft | OPEN |
 | GAP-034 | Database ownership matrix draft | OPEN |
@@ -110,7 +110,7 @@ This result does not authorize Stage 02, does not close any gap, and does not ma
 
 The user explicitly approved the reconstructed requirements and ADR disposition in Stage 01 Acceptance Package section A. FR-001–FR-018, NFR-001–NFR-015 and AC-01–AC-13 are accepted as reconstructed baselines, not verbatim historical texts. ADR-001–ADR-010 are accepted as reconstructed records. ADR-011–ADR-027 are accepted only to the extent of recovered titles/anchors; unavailable original wording, rationale, alternatives, dates and status remain UNKNOWN. No historical facts are invented.
 
-This resolves the need to recover original verbatim requirement/ADR texts as a prerequisite for the chosen baseline. GAP-032 is CLOSED BY APPROVED DISPOSITION, with historical fidelity limitation retained. It does not validate traceability mappings or prove all decisions. GAP-031 remains OPEN pending independent row-by-row review of forward and reverse matrices. AUDIT-03.5 remains BLOCKED / NOT PASSED until that review and all other evidence checks pass.
+This resolves the need to recover original verbatim requirement/ADR texts as a prerequisite for the chosen baseline. GAP-032 is CLOSED BY APPROVED DISPOSITION, with historical fidelity limitation retained. It does not validate traceability mappings or prove all decisions. GAP-031 is CLOSED BY INDEPENDENT REVIEW pending independent row-by-row review of forward and reverse matrices. AUDIT-03.5 remains BLOCKED / NOT PASSED until that review and all other evidence checks pass.
 
 
 ## 9. Independent traceability review — 2026-12-19
