@@ -1,7 +1,7 @@
 # AMS Architecture 1.0.0 — Data Ownership and Lifecycle Matrix
 
 **Artifact version:** 0.1.0  
-**Status:** DERIVED / PROPOSED — REVIEW REQUIRED  
+**Status:** USER-APPROVED OWNERSHIP PRINCIPLES — TARGET SCHEMA / MIGRATION OPEN  
 **Gap:** GAP-034  
 **Decision basis:** Approved Data & API package: PostgreSQL, pgvector, Object Storage, REST/OpenAPI, Pydantic. The entity groups and ownership boundaries below are proposed decompositions, not approved physical schemas.
 
@@ -114,3 +114,7 @@ The following table inventory is verified against the canonical main branch's SQ
 - Any change to uniqueness/cascade semantics requires a data migration and regression tests; do not alter these constraints silently.
 
 **Evidence source:** app/models.py and app/database.py on the canonical main branch.
+
+## 8. User approval boundary — 2026-12-19
+
+The user approved one authoritative writer per domain, explicit cross-module contracts and the provider-neutral storage boundary. The physical MVP SQLAlchemy schema inventory is verified from code. The proposed target entity decomposition is not an approved physical schema; Academy practice/assessment/skills/Mentor entities and multi-user ownership remain target design work. GAP-034 remains PARTIAL / OPEN.
