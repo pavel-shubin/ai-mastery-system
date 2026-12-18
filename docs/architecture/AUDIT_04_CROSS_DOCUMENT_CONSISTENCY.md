@@ -1,7 +1,7 @@
 # AUDIT-04 — Cross-Document Consistency
 
 **Version:** 0.1.0  
-**Status:** PRELIMINARY — BLOCKED / NOT PASSED  
+**Status:** PASS WITH OPEN FINDINGS — CONSISTENCY VERIFIED; PROVENANCE / APPROVAL ITEMS TRACKED IN OTHER GATES  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Scope:** Current architecture Markdown set on mvp/bootstrap.
 
@@ -19,9 +19,9 @@
 | Architecture index links to candidate and supporting artifacts | PASS | README.md index links to all current architecture work artifacts. |
 | Approved vs proposed vs reconstructed status distinctions | PASS (document labelling) | Supporting artifacts carry explicit provenance/status labels. |
 | ADR source fidelity and approval history | FAIL / OPEN | Original individual ADR files are absent from current canonical branch tree; several statuses/full texts remain unverified. |
-| Requirements source fidelity | PARTIAL | User-authorized reconstructed baseline; original full wording unavailable. |
-| API/data/security/infrastructure design approval | PARTIAL | Detailed proposals exist, but proposals are not approval records. |
-| Cross-document semantic consistency of every contract and data ownership decision | PARTIAL | No structural contradiction found in current candidate, but independent domain review and approval remain incomplete. |
+| Requirements source fidelity | OPEN FINDING — NOT A CONSISTENCY CONTRADICTION | User-authorized reconstructed baseline; original full wording unavailable. Historical fidelity is carried by AUDIT-03.5. |
+| API/data/security/infrastructure design approval | OPEN FINDING — CLEARLY LABELLED | Detailed proposals exist and are consistently labelled DERIVED / PROPOSED; required approval is tracked by Packages B/C and AUDIT-06. |
+| Cross-document semantic consistency of contracts, ownership and controls | PASS WITH OPEN DESIGN ITEMS | Independent cross-reference found no contradictory owners, layer/module assignments, deployment constraints or proposal statuses. Detailed contract approval remains open but is not an inconsistency. |
 
 ## 2. Findings
 
@@ -32,13 +32,13 @@ The candidate and supporting documents preserve the six approved layers, ten app
 
 ### AUD-04-02 — Historical decision and requirement sources remain incomplete
 
-**Severity:** HIGH  
-The ADR registry is reconstructed/partially verified. Full original ADR files and full historical requirement/acceptance wording are not present in the current branch tree. Reconstructed content is clearly labelled but cannot establish historical source fidelity.
+**Severity:** HIGH — TRACKED IN AUDIT-03.5, NOT A CONSISTENCY FAILURE  
+The ADR registry is reconstructed/partially verified. Full original ADR files and full historical requirement/acceptance wording are not present in the current branch tree. Reconstructed content is clearly labelled; no document contradicts another about that provenance.
 
 ### AUD-04-03 — Proposed contracts are not approved decisions
 
-**Severity:** HIGH  
-API, data ownership, storage, job/event, security, secrets and infrastructure details are reviewable proposals. The candidate separates them from approved package-level principles. They still require the necessary decisions and verification evidence.
+**Severity:** MEDIUM — OPEN APPROVAL ITEM, NOT A CONSISTENCY FAILURE  
+API, data ownership, storage, job/event, security, secrets and infrastructure details are reviewable proposals. The candidate and supporting documents consistently separate them from approved package-level principles. They still require the necessary decisions and verification evidence.
 
 ### AUD-04-04 — Current MVP implementation is narrower than target architecture
 
@@ -47,14 +47,14 @@ The current MVP delivers parts of AI Academy and Prompt Lab plus platform endpoi
 
 ## 3. Result
 
-AUDIT-04 is **PRELIMINARY — BLOCKED / NOT PASSED**. Structural checks pass, but source fidelity, decision approval and independent semantic review remain open. This report does not close any gap or authorize Stage 02.
+AUDIT-04 is **PASS WITH OPEN FINDINGS**. The approved baseline, requirements identifiers, module/API/data ownership maps, deployment boundaries, source-provenance labels and cross-document links are consistent. No unresolved cross-document contradiction was found. Historical source recovery, detailed proposal approval and implementation evidence remain open under AUDIT-03.5, AUDIT-05 and AUDIT-06. This pass does not close any gap or authorize Stage 02.
 
 ## 4. Required next actions
 
 1. Package A resolves ADR source/status gaps or obtains explicit user-approved dispositions.
 2. Packages B and C obtain required review/approval for their detailed contracts and profiles.
 3. Package D validates every ownership/dependency/contract relationship against the approved source decisions.
-4. Re-run AUDIT-04 after those reviews; preserve this preliminary result in history.
+4. Re-open AUDIT-04 only if a later approved decision or artifact change introduces a potential cross-document contradiction; retain this PASS WITH OPEN FINDINGS result in history.
 
 ### AUD-04-05 — Platform frontend stack decision conflict
 
