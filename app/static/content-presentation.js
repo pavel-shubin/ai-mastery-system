@@ -124,6 +124,7 @@ const render=function(source){
   }
   const bullet=line.match(/^[-*+]\s+(.+)$/),numbered=line.match(/^\d+[.)]\s+(.+)$/);
   if(bullet||numbered){
+   flushParagraph();
    const kind=bullet?"ul":"ol",item=(bullet||numbered)[1];
    if(list!==kind){closeList();out.push("<"+kind+">");list=kind}
    const task=item.match(/^\[([ xX])\]\s+(.+)$/);
