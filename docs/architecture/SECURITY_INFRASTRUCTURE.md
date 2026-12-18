@@ -137,3 +137,8 @@ Keep module contracts independent from Docker-specific paths and local provider 
 ## 5. Gap disposition
 
 GAP-037–GAP-039 remain OPEN. This artifact is a derived proposal only. The user must approve the final agent security policy, secret delivery mechanism, exact infrastructure profiles, and any material change to deployment exposure.
+
+## Detailed security and infrastructure artifacts
+
+- [Security Control Matrix](SECURITY_CONTROL_MATRIX.md) maps target controls to evidence and explicitly identifies what the current MVP does not implement.
+- [Infrastructure Profiles](INFRASTRUCTURE_PROFILES.md) proposes Light, Standard and Extended service/resource envelopes, network invariants and operations requirements. Resource figures are planning values only, not measured or approved host limits.
