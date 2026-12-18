@@ -9,7 +9,7 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| Relative links among architecture Markdown documents | PASS | Automated inventory checked 17 architecture Markdown files; zero broken relative links. |
+| Relative links among architecture Markdown documents | PASS | Automated inventory checked 18 architecture Markdown files; zero broken relative links. |
 | Approved six-layer baseline appears in consolidated candidate | PASS | All six names present and order preserved against README baseline. |
 | Approved ten-module baseline appears in consolidated candidate | PASS | All ten names present and order preserved against README baseline. |
 | Requirement identifiers FR-001–FR-018 | PASS (coverage) | All identifiers present in requirements baseline and component matrix. |
