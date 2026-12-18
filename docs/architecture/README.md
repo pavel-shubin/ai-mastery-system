@@ -1,0 +1,50 @@
+# AMS Architecture 1.0.0 — Working Package Index
+
+**Stage:** 01 — IN_PROGRESS / NOT COMPLETE  
+**Document status:** Working drafts; not final approval  
+**Branch:** mvp/bootstrap
+
+This directory contains reconstructed and derived working artifacts for the Stage 01 final audit. It does not replace missing historical source files and does not declare any proposal approved.
+
+| Artifact | Scope | Status | Work package |
+|---|---|---|---|
+| [Requirements baseline](REQUIREMENTS_BASELINE.md) | FR-001–FR-018, NFR-001–NFR-015, AC-01–AC-13 | RECONSTRUCTED / REVIEW REQUIRED | [#3](https://github.com/shubinlabs/ai-mastery-system/issues/3) |
+| [API, data and reliability contracts](API_DATA_RELIABILITY.md) | GAP-033–036 | DERIVED / PROPOSED | [#4](https://github.com/shubinlabs/ai-mastery-system/issues/4) |
+| [Security and infrastructure](SECURITY_INFRASTRUCTURE.md) | GAP-037–039 | DERIVED / PROPOSED | [#5](https://github.com/shubinlabs/ai-mastery-system/issues/5) |
+
+## Approved architecture baseline
+
+Six layers, in order:
+1. Experience
+2. Application
+3. AI Integration
+4. Agent & Workflow
+5. Knowledge & Data
+6. Infrastructure & Operations
+
+Ten modules, in order:
+1. AI Academy
+2. Prompt Lab
+3. Knowledge Hub
+4. Model Intelligence
+5. Development Studio
+6. Agent Lab
+7. Automation Center
+8. Research Lab
+9. Engineering Framework
+10. AI Radar
+
+Names and order are fixed. Changes require explicit user approval.
+
+## Provenance vocabulary
+
+- **CONFIRMED** — directly supported by a user-approved decision or verified source.
+- **RECONSTRUCTED** — newly written because historical wording is unavailable; authorized by the user, not a verbatim original.
+- **DERIVED** — logical decomposition of confirmed architecture decisions.
+- **PROPOSED** — design choice awaiting explicit approval.
+- **UNKNOWN** — source or decision cannot currently be established.
+- **SUPERSEDED** — replaced by a later verified decision.
+
+## Governance
+
+Do not mark Stage 01 complete until AUDIT-03.5 and AUDIT-04–06 pass, GAP-031–039 have evidence-backed dispositions, and the user explicitly accepts Stage 01. Stage 02 remains blocked.
