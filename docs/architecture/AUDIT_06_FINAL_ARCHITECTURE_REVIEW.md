@@ -41,7 +41,7 @@
 3. GAP-033–039 have reviewable draft artifacts, but detailed contracts, data ownership, storage/job semantics, security controls and resource profiles require decisions and evidence.
 4. The current MVP does not implement central authentication/RBAC, agent sandboxing, workload identities, managed secrets, audit service, backup/restore automation or the other eight module APIs.
 5. Full browser UI acceptance and the expanded Playwright gate must pass.
-6. AUDIT-04 and AUDIT-05 are preliminary and blocked; no final consistency/acceptance certification exists.\n7. Platform frontend stack conflict: prior Platform package continuity says React/Next.js/TypeScript, while the Library AI Academy 1.0 proposal says preserve Vanilla HTML/CSS/JavaScript. Resolve source precedence before final Architecture 1.0.0 approval; do not migrate the frontend without a decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
+6. AUDIT-04 and AUDIT-05 are preliminary and blocked; no final consistency/acceptance certification exists.\n7. Platform stack precedence is resolved: the user explicitly approved Platform Architecture Package 3 (React + Next.js + TypeScript) on 2026-12-16. The Academy proposal's Vanilla stack note is superseded for the target platform. The current Vanilla MVP requires a later migration plan; this is a delivery/roadmap gap, not an unresolved architecture decision.\n8. Academy 1.0 source proposal requires independent UI-language and learning-content-language selection; current browser acceptance does not yet verify this.
 
 ## 4. Risk disposition
 
