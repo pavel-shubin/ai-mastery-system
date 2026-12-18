@@ -20,7 +20,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | AUDIT-04 | Cross-document consistency passes | PRELIMINARY / BLOCKED | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
-| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on c91bf7e; latest documentation-only head checks pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
+| MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on ababdc1 (including callout/SVG diagram); latest docs-only head checks pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
 | Release integration | PR #1 then PR #2 safely integrated and verified | NOT MERGED | PR #1 and PR #2 |
 | Explicit user acceptance | User accepts Stage 01 and Architecture 1.0.0 | NOT RECEIVED | Required final approval |
 
@@ -36,8 +36,8 @@ This is the single status entry point for Stage 01. A task is complete only when
 
 ## 3. Latest successful quality evidence
 
-**Push run:** [50405643347](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50405643347) — SUCCESS.  
-**PR run:** [50405652399](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50405652399) — SUCCESS.
+**Push run:** [50406759970](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50406759970) — SUCCESS.  
+**PR run:** [50406766757](https://github.com/shubinlabs/ai-mastery-system/actions/runs/50406766757) — SUCCESS.
 
 All steps passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4:
 - Python unit tests.
@@ -47,7 +47,7 @@ All steps passed on commit c91bf7eee2bad6dc32faed01cfb180486f91fcd4:
 - Docker image build and Compose startup.
 - Application health and PostgreSQL connectivity.
 - API/curriculum smoke tests.
-- Browser A/B/AB/BA mode selection.
+- Browser A/B/AB/BA mode selection, real callout and interactive SVG flowchart rendering.
 - Lesson side panel/fullscreen, TOC, previous/next navigation and local reading-position storage.
 - Seven templates, theme toggle and mobile layout.
 - Non-destructive Compose cleanup (no volume deletion).
@@ -76,7 +76,7 @@ Remaining test limitations: direct reload-and-restore assertion, rendered diagra
 
 - Platform Architecture Package 3 was explicitly approved by the user on 2026-12-16 with React + Next.js + TypeScript. The retrieved approval record has no ADR identifier.
 - The Library AI Academy 1.0 proposal's Vanilla stack recommendation is superseded for target platform architecture. The current Vanilla MVP is a legacy implementation baseline; migration planning belongs to Stage 05 / implementation stages.
-- The Academy source requires independent UI-language and learning-content-language selection, six AI Mentor modes, exercises/assessments, learning paths and skills. These are target scope, not current MVP implementation. Independent UI/content locale selection remains NOT VERIFIED.
+- The Academy source requires independent UI-language and learning-content-language selection, six AI Mentor modes, exercises/assessments, learning paths and skills. These are target scope, not current MVP implementation. Independent UI/content locale selection remains NOT VERIFIED. The 25-page source is mapped in AI_ACADEMY_ARCHITECTURE_TRACEABILITY.md.
 
 ## 6. Release / branch status
 
