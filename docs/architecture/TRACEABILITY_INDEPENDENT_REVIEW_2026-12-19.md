@@ -2,7 +2,7 @@
 
 **Review:** IR-TRACE-031-01  
 **Scope:** Reconstructed FR/NFR/AC baseline; forward and reverse component traceability  
-**Result:** STRUCTURAL COVERAGE PASS WITH SEMANTIC FINDINGS — GAP-031 REMAINS OPEN  
+**Result:** PASS WITH DOCUMENTED SCOPE LIMITATIONS — GAP-031 CLOSED AFTER CORRECTION AND RE-REVIEW  
 **Decision basis:** User-approved reconstructed baseline and provenance limitations in STAGE_01_USER_DECISION_2026-12-19.md
 
 ## 1. Structural coverage checks
@@ -27,20 +27,20 @@ The canonical baseline and both traceability matrices were fetched from AMS main
 
 No identifier omission was found in the forward or reverse matrices. This verifies identifier coverage only, not semantic correctness or implementation.
 
-## 2. Semantic findings requiring correction
+## 2. Semantic findings identified and corrected
 
 ### IR-031-01 — PostgreSQL reverse mapping is incomplete
-The reverse data-store matrix maps PostgreSQL primarily to FR-015/FR-018, but the verified physical MVP schema includes Prompt Lab and Academy domain tables (prompts, academy_courses, academy_lessons, progress, translations and variants). The target data ownership matrix also assigns PostgreSQL metadata to multiple modules. The PostgreSQL row should explicitly map the relevant domain requirements, at minimum FR-002 and FR-003, and reconcile other module-owned relational metadata.
+**CORRECTED:** PostgreSQL reverse mapping now includes FR-002–FR-011 and FR-014–FR-018, with the relevant data ownership NFRs and ACs. This aligns the reverse map with verified Academy/Prompt Lab MVP tables and target module-owned relational metadata.
 
 **Impact:** Reverse traceability under-represents the relational store's actual and target ownership surface.
 
 ### IR-031-02 — API Gateway mapping is inconsistent with REST/OpenAPI interface mapping
-The reverse cross-cutting row for API Gateway / Application API currently maps only FR-001 and FR-013, while the REST/OpenAPI interface row maps FR-001–FR-018 as exposed by module APIs. Reconcile these two rows and state whether API Gateway owns the shared interface or only a subset.
+**CORRECTED:** API Gateway / Application API now maps FR-001–FR-018 as exposed by module APIs, with AC-02/03/04 and the shared interface ownership boundary stated consistently with REST/OpenAPI.
 
 **Impact:** Component/interface responsibility is ambiguous.
 
 ### IR-031-03 — Identity & Access reverse mapping is too narrow
-The cross-cutting Identity & Access / RBAC row maps only FR-014. FR-007 explicitly requires identity and permission boundaries for agents, and FR-013 requires permission-scoped connectors. These relationships should be represented consistently in the reverse mapping and forward matrix.
+**CORRECTED:** Identity & Access / RBAC now maps FR-007, FR-013 and FR-014, with AC-08/09, reflecting agent execution, connector authorization and user access.
 
 **Impact:** Security ownership is underrepresented for agent and connector workflows.
 
@@ -54,8 +54,8 @@ The cross-cutting Identity & Access / RBAC row maps only FR-014. FR-007 explicit
 ## 4. Disposition
 
 - Structural identifier coverage: PASS.
-- Independent semantic review: PARTIAL; three mapping findings above remain.
+- Independent semantic review: PASS for the three identified findings after correction and re-review.
 - GAP-032: CLOSED BY USER-APPROVED RECONSTRUCTION DISPOSITION (see user decision record).
-- GAP-031: OPEN pending correction of IR-031-01 through IR-031-03, re-review and evidence-path validation.
-- AUDIT-03.5: BLOCKED / NOT PASSED until GAP-031 and all remaining traceability evidence checks pass.
+- GAP-031: CLOSED after correction and re-review of IR-031-01 through IR-031-03; identifier coverage and evidence-path references were rechecked.
+- AUDIT-03.5: remains BLOCKED / NOT PASSED for remaining NFR/AC evidence and detailed architecture traceability checks; GAP-031 is no longer a blocker.
 - This review does not close Stage 01 or authorize Stage 02.
