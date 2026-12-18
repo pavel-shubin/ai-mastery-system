@@ -35,7 +35,7 @@
 | MVP-17 | Theme toggle | Playwright browser test + structural test | CI PASS on push run 50405643347 |
 | MVP-18 | Responsive mobile layout | Playwright browser test + structural CSS checks | CI PASS on push run 50405643347 |
 | MVP-19 | Localized content, diagrams, callouts, and template syntax render correctly in real browser | Manual/browser content coverage | PARTIAL; renderer structural tests pass, diagram/callout coverage in browser remains incomplete |
-| MVP-20 | User's local Docker app opens in browser | User confirmation | USER SMOKE PASS |
+| MVP-20 | User's local Docker app opens in browser | User confirmation | USER SMOKE PASS |\n| MVP-21 | UI language and learning-content language can be selected independently | Academy 1.0 source requirement; end-to-end test not yet present | NOT VERIFIED — current browser test uses one Academy locale |\n| MVP-22 | Full Academy 1.0 scope: twelve directions, exercises, assessments, competencies, recommendations and learning history | Academy 1.0 source proposal; current MVP inventory | DEFERRED TO STAGE 02 — architecture must support it; not a Stage 01 MVP implementation gate |\n| MVP-23 | Six AI Mentor modes, contextual tutoring, review and assessment | Academy 1.0 source proposal | DEFERRED — AI Mentor is not implemented in current MVP |
 
 ## 3. Target architecture capabilities outside MVP scope
 
