@@ -63,7 +63,7 @@ const renderDiagram=function(source){
  });
  parts.push("</svg>");
  const first=nodes[0];
- return '<div class="ams-diagram" data-diagram><div class="ams-diagram-heading">Interactive diagram <span>· select a step</span></div>'+parts.join("")+'<div class="ams-diagram-detail" aria-live="polite"><strong>'+escapeHTML(first.label)+'</strong><span> · '+escapeHTML(first.id)+'</span></div><ol class="ams-diagram-key">'+nodes.map(function(node){return '<li><button type="button" data-diagram-select="'+escapeHTML(node.id)+'">'+escapeHTML(node.label)+'</button></li>'}).join("")+"</ol></div>";
+ return '<div class="ams-diagram" data-diagram><div class="ams-diagram-heading">Interactive diagram <span>· select a step</span></div><div class="ams-diagram-canvas">'+parts.join("")+'</div><div class="ams-diagram-detail" aria-live="polite"><strong>'+escapeHTML(first.label)+'</strong><span> · '+escapeHTML(first.id)+'</span></div><ol class="ams-diagram-key">'+nodes.map(function(node){return '<li><button type="button" data-diagram-select="'+escapeHTML(node.id)+'">'+escapeHTML(node.label)+'</button></li>'}).join("")+"</ol></div>";
 };
 const render=function(source){
  const lines=String(source||"").replace(/\r\n?/g,"\n").split("\n");
@@ -117,8 +117,8 @@ const render=function(source){
    while(i<lines.length&&lines[i].trim().startsWith(">")){quote.push(lines[i].trim().replace(/^>\s?/,""));i++}
    i--;const first=(quote[0]||"").match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|DEFINITION|EXAMPLE|ERROR|TASK|ACCEPTANCE)\]\s*(.*)$/i);
    if(first){
-    const body=[first[2]].concat(quote.slice(1)).filter(Boolean).map(inline).join("<br>");
-    out.push(renderCallout(first[1],body));
+    const body=[first[2]].concat(quote.slice(1)).filter(Boolean).join("\n");
+    out.push(renderCallout(first[1],render(body)));
    }else out.push("<blockquote>"+quote.map(inline).join("<br>")+"</blockquote>");
    continue;
   }
