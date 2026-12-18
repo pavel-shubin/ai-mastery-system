@@ -36,12 +36,12 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 | NFR-to-component/layer mapping | PARTIAL | Matrix created; measurable targets and evidence are incomplete. |
 | AC-to-requirement/component/evidence mapping | PARTIAL | Matrix created; criteria are reconstructed and need review. |
 | ADR-001–ADR-010 reconstructed with provenance | PASS (reconstruction task) | Registry labels all entries RECONSTRUCTED and distinguishes accepted/proposed/superseded directions. |
-| ADR-011–ADR-027 individually verified against canonical source records | FAIL | Current repository tree has no ADR source files; ADR-013, 016, 018–022, 024, 025, 027 remain unverified; several other entries have only prior-context anchors. |
+| ADR-011–ADR-027 individually verified against canonical source records | NOT SOURCE-VERIFIED; USER-APPROVED PROVENANCE LIMITATION | User approved recovered titles/anchors only; unavailable full text/status remains explicitly UNKNOWN. This is an accepted provenance limitation, not a claim of source verification. |
 | Bidirectional traceability from every component/interface/data store back to an approved decision or requirement | PARTIAL | Forward and reverse matrices now exist; independent row-by-row review and source anchors remain incomplete. |
 | Architecture proposals distinguished from approved decisions | PASS | API/data and security/infrastructure documents explicitly label DERIVED / PROPOSED. |
 | Cross-document consistency | PARTIAL | No direct contradiction found among current drafts, but full audit is deferred to AUDIT-04. |
 | GAP-031 disposition | OPEN | Traceability matrix created; independent review/evidence not complete. |
-| GAP-032 disposition | OPEN | Reconstruction authorized and complete as draft; source equivalence and audit acceptance not established. |
+| GAP-032 disposition | CLOSED BY USER-APPROVED DISPOSITION | User accepted reconstructed FR/NFR/AC baselines without claiming verbatim historical fidelity; original wording remains unavailable. |
 
 ## 4. Findings
 
@@ -50,7 +50,7 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 **Severity:** HIGH  
 **Evidence:** The canonical mvp/bootstrap tree contains no ADR directory, registry, or individual ADR source files.  
 **Impact:** Decision status and supersession cannot be independently verified from the canonical source repository for all ADRs.  
-**Remediation:** Recover the original decision records/commits or explicitly maintain the reconstructed registry with user-approved dispositions for every unverified ADR. Do not invent missing entries.  
+**Disposition (2026-12-19):** User approved retaining recovered titles/anchors only and marking unavailable original wording/status UNKNOWN. This resolves the decision-policy blocker; it does not create source verification. Do not invent missing entries.  
 **Owner package:** A (#3).
 
 ### F-03.5-02 — Requirement and acceptance text reconstructed
@@ -58,7 +58,7 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 **Severity:** MEDIUM  
 **Evidence:** The original full FR/NFR/AC wording is absent; the user explicitly authorized reconstruction.  
 **Impact:** Identifier coverage is restored, but exact historical fidelity is not established.  
-**Remediation:** Review reconstructed statements against approved decisions and confirm each objective acceptance measure.  
+**Disposition (2026-12-19):** User approved the reconstructed baseline as the working specification, not as verbatim history. Independent row-by-row traceability and objective evidence review remain required.  
 **Owner package:** A (#3), then D (#6).
 
 ### F-03.5-03 — Bidirectional traceability matrices require independent verification
@@ -82,7 +82,7 @@ Verify that all requirements, architecture decisions, approved layers/modules, c
 | Gap | Current evidence | Result |
 |---|---|---|
 | GAP-031 | Component traceability matrix created; independent review pending | OPEN |
-| GAP-032 | FR/NFR/AC reconstructed and labelled; historical original unavailable | OPEN |
+| GAP-032 | User-approved reconstructed FR/NFR/AC baseline; original wording unavailable and not claimed verbatim | CLOSED BY APPROVED DISPOSITION |
 | GAP-033 | API contracts matrix draft | OPEN |
 | GAP-034 | Database ownership matrix draft | OPEN |
 | GAP-035 | Storage protocol draft | OPEN |
