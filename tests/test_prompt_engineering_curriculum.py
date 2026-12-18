@@ -23,18 +23,20 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
                 for field in required:
                     self.assertTrue(lesson.get(field), f"Missing {field}")
                 self.assertRegex(lesson["content"], r"[A-Za-z]{3}")
+                self.assertNotRegex(lesson["content"], r"[А-Яа-яЁё]")
                 self.assertRegex(lesson["content_ru"], r"[А-Яа-яЁё]{3}")
                 self.assertRegex(lesson["advanced_content"], r"[A-Za-z]{3}")
+                self.assertNotRegex(lesson["advanced_content"], r"[А-Яа-яЁё]")
                 self.assertRegex(lesson["advanced_content_ru"], r"[А-Яа-яЁё]{3}")
 
     def test_practical_lessons_include_learning_and_acceptance_sections(self):
         for index, lesson in enumerate(PROMPT_ENGINEERING_LESSONS, start=1):
             with self.subTest(lesson=index):
                 self.assertIn("##", lesson["content"])
-                self.assertRegex(lesson["content"], r"## (Practice|Assignment)")
+                self.assertRegex(lesson["content"], r"## (Practice|Assignment|Capstone project)")
                 self.assertRegex(lesson["content"], r"## (Knowledge check|Completion criteria)")
                 self.assertIn("##", lesson["content_ru"])
-                self.assertRegex(lesson["content_ru"], r"## (Практика|Самостоятельное задание)")
+                self.assertRegex(lesson["content_ru"], r"## (Практика|Самостоятельное задание|Итоговый проект)")
                 self.assertRegex(lesson["content_ru"], r"## (Проверка знаний|Критерии завершения)")
 
     def test_deep_track_has_lab_knowledge_check_and_acceptance(self):
