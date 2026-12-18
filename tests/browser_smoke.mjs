@@ -5,13 +5,14 @@ const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 
 try {
-  await page.addInitScript(() => {
+  await page.goto(baseURL, { waitUntil: "networkidle" });
+  await page.evaluate(() => {
     localStorage.setItem("ams-academy-locale", "en");
     localStorage.setItem("ams-academy-course-modes", JSON.stringify({}));
     localStorage.setItem("ams-academy-course-versions", JSON.stringify({}));
     localStorage.setItem("ams-academy-lesson-versions", JSON.stringify({}));
   });
-  await page.goto(baseURL, { waitUntil: "networkidle" });
+  await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "AI Academy" }).click();
   await page.locator("#academy-courses .course").first().waitFor();
   if (await page.locator("#academy-courses .course").count() !== 5) {
@@ -69,7 +70,7 @@ try {
     throw new Error("Expected seven editorial templates");
   }
 
-  await page.getByRole("button", { name: "Switch color theme" }).click();
+  await page.locator("#theme-toggle").click();
   if (await page.locator("html").getAttribute("data-theme") !== "light") {
     throw new Error("Theme toggle did not switch to light mode");
   }
