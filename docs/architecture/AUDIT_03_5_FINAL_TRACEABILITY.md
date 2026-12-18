@@ -105,3 +105,9 @@ This result does not authorize Stage 02, does not close any gap, and does not ma
 4. Package D independently verifies this matrix and performs AUDIT-04–06.
 5. Package E completes application runtime/API/UI acceptance and ordered PR integration.
 6. Update PCS with the final evidence and retain Stage 02 blocked until explicit Stage 01 acceptance.
+
+## 8. User-approved provenance disposition — 2026-12-19
+
+The user explicitly approved the reconstructed requirements and ADR disposition in Stage 01 Acceptance Package section A. FR-001–FR-018, NFR-001–NFR-015 and AC-01–AC-13 are accepted as reconstructed baselines, not verbatim historical texts. ADR-001–ADR-010 are accepted as reconstructed records. ADR-011–ADR-027 are accepted only to the extent of recovered titles/anchors; unavailable original wording, rationale, alternatives, dates and status remain UNKNOWN. No historical facts are invented.
+
+This resolves the need to recover original verbatim requirement/ADR texts as a prerequisite for the chosen baseline. GAP-032 is CLOSED BY APPROVED DISPOSITION, with historical fidelity limitation retained. It does not validate traceability mappings or prove all decisions. GAP-031 remains OPEN pending independent row-by-row review of forward and reverse matrices. AUDIT-03.5 remains BLOCKED / NOT PASSED until that review and all other evidence checks pass.
