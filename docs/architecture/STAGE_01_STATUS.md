@@ -15,11 +15,11 @@ This is the single status entry point for Stage 01. A task is complete only when
 | Approved baseline | Six layers, ten modules and eight-stage roadmap preserved | PASS | README.md and candidate architecture |
 | Package A — requirements/decisions | Reconstructed requirements/ADR provenance accepted; forward/reverse traceability independently reviewed | COMPLETE WITH LIMITATIONS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
 | AUDIT-03.5 | Final traceability audit passes | PASS WITH LIMITATIONS | AUDIT_03_5_FINAL_TRACEABILITY.md |
-| Package B — API/data/reliability | Module contracts, data ownership (including verified MVP SQL schema), storage and job/event semantics reviewed and approved | IN PROGRESS | Issue #4; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md (including physical MVP schema); API_DATA_RELIABILITY.md |
-| Package C — security/infrastructure | Agent security, secrets lifecycle and infrastructure profiles reviewed and approved | IN PROGRESS | Issue #5; SECURITY_CONTROL_MATRIX.md; INFRASTRUCTURE_PROFILES.md |
+| Package B — API/data/reliability | Architecture contracts for APIs, ownership, storage and jobs/events defined; implementation gates explicitly deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #4; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
+| Package C — security/infrastructure | Agent security, secrets lifecycle, infrastructure and operations architecture defined; runtime/operational gates deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #5; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; SECURITY_CONTROL_MATRIX.md; SECURITY_INFRASTRUCTURE.md; INFRASTRUCTURE_PROFILES.md |
 | AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
-| AUDIT-05 | AC-01–AC-13 verified with appropriate evidence | PRELIMINARY / BLOCKED | AUDIT_05_ACCEPTANCE_CRITERIA.md |
-| AUDIT-06 | Final architecture review passes | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
+| AUDIT-05 | AC-01–AC-12 architecture dispositions verified; AC-13 held for final integration and explicit acceptance | PRELIMINARY — READY FOR INDEPENDENT REVIEW | AUDIT_05_ACCEPTANCE_CRITERIA.md |
+| AUDIT-06 | Final architecture review after independent AUDIT-05 and integrated evidence reconciliation | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
 | MVP quality | Python/API/Docker/browser checks pass on current head | PUSH + PR PASS on 44d492c and ababdc1; post-merge main quality run PASS on b76c9e08; latest docs-only main run pending | Issue #7; MVP_ACCEPTANCE_MATRIX.md |
 | Release integration | PR #1 and PR #2 safely integrated and verified | PASS | PR #1/#2 merged; Pages deploy 50407471338; post-merge app tests 50407471335 |
 | Explicit user acceptance | Package A–E dispositions approved; separate final Stage 01 acceptance still required | PENDING FINAL GATES | STAGE_01_USER_DECISION_2026-12-19.md |
@@ -132,3 +132,17 @@ Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending al
 - AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 PRELIMINARY / BLOCKED / NOT PASSED; AUDIT-06 BLOCKED / NOT PASSED.
 - Latest CI run 50412462877 is in progress. Python unit tests, JS syntax and Compose config passed; Docker build/start and API/Playwright smoke steps remain pending.
 - Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED. Final Stage 01 acceptance has not been given.
+
+
+## 11. Package B/C detailed specification checkpoint — 2026-12-19
+
+- Added [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md), a consolidated architecture-level specification for GAP-033–039 and AC-03–AC-12.
+- API: canonical success/error envelope, HTTP semantics, validation, idempotency, concurrency, permissions, versioning and compatibility.
+- Data: single-writer ownership, classification, current physical MVP schema boundary and safe multi-user migration prerequisites.
+- Storage: logical operations, metadata, scoped access, integrity, lifecycle and failure reconciliation.
+- Jobs/events: lifecycle, at-least-once delivery, idempotency, retry/dead-letter, cancellation, ordering, outbox/inbox and recovery.
+- Security: agent manifest, workload identity, deny-by-default sandbox boundaries, tool allowlists, approval binding, audit and adversarial test plan.
+- Secrets: inventory/custody, scoped injection, redaction, rotation/revocation, local Docker invariants.
+- Infrastructure/operations: Light/Standard/Extended semantics, no invented SLOs, measurement protocol, backup/restore procedure and controlled updates.
+- AC-03–AC-12 are provisionally PASS WITH LIMITATIONS at architecture-specification level. Runtime/operational evidence remains explicitly deferred and must be implemented/tested before enabling those capabilities.
+- Package B/C issues remain open pending independent review and any required corrections. AUDIT-05 is not yet passed; AUDIT-06 remains blocked. Stage 01 remains IN_PROGRESS; Stage 02 blocked.
