@@ -4,6 +4,42 @@
 **Current release:** MVP bootstrap 0.2.0  
 **Deployment:** Local-first, Docker Compose, localhost-only.
 
+## Canonical project context
+
+Project continuity is governed by the [Project Continuity System repository](https://github.com/pavel-shubin/project-continuity-system). The AMS registers in that repository are the entry point for session continuity.
+
+## Approved architecture
+
+The approved architecture contains six layers, in this exact order:
+
+1. Experience
+2. Application
+3. AI Integration
+4. Agent & Workflow
+5. Knowledge & Data
+6. Infrastructure & Operations
+
+It contains ten functional modules, in this exact order:
+
+1. AI Academy
+2. Prompt Lab
+3. Knowledge Hub
+4. Model Intelligence
+5. Development Studio
+6. Agent Lab
+7. Automation Center
+8. Research Lab
+9. Engineering Framework
+10. AI Radar
+
+Do not rename, remove, add, or reorder layers or modules without explicit approval.
+
+## Current architecture-stage status
+
+Stage 01 — AI Mastery System Architecture 1.0.0 is not complete. AUDIT-03.5 and AUDIT-04–06 remain open; GAP-031–039 require resolution and evidence. Do not start Stage 02 until Stage 01 passes its acceptance criteria and receives explicit approval.
+
+See the PCS repository's AMS continuity registers for the authoritative session state.
+
 ## Start locally
 
 1. Install Docker Desktop.
@@ -35,28 +71,19 @@ The current MVP presents A2 as a dedicated Academy course entry because the exis
 
 ## Tests
 
-Run the curriculum structure and bilingual-content checks from the repository root with `python -m unittest discover -s tests`.
+Run the curriculum structure and bilingual-content checks from the repository root with `python3 -m unittest discover -s tests`.
 
 ## API
 
 - `GET /api/v1/health`
 - `GET /api/v1/dashboard`
-- `GET /api/v1/academy/courses?locale=en|ru` (localized course and lesson titles/descriptions)
+- `GET /api/v1/academy/courses?locale=en|ru`
 - `GET /api/v1/academy/lessons/{id}?locale=en|ru`
-- `GET /api/v1/academy/lessons/{lesson_id}`
 - `PATCH /api/v1/academy/lessons/{lesson_id}/progress?completed=true|false`
 - `GET /api/v1/prompts`
 - `POST /api/v1/prompts`
 - `PATCH /api/v1/prompts/{id}`
 - `DELETE /api/v1/prompts/{id}`
-
-## Approved architecture
-
-Six layers, in order: Experience; Application; AI Integration; Agent & Workflow; Knowledge & Data; Infrastructure & Operations.
-
-Ten modules, in order: AI Academy; Prompt Lab; Knowledge Hub; Model Intelligence; Development Studio; Agent Lab; Automation Center; Research Lab; Engineering Framework; AI Radar.
-
-Names and order are preserved. Modules not yet implemented are shown as planned.
 
 ## Local-first and security
 
@@ -65,21 +92,12 @@ Names and order are preserved. Modules not yet implemented are shown as planned.
 - `.env` is ignored; `.env.example` contains placeholders only.
 - This is a single-user local MVP, not a hardened multi-user production deployment.
 - Cloud deployment and public/LAN exposure are out of scope.
+- Initial runtime is local to the user's Mac; architecture remains portable to Linux, a home server, and future cloud deployment.
 
 ## Stack
 
 Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Docker Compose, vanilla HTML/CSS/JavaScript.
 
-## Academy content status
-
-- AI Foundations: 9 bilingual lessons.
-- Modern AI Tools and Models: 11 bilingual lessons.
-- A2 — Prompt Engineering: 10 bilingual lessons, with independent practical Stack A and deep Stack B content. The default learning sequence is AB.
-- Working Effectively with AI: 11 bilingual lessons.
-- Building Your Personal AI Workflow: 3 bilingual lessons.
-- A2 uses the existing lesson-version mechanism: practical content is the foundation version and deep content is the advanced version. Progress is tracked separately by lesson version.
-- New course lessons and translations are seeded idempotently at startup; existing lesson IDs and progress are preserved.
-
 ## Next slices
 
-Knowledge Hub: personal notes and documents, categories/tags, search and persistent storage. Automated tests and CI; authentication before expanding exposure; Model Intelligence and server-side model gateway; agents and workflows with permission boundaries and human approval for consequential actions.
+Knowledge Hub; automated tests and CI; authentication before expanding exposure; Model Intelligence and server-side model gateway; agents and workflows with permission boundaries and human approval for consequential actions.
