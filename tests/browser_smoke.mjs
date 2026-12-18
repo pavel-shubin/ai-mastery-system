@@ -13,6 +13,16 @@ try {
     localStorage.setItem("ams-academy-lesson-versions", JSON.stringify({}));
   });
   await page.reload({ waitUntil: "networkidle" });
+
+  // Homepage service cards must open their corresponding implemented views.
+  await page.getByRole("button", { name: "Open AI Academy" }).click();
+  await page.locator("#academy-courses .course").first().waitFor();
+  await page.getByRole("button", { name: "Overview" }).click();
+  await page.getByRole("button", { name: "Open Prompt Lab" }).click();
+  await page.locator("#prompts-view").waitFor({ state: "visible" });
+  await page.locator("#prompt-list").waitFor();
+  await page.getByRole("button", { name: "Overview" }).click();
+
   await page.getByRole("button", { name: "AI Academy" }).click();
   await page.locator("#academy-courses .course").first().waitFor();
   if (await page.locator("#academy-courses .course").count() !== 5) {
