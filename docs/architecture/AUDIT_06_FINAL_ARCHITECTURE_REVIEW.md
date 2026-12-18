@@ -28,15 +28,15 @@
 | AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
 | AUDIT-05 | Acceptance criteria | PRELIMINARY / BLOCKED |
 | AUDIT-06 | Final architecture review | BLOCKED |
-| GAP-031–039 | Supporting artifacts created, but not all approved/verified | OPEN |
+| GAP-031 | Forward/reverse matrices exist; independent review pending | OPEN |\n| GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |\n| GAP-033–039 | Proposal directions approved; detailed contracts and evidence pending | PARTIAL / OPEN |
 | Automated Python/API/Compose CI | Successful runs exist | PASS for executed scope |
 | Expanded browser acceptance | Playwright gate under validation | PENDING |
 | Local user browser smoke | User confirmed app opens and works | PASS (basic smoke only) |
-| Explicit Stage 01 user acceptance | Not given | NOT RECEIVED |
+| Explicit Stage 01 user acceptance | Package A–E dispositions approved; separate final Stage 01 acceptance not given | PENDING FINAL GATES |
 
 ## 3. Critical blockers
 
-1. Original ADR source files and exact full decision history are not present in the current canonical repository tree. Several decisions have reconstructed titles/anchors but unverified original status.
+1. Original ADR source files and exact full decision history are not present. The user has explicitly approved the provenance policy: retain only supported titles/anchors and mark unavailable text/status UNKNOWN. No verbatim-history claim is made.
 2. FR/NFR and AC wording is reconstructed under explicit user authorization; independent review and acceptance boundary validation remain required.
 3. GAP-033–039 have reviewable draft artifacts, but detailed contracts, data ownership, storage/job semantics, security controls and resource profiles require decisions and evidence.
 4. The current MVP does not implement central authentication/RBAC, agent sandboxing, workload identities, managed secrets, audit service, backup/restore automation or the other eight module APIs. These are explicit later-stage implementation gaps; they are not automatically Stage 01 architecture blockers if the target controls, boundaries, test plans and deferred delivery gates are approved. The current MVP must remain localhost-only.
@@ -66,7 +66,7 @@ The architecture has advanced to a consolidated, reviewable candidate (0.9.0), w
 
 - ADR source verification or explicit dispositions are complete.
 - Reconstructed requirements/AC are independently reviewed.
-- GAP-031–039 have evidence-backed dispositions and approvals.
+- GAP-031 and GAP-033–039 have evidence-backed dispositions and approvals; GAP-032 is closed by explicit approval of the reconstructed provenance policy.
 - AUDIT-03.5 passes.
 - AUDIT-04 and AUDIT-05 pass.
 - MVP quality/browser gate passes and local acceptance evidence is recorded.
