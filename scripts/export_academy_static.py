@@ -26,32 +26,23 @@ def build_payload() -> dict:
     Base.metadata.create_all(bind=engine)
     with Session(engine) as db:
         seed_academy(db)
-        payload = {"schema_version": 1, "courses": {}, "lessons": {}}
+        payload = {"schema_version": 2, "courses": {}, "lessons": {}}
         all_lessons = db.query(Lesson).order_by(Lesson.course_id, Lesson.sort_order, Lesson.id).all()
 
         for locale in ("en", "ru"):
-            payload["courses"][locale] = {}
-            payload["lessons"][locale] = {}
-            for version in ("foundation", "advanced"):
-                payload["courses"][locale][version] = list_academy_courses(
-                    locale=locale, version=version, db=db
+            payload["courses"][locale] = {
+                "unified": list_academy_courses(locale=locale, version="unified", db=db)
+            }
+            payload["lessons"][locale] = {"unified": {}}
+            for lesson in all_lessons:
+                item = get_academy_lesson(
+                    lesson_id=lesson.id, locale=locale, version="unified", db=db
                 )
-                payload["lessons"][locale][version] = {}
-                for lesson in all_lessons:
-                    try:
-                        item = get_academy_lesson(
-                            lesson_id=lesson.id, locale=locale, version=version, db=db
-                        )
-                    except Exception as exc:
-                        # The API intentionally returns 404 when a version is absent.
-                        if getattr(exc, "status_code", None) == 404:
-                            continue
-                        raise
-                    payload["lessons"][locale][version][str(lesson.id)] = item
+                payload["lessons"][locale]["unified"][str(lesson.id)] = item
 
-        course_count = len(payload["courses"]["en"]["foundation"])
+        course_count = len(payload["courses"]["en"]["unified"])
         lesson_count = sum(
-            course["lesson_count"] for course in payload["courses"]["en"]["foundation"]
+            course["lesson_count"] for course in payload["courses"]["en"]["unified"]
         )
         if course_count != 5 or lesson_count != 44:
             raise RuntimeError(
@@ -74,9 +65,9 @@ def main() -> None:
     )
     print(
         "Exported AI Academy: "
-        f"{len(payload['courses']['en']['foundation'])} courses, "
-        f"{sum(c['lesson_count'] for c in payload['courses']['en']['foundation'])} lessons, "
-        "EN/RU, foundation/advanced."
+        f"{len(payload['courses']['en']['unified'])} courses, "
+        f"{sum(c['lesson_count'] for c in payload['courses']['en']['unified'])} lessons, "
+        "EN/RU, one unified lesson per topic."
     )
 
 

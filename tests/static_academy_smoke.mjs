@@ -27,7 +27,6 @@ try {
   }
 
   const a2 = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
-  await a2.getByRole("button", { name: "A · Practical" }).click();
   await a2.getByRole("button", { name: "Continue learning" }).click();
   await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 10);
   await page.waitForFunction(() => {
@@ -35,18 +34,10 @@ try {
     const bounds = detail?.getBoundingClientRect();
     return bounds && bounds.top >= -5 && bounds.top < window.innerHeight * 0.5;
   });
+  if (await page.locator("#academy-detail .lesson-version-controls").count()) {
+    throw new Error("Unified Academy reader must not expose lesson version controls");
+  }
 
-  await page.getByRole("button", { name: "Back to courses" }).click();
-  const a2Deep = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
-  await a2Deep.getByRole("button", { name: "B · Deep" }).click();
-  await a2Deep.getByRole("button", { name: "Continue learning" }).click();
-  await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 10);
-
-  await page.getByRole("button", { name: "Back to courses" }).click();
-  const a2Both = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
-  await a2Both.getByRole("button", { name: "A → B" }).click();
-  await a2Both.getByRole("button", { name: "Continue learning" }).click();
-  await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 20);
   await page.locator("#academy-lesson-list .lesson-link").first().click();
   await page.locator("#academy-lesson-panel .lesson-reading-title").waitFor();
 
@@ -112,7 +103,7 @@ try {
   const englishTitle = await page.locator("#academy-courses .course h3").first().innerText();
   await page.locator("#academy-locale").selectOption("ru");
   await page.waitForFunction(title => document.querySelector("#academy-courses .course h3")?.textContent !== title, englishTitle);
-  console.log("Static Pages smoke passed: homepage navigation, 5 courses, bilingual content, A/B/AB tracks, lesson reader, assets and persisted browser progress.");
+  console.log("Static Pages smoke passed: homepage navigation, 5 courses, unified bilingual lessons, reader, assets and persisted browser progress.");
 } finally {
   await browser.close();
 }

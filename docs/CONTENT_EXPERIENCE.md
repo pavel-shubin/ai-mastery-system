@@ -11,7 +11,7 @@
 - Editorial callouts: NOTE, TIP, IMPORTANT, WARNING, CAUTION, DEFINITION, EXAMPLE, ERROR, TASK and ACCEPTANCE.
 - Interactive, keyboard-accessible flow diagrams rendered as local SVG; no external diagram service or CDN.
 - Heading anchors, generated table of contents, active-section indication and reading progress.
-- Reading position stored locally by language, lesson ID and lesson version.
+- Reading position stored locally by language and lesson ID in the unified curriculum.
 - Seven bilingual editorial templates available from AI Academy → Content templates.
 - Existing light/dark theme support and responsive layouts.
 
@@ -44,7 +44,7 @@ This is a deliberately small, dependency-free flowchart subset, not full Mermaid
 
 ### Table of contents and reading position
 
-Headings in lesson Markdown receive stable section IDs. The reader builds its table of contents from those headings, highlights the current section and updates the reading progress bar. The scroll position is stored in browser \x60localStorage\x60 under a key scoped to locale, lesson ID and lesson version. It does not write reading telemetry to the backend.
+Headings in lesson Markdown receive stable section IDs. The reader builds its table of contents from those headings, highlights the current section and updates the reading progress bar. The scroll position is stored in browser \x60localStorage\x60 under a key scoped to locale and lesson ID. It does not write reading telemetry to the backend.
 
 ### Editorial template library
 
@@ -62,8 +62,8 @@ The template registry is exposed as \x60window.AMSTemplates.list(locale)\x60 and
 
 ## Compatibility and data safety
 
-- No changes to PostgreSQL tables, course IDs, lesson IDs, progress records or seed logic.
-- Reading position remains browser-local; completion progress remains in the existing Academy API.
+- No changes to PostgreSQL tables, course IDs, lesson IDs or progress records. Academy lessons are presented as one integrated curriculum rather than separate foundation/advanced versions.
+- Reading position remains browser-local; completion progress uses one record per lesson. Existing completion in either legacy version is treated as completed in the unified course.
 - Existing Markdown content remains valid. New callouts and diagrams are opt-in syntax.
 - The renderer escapes text and validates image/link URL schemes before output.
 - No third-party runtime library, CDN, analytics or external service is required.
