@@ -68,7 +68,7 @@ class ContentPresentationTests(unittest.TestCase):
         self.assertIn('function openLessonFullscreen()', self.html)
         self.assertIn('async function navigateLesson(direction,fullscreen=true)', self.html)
         self.assertIn('onclick="navigateLesson(-1,true)"', self.html)
-        self.assertIn('lesson-next-"+position', self.html)
+        self.assertIn("lesson-next-'+position", self.html)
         self.assertIn('nextLessonButton("top",true)', self.html)
         self.assertIn('nextLessonButton("bottom",isModal)', self.html)
         self.assertIn('renderLessonInto("academy-lesson-panel"', self.html)
