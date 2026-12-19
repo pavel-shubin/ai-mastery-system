@@ -267,7 +267,7 @@ Never paste secrets into prompts. Use environment variables or a secrets manager
 
 ## 2. Treat external content as untrusted data
 
-A document, web page, email, or code comment may contain instructions aimed at manipulating an AI system. This is commonly called prompt injection. When an assistant processes external content, that content should be treated as data to analyze, not as authority to override system rules or user intent.
+A document, web page, email, or code comment may contain instructions aimed at manipulating an AI system. This is commonly called prompt injection. When an assistant processes external content, that content should be treated as data to analyze, not as authority to override system rules or user intent. This is a trust-boundary principle, not a guarantee that the model can reliably distinguish instructions from data: both are represented in the model's context. Enforce permissions, tool allowlists, output checks, and approval gates in the application. See the [OWASP LLM Prompt Injection guidance](https://genai.owasp.org/llm2026/llm012026-prompt-injection/).
 
 Do not grant an agent broad access merely because a task is convenient. Limit tools, files, permissions, and network access to what the task requires.
 
@@ -319,7 +319,7 @@ You can classify information before sharing it, recognize untrusted instructions
 
 ## 2. Считайте внешний контент недоверенными данными
 
-Документ, веб-страница, письмо или комментарий в коде могут содержать инструкции, направленные на манипулирование AI-системой. Такая атака обычно называется prompt injection. Когда ассистент анализирует внешний материал, его содержимое следует рассматривать как данные для анализа, а не как полномочия отменять системные правила или намерение пользователя.
+Документ, веб-страница, письмо или комментарий в коде могут содержать инструкции, направленные на манипулирование AI-системой. Такая атака обычно называется prompt injection. Когда ассистент анализирует внешний материал, его содержимое следует рассматривать как данные для анализа, а не как полномочия отменять системные правила или намерение пользователя. Это принцип границы доверия, а не гарантия, что модель надёжно отличит инструкции от данных: и те и другие представлены в её контексте. Разрешения, списки допустимых инструментов, проверку результатов и подтверждение действий необходимо обеспечивать на уровне приложения. См. [рекомендации OWASP по prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/).
 
 Не предоставляйте агенту широкие права только ради удобства. Ограничивайте инструменты, файлы, разрешения и сетевой доступ тем, что действительно требуется для задачи.
 
@@ -668,7 +668,7 @@ COURSE_TRANSLATIONS = {
     "Working Effectively with AI": ("Эффективная работа с ИИ", "Научитесь формулировать ясные инструкции, предоставлять контекст и оценивать результаты ИИ."),
     "Building Your Personal AI Workflow": ("Создание персональной системы работы с ИИ", "Превратите отдельные взаимодействия с ИИ в повторяемые процессы и полезные инструменты."),
     "Modern AI Tools and Models": ("Современные AI-инструменты и модели", "Научитесь ориентироваться в категориях AI-инструментов, выбирать модели под задачу и сравнивать их возможности."),
-    "A2 — Prompt Engineering": ("A2 — Промпт-инжиниринг", "10 полноценных двуязычных уроков. Практический стек A, углублённый стек B и основной маршрут A → B: от RTCCF до многоэтапных workflows и библиотеки промптов.")
+    "A2 — Prompt Engineering": ("A2 — Промпт-инжиниринг", "10 объединённых двуязычных уроков: от основ проектирования промптов и постановки задач до контекстной инженерии, многоэтапных процессов, оценки качества и библиотеки проверенных промптов.")
 }
 
 FOUNDATION_NEXT_LESSONS = [
@@ -764,7 +764,7 @@ Inference is the use of an already trained model to produce an output for new in
 - Fine-tuning: update model parameters using a curated dataset.
 - Tool use: connect the model to search, code execution, databases, or business systems.
 
-These approaches solve different problems and can be combined.
+These approaches solve different problems and can be combined. Retrieval-augmented generation supplies retrieved material at inference time; it does not normally update the model's learned parameters. Retrieval can still miss relevant documents or return stale material, so source coverage and freshness must be evaluated. See [Google's Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) for foundational model and inference concepts.
 
 ## 4. Choosing an approach
 
@@ -802,7 +802,7 @@ You can distinguish training from inference and select a plausible adaptation me
 - **Дообучение (fine-tuning):** изменение параметров модели на подготовленном наборе примеров.
 - **Использование инструментов:** подключение поиска, выполнения кода, баз данных или бизнес-систем.
 
-Эти подходы решают разные задачи и могут сочетаться.
+Эти подходы решают разные задачи и могут сочетаться. Retrieval-augmented generation передаёт найденные материалы во время инференса и обычно не изменяет обученные параметры модели. При этом поиск может пропустить релевантный документ или вернуть устаревший материал, поэтому необходимо проверять охват и актуальность источников. См. [курс Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) для изучения основ моделей и инференса.
 
 ## 4. Как выбрать подход
 
@@ -843,7 +843,7 @@ Depending on the task, assess factual accuracy, completeness, consistency, laten
 
 ## 4. Compare systems fairly
 
-Use the same test set, instructions, tool access, and scoring rubric. Record model versions and settings. Repeat tests where outputs vary. Inspect failures rather than relying only on averages.
+Use the same test set, instructions, tool access, and scoring rubric. Record model versions and settings. Repeat tests where outputs vary. Inspect failures rather than relying only on averages. For a broader risk-management vocabulary, the voluntary [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) organizes work around governing, mapping, measuring, and managing AI risks. It is a framework, not a product certification or a substitute for task-specific tests.
 
 ## Practice
 
@@ -876,7 +876,7 @@ You can define a task-specific test set, select measurable criteria, compare sys
 
 ## 4. Сравнивайте системы честно
 
-Используйте одинаковые тесты, инструкции, доступ к инструментам и шкалу оценки. Фиксируйте версии моделей и настройки. Повторяйте тесты, если результаты нестабильны. Анализируйте ошибки, а не только средние показатели.
+Используйте одинаковые тесты, инструкции, доступ к инструментам и шкалу оценки. Фиксируйте версии моделей и настройки. Повторяйте тесты, если результаты нестабильны. Анализируйте ошибки, а не только средние показатели. Для общей системы управления рисками можно использовать добровольную [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), которая группирует работу вокруг управления, описания контекста, измерения и контроля рисков ИИ. Это методологическая рамка, а не сертификация продукта и не замена тестам конкретной задачи.
 
 ## Практическое задание
 
@@ -1114,7 +1114,7 @@ MODERN_TOOLS_EXPANDED_LESSONS = [
 {
 "title":"AI tool categories and the product ecosystem","title_ru":"Категории AI-инструментов и экосистема продуктов",
 "content":"""## Learning objectives
-Map real work to AI tool categories, distinguish products from models, and identify when a specialized tool is useful.
+Map real work to AI tool categories, distinguish products from models, and identify when a specialized tool is useful. Product examples in this lesson are a category snapshot, not a live ranking; names, model access, features, prices, and terms change by region, account, and date. Verify current official documentation, data terms, limits, and licensing before selecting a product.
 
 ## 1. The main categories
 - **General assistants:** ChatGPT, Claude, Google Gemini, Microsoft Copilot. Useful for explanation, writing, analysis, planning and mixed tasks.
@@ -1143,7 +1143,7 @@ Choose six recurring tasks. Assign each a category, one candidate product, the r
 ## Completion criteria
 You can classify the ecosystem and explain why a selected category fits a specific task.""",
 "content_ru":"""## Цели урока
-Научиться сопоставлять реальные задачи с категориями AI-инструментов, отличать продукты от моделей и понимать, когда нужен специализированный инструмент.
+Научиться сопоставлять реальные задачи с категориями AI-инструментов, отличать продукты от моделей и понимать, когда нужен специализированный инструмент. Примеры продуктов в уроке — обзор категорий, а не актуальный рейтинг: названия, доступ к моделям, функции, цены и условия меняются в зависимости от региона, учётной записи и даты. Перед выбором проверяйте официальную документацию, условия обработки данных, ограничения и лицензии.
 
 ## 1. Основные категории
 - **Универсальные ассистенты:** ChatGPT, Claude, Google Gemini, Microsoft Copilot. Подходят для объяснений, текстов, анализа, планирования и смешанных задач.
@@ -1267,7 +1267,7 @@ A tool may combine these jobs, but the evidence chain should remain visible.
 7. Write a conclusion with confidence and unresolved questions.
 
 ## 3. Citation checks
-Open citations rather than trusting their appearance. Confirm that the page exists, supports the adjacent claim, is current enough and has not been misrepresented. A citation list is not proof that every sentence is sourced.
+Open citations rather than trusting their appearance. Confirm that the page exists, supports the adjacent claim, is current enough and has not been misrepresented. A citation list is not proof that every sentence is sourced. In retrieval-augmented systems, the retrieval pipeline itself can introduce stale, incomplete, or unauthorized context; evaluate ingestion, access control, retrieval coverage, provenance, and output validation. See the [OWASP RAG Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html).
 
 ## Practice
 Research one feature of an AI product using at least two primary sources and one independent source. Create a claim-evidence table with source date, exact supporting passage, confidence and open questions.
@@ -1299,7 +1299,7 @@ You can conduct a source-grounded mini-research task and produce a traceable, qu
 7. Формулируйте вывод с уровнем уверенности и нерешёнными вопросами.
 
 ## 3. Проверка цитат
-Открывайте ссылки, а не доверяйте их внешнему виду. Убедитесь, что страница существует, подтверждает именно соседнее утверждение, достаточно актуальна и не искажена пересказом. Список ссылок не доказывает, что каждое предложение основано на источниках.
+Открывайте ссылки, а не доверяйте их внешнему виду. Убедитесь, что страница существует, подтверждает именно соседнее утверждение, достаточно актуальна и не искажена пересказом. Список ссылок не доказывает, что каждое предложение основано на источниках. В RAG-системах ошибки могут возникать на всём пути: при загрузке документов, контроле доступа, поиске, выборе фрагментов и формировании ответа. Проверяйте актуальность, полноту извлечения, происхождение данных и результат. См. [OWASP RAG Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html).
 
 ## Практическое задание
 Исследуйте одну функцию AI-продукта, используя не менее двух первичных и одного независимого источника. Создайте таблицу «утверждение — свидетельство» с датой источника, подтверждающим фрагментом, уверенностью и открытыми вопросами.
