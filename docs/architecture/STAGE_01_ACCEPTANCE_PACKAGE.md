@@ -21,7 +21,7 @@ This document consolidates the human decisions needed to close Stage 01. The use
 | PR #1 and PR #2 | MERGED |
 | GitHub Pages deployment | PASS |
 | AUDIT-03.5 Final Traceability | PASS WITH LIMITATIONS |
-| AUDIT-05 Acceptance Criteria | PASS WITH LIMITATIONS — AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 pending user acceptance |
+| AUDIT-05 Acceptance Criteria | PASS WITH LIMITATIONS — AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 ACCEPTED (see section 9) |
 | AUDIT-06 Final Architecture Review | PASS WITH LIMITATIONS — separate final Stage 01 acceptance remains |
 | GAP-031–039 | CLOSED AT STAGE 01 ARCHITECTURE SCOPE; implementation/operational follow-ups remain open |
 | Explicit Stage 01 user acceptance | NOT RECEIVED |
@@ -120,8 +120,8 @@ The following target capabilities are not present in the current MVP and should 
 
 - Package A: complete with provenance limitations; GAP-031 and GAP-032 closed by evidence/approved disposition.
 - Packages B/C: architecture-level contracts and controls elaborated in PACKAGE_BC_DETAILED_SPECIFICATIONS.md; GAP-033–039 now have explicit architecture dispositions. Runtime/operational evidence remains deferred and is not claimed as delivered.
-- AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS at architecture level; AC-13 pending final gates.
-- AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 evidence review complete but final integrated review pending; AUDIT-06 pending integrated re-review.
+- AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS at architecture level; AC-13 ACCEPTED (see section 9).
+- AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 and AUDIT-06 passed with documented limitations; final AC-13 acceptance is recorded in section 9.
 
 ## 5. Final completion gate
 
@@ -136,13 +136,13 @@ Stage 01 may be marked COMPLETE only after:
 8. PCS and canonical GitHub state are synchronized.
 9. The user explicitly accepts Stage 01.
 
-**Current status remains IN_PROGRESS / NOT COMPLETE.**
+**Historical status at the time of this package snapshot; superseded by the final acceptance recorded in section 9.**
 
 ## 5. User approval recorded — 2026-12-19
 
 The user explicitly approved all recommended dispositions in sections A–E, with all caveats, provenance labels and deferred details retained. Canonical decision record: [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md).
 
-This approval closes the package-level human review, not the Stage 01 completion gates. GAP-031/032 are closed by verified evidence/approved disposition. GAP-033–039 now have detailed architecture specifications and evidence-backed deferred implementation gates; they are not claims of runtime delivery. AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 evidence review complete but final integration pending; AUDIT-06 preliminary/not passed. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+This approval closes the package-level human review, not the Stage 01 completion gates. GAP-031/032 are closed by verified evidence/approved disposition. GAP-033–039 now have detailed architecture specifications and evidence-backed deferred implementation gates; they are not claims of runtime delivery. AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 and AUDIT-06 subsequently passed with documented limitations. The final user acceptance is recorded in section 9; Stage 01 is now COMPLETE at architecture scope, while Stage 02 remains BLOCKED.
 
 
 ## 6. Package B/C technical specification supplement — 2026-12-19
@@ -158,7 +158,7 @@ The detailed specification supports architecture-level PASS WITH LIMITATIONS for
 - AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 PASS WITH LIMITATIONS; AUDIT-06 PASS WITH LIMITATIONS.
 - 24 architecture Markdown files checked; zero broken relative links.
 - Application tests passed on code head 9d76a5419543192b4fa4820e52aff4f08952e392 in run 50414617166. Pages deployment run 50414425203 succeeded.
-- Final Stage 01 acceptance has NOT been given. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until the user's separate explicit final acceptance.
+- At this historical checkpoint, final Stage 01 acceptance was pending. This state was superseded by the explicit final acceptance recorded in section 9; Stage 01 is now COMPLETE at architecture scope.
 
 
 ## 9. Final Stage 01 acceptance — 2026-12-19
