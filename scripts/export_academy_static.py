@@ -64,7 +64,7 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     payload = build_payload()
     output.write_text(
-        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\\n",
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
     print(
