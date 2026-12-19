@@ -60,7 +60,7 @@ No finding is silently waived. Owners are the respective module/platform impleme
 
 **AC-01: PASS. AC-02–AC-13: PASS WITH LIMITATIONS.**
 
-AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 confirms that all Stage 01 gaps have evidence-backed dispositions and that AUDIT-03.5/AUDIT-04 are passed; AUDIT-06 remains the separate final integrated architecture gate. The user's explicit final Stage 01 acceptance remains a distinct gate after AUDIT-06. This report does not mark Stage 01 complete.
+AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 confirms that all Stage 01 gaps have evidence-backed dispositions and that AUDIT-03.5/AUDIT-04 are passed; AUDIT-06 has passed with limitations. The user's explicit final Stage 01 acceptance remains a distinct gate after all technical audits. This report does not mark Stage 01 complete.
 
 ## 6. Evidence index
 
@@ -77,9 +77,9 @@ AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 confirms that all Stage 01 gaps hav
 
 ## 7. Governance
 
-AC-13 and Stage 01 cannot be auto-approved. AUDIT-06 remains the final integrated architecture gate. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until AUDIT-06 passes and the user separately accepts Stage 01.
+AC-13 and Stage 01 cannot be auto-approved. AUDIT-06 is PASS WITH LIMITATIONS. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until the user separately accepts Stage 01.
 
 
 ## 8. Final gap disposition evidence — 2026-12-19
 
-GAP_DISPOSITION_REGISTER.md records evidence-backed architecture-scope closure for GAP-031–039. Runtime and operational implementation follow-ups remain explicit and are not waived. The register is linked from README.md and STAGE_01_STATUS.md. The separate final Stage 01 acceptance remains pending after AUDIT-06.
+GAP_DISPOSITION_REGISTER.md records evidence-backed architecture-scope closure for GAP-031–039. Runtime and operational implementation follow-ups remain explicit and are not waived. The register is linked from README.md and STAGE_01_STATUS.md. The separate final Stage 01 acceptance remains pending after the completed technical audits.
