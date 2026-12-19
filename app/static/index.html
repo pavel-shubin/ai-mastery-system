@@ -205,21 +205,36 @@ function renderLessonInto(targetId,l,version,isModal){
  if(!headings.length)toc.innerHTML='<div class="lesson-toc-empty">No section headings</div>';
  else toc.innerHTML='<div class="lesson-toc-title">'+(isRu?'На этой странице':'On this page')+'</div>'+headings.map(heading=>'<a href="#'+esc(heading.id)+'" data-heading-link="'+esc(heading.id)+'" data-level="'+Number(heading.tagName.slice(1))+'">'+esc(heading.textContent)+'</a>').join("");
  const key=readingStorageKey(l.id,version)+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
+ const pageScroll=!isModal&&getComputedStyle(target).overflowY==="visible";
  const update=function(){
-  const articleTop=content.offsetTop,articleHeight=Math.max(1,content.offsetHeight);
-  const viewedBottom=target.scrollTop+target.clientHeight;
-  const progress=(viewedBottom-articleTop)/(articleHeight+target.clientHeight);
+  let progress=0;
+  if(pageScroll){
+   const bounds=content.getBoundingClientRect();
+   progress=(window.innerHeight-bounds.top)/(window.innerHeight+Math.max(1,bounds.height));
+   localStorage.setItem(key,String(window.scrollY));
+  }else{
+   const targetBounds=target.getBoundingClientRect(),contentBounds=content.getBoundingClientRect();
+   const articleTop=target.scrollTop+contentBounds.top-targetBounds.top,articleHeight=Math.max(1,contentBounds.height);
+   const viewedBottom=target.scrollTop+target.clientHeight;
+   progress=(viewedBottom-articleTop)/(articleHeight+target.clientHeight);
+   localStorage.setItem(key,String(target.scrollTop));
+  }
   const percent=Math.min(100,Math.max(0,progress*100));
   fill.style.width=percent+"%";fill.parentElement.setAttribute("aria-valuenow",String(Math.round(percent)));
-  localStorage.setItem(key,String(target.scrollTop));
-  const threshold=target.getBoundingClientRect().top+100;let active=headings[0];
+  const threshold=pageScroll?100:target.getBoundingClientRect().top+100;let active=headings[0];
   headings.forEach(heading=>{if(heading.getBoundingClientRect().top<=threshold)active=heading});
   toc.querySelectorAll("[data-heading-link]").forEach(link=>link.classList.toggle("is-active",!!active&&link.getAttribute("data-heading-link")===active.id));
  };
  if(target._readingProgressCleanup)target._readingProgressCleanup();
- target.onscroll=update;
- target._readingProgressCleanup=()=>{if(target.onscroll===update)target.onscroll=null};
- target.scrollTop=Math.min(saved,Math.max(0,target.scrollHeight-target.clientHeight));
+ if(pageScroll){
+  window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);
+  target._readingProgressCleanup=()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)};
+  if(saved>0)window.scrollTo(0,saved);
+ }else{
+  target.onscroll=update;
+  target._readingProgressCleanup=()=>{if(target.onscroll===update)target.onscroll=null};
+  target.scrollTop=Math.min(saved,Math.max(0,target.scrollHeight-target.clientHeight));
+ }
  toc.onclick=function(event){const link=event.target.closest("[data-heading-link]");if(!link)return;event.preventDefault();const heading=content.querySelector("#"+CSS.escape(link.getAttribute("data-heading-link")));if(heading)heading.scrollIntoView({behavior:"smooth",block:"start"})};
  requestAnimationFrame(update);
 }
