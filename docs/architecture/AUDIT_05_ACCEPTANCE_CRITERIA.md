@@ -25,7 +25,7 @@ This review checks each reconstructed acceptance criterion against the canonical
 | AC-10 | Secret delivery, rotation, revocation and redaction | Secret inventory/custody, scoped runtime injection, redaction, rotation/revocation sequence and local .env rules | PASS WITH LIMITATIONS |
 | AC-11 | Local-first, portable infrastructure profiles | Light/Standard/Extended semantics, service topology, loopback/private DB invariants, portability and measurement plan | PASS WITH LIMITATIONS |
 | AC-12 | Operations, backup/restore, observability and updates | Operational baseline, metrics/logging, controlled update sequence, backup/restore procedure and recovery measurement requirements | PASS WITH LIMITATIONS |
-| AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05/06 integration and final user acceptance remain outstanding | PENDING FINAL GATES |
+| AC-13 | Integrated architecture acceptance and explicit Stage 01 approval | Technical audits and evidence-backed gap dispositions passed with documented limitations; separate explicit user acceptance recorded 2026-12-19 | ACCEPTED |
 
 ## 3. Limitations and deferred delivery gates
 
@@ -60,7 +60,7 @@ No finding is silently waived. Owners are the respective module/platform impleme
 
 **AC-01: PASS. AC-02–AC-12: PASS WITH LIMITATIONS. AC-13: PENDING EXPLICIT USER ACCEPTANCE.**
 
-AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 requires the final user acceptance record in addition to the completed audits and evidence-backed gap dispositions. AUDIT-03.5/AUDIT-04/AUDIT-05/AUDIT-06 have passed with limitations, but AC-13 remains pending until the user explicitly accepts Stage 01. This report does not mark Stage 01 complete.
+AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 required the final user acceptance record in addition to the completed audits and evidence-backed gap dispositions. The user explicitly accepted AMS Stage 01 — Architecture 1.0.0 on 2026-12-19 with all documented limitations, provenance caveats and deferred implementation/operational gates retained. The acceptance record is in STAGE_01_USER_DECISION_2026-12-19.md.
 
 ## 6. Evidence index
 
@@ -77,7 +77,7 @@ AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 requires the final user acceptance 
 
 ## 7. Governance
 
-AC-13 and Stage 01 cannot be auto-approved. AC-13 remains pending until the user provides the explicit Stage 01 acceptance record. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+AC-13 was explicitly accepted by the user on 2026-12-19. Stage 01 completion remains subject to successful GitHub/PCS write and read-back reconciliation. Stage 02 remains BLOCKED until separately authorized.
 
 
 ## 8. Final gap disposition evidence — 2026-12-19
