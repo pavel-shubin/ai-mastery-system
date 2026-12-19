@@ -42,7 +42,7 @@ def build_payload() -> dict:
 
         course_count = len(payload["courses"]["en"]["unified"])
         lesson_count = sum(
-            course["lesson_count"] for course in payload["courses"]["en"]["foundation"]
+            course["lesson_count"] for course in payload["courses"]["en"]["unified"]
         )
         if course_count != 5 or lesson_count != 44:
             raise RuntimeError(
