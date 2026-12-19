@@ -170,3 +170,9 @@ The detailed specification supports architecture-level PASS WITH LIMITATIONS for
 - Existing local-first, single-user, localhost-only MVP restrictions remain in force. No external/LAN/cloud exposure, multi-user onboarding or agent execution is authorized.
 - Stage 02 remains BLOCKED pending separate explicit user authorization.
 - PR #9 is outside this acceptance; no PR #9 merge or branch synchronization was performed as part of this acceptance action.
+
+
+
+## 10. GitHub and PCS reconciliation — 2026-12-19
+
+The four canonical Stage 01 acceptance documents on AMS `main` were read back after their writes. The six corresponding PCS records were also updated and read back successfully. AC-13 is ACCEPTED and Stage 01 is COMPLETE at architecture scope. All deferred implementation/operational gates and MVP security restrictions remain in force; Stage 02 remains BLOCKED pending separate explicit authorization.
