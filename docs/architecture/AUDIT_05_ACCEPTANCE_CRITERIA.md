@@ -1,7 +1,7 @@
 # AUDIT-05 — Acceptance Criteria Verification
 
 **Version:** 0.2.0  
-**Status:** PASS WITH LIMITATIONS — AC-13 GOVERNANCE BOUNDARY VERIFIED; FINAL USER SIGN-OFF REMAINS SEPARATE  
+**Status:** PASS WITH LIMITATIONS — AC-13 PENDING EXPLICIT USER ACCEPTANCE  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Baseline:** Reconstructed AC-01–AC-13, explicitly approved as reconstructed on 2026-12-19.
 
@@ -58,9 +58,9 @@ No finding is silently waived. Owners are the respective module/platform impleme
 
 ## 5. Result
 
-**AC-01: PASS. AC-02–AC-13: PASS WITH LIMITATIONS.**
+**AC-01: PASS. AC-02–AC-12: PASS WITH LIMITATIONS. AC-13: PENDING EXPLICIT USER ACCEPTANCE.**
 
-AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 confirms that all Stage 01 gaps have evidence-backed dispositions and that AUDIT-03.5/AUDIT-04 are passed; AUDIT-06 has passed with limitations. The user's explicit final Stage 01 acceptance remains a distinct gate after all technical audits. This report does not mark Stage 01 complete.
+AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 requires the final user acceptance record in addition to the completed audits and evidence-backed gap dispositions. AUDIT-03.5/AUDIT-04/AUDIT-05/AUDIT-06 have passed with limitations, but AC-13 remains pending until the user explicitly accepts Stage 01. This report does not mark Stage 01 complete.
 
 ## 6. Evidence index
 
@@ -77,7 +77,7 @@ AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 confirms that all Stage 01 gaps hav
 
 ## 7. Governance
 
-AC-13 and Stage 01 cannot be auto-approved. AUDIT-06 is PASS WITH LIMITATIONS. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until the user separately accepts Stage 01.
+AC-13 and Stage 01 cannot be auto-approved. AC-13 remains pending until the user provides the explicit Stage 01 acceptance record. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
 
 
 ## 8. Final gap disposition evidence — 2026-12-19
