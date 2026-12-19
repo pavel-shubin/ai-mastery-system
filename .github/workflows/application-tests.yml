@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - mvp/bootstrap
   workflow_dispatch:
 
 permissions:
@@ -35,6 +36,7 @@ jobs:
           node --check app/static/content-presentation.js
           node --check app/static/content-templates.js
           node --check tests/browser_smoke.mjs
+          node --check tests/static_academy_smoke.mjs
       - name: Validate Docker Compose configuration
         run: docker compose config --quiet
       - name: Install Playwright browser
@@ -58,6 +60,26 @@ jobs:
         run: python tests/smoke_api.py
       - name: Run browser interaction smoke tests
         run: node tests/browser_smoke.mjs
+      - name: Build static Pages artifact for browser verification
+        env:
+          DATABASE_URL: sqlite:////tmp/ams-academy-static-smoke.db
+        run: |
+          mkdir -p dist
+          cp -R app/static/. dist/
+          python scripts/export_academy_static.py --output dist/academy-data.json
+          printf '%s\n' 'window.AMS_STATIC_ACADEMY = true;' > dist/runtime-config.js
+          touch dist/.nojekyll
+      - name: Start static Pages preview
+        run: |
+          nohup python -m http.server 4173 --directory dist >/tmp/ams-pages-preview.log 2>&1 &
+          echo $! > /tmp/ams-pages-preview.pid
+      - name: Run static Academy browser smoke tests
+        env:
+          AMS_STATIC_URL: http://127.0.0.1:4173
+        run: node tests/static_academy_smoke.mjs
+      - name: Stop static Pages preview
+        if: always()
+        run: if [ -f /tmp/ams-pages-preview.pid ]; then kill "$(cat /tmp/ams-pages-preview.pid)" || true; fi
       - name: Stop services without deleting persistent volumes
         if: always()
         run: docker compose down
