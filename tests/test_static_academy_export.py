@@ -29,6 +29,12 @@ class StaticAcademyExportTests(unittest.TestCase):
         self.assertEqual(sum(course["lesson_count"] for course in courses), 44)
         self.assertEqual(len(payload["courses"]["ru"]["unified"]), 5)
         self.assertIn("A2 — Prompt Engineering", [course["title"] for course in courses])
+        self.assertEqual(payload["schema_version"], 2)
+        foundation = next(course for course in courses if course["title"] == "AI Foundations")
+        first_foundation_id = str(foundation["lessons"][0]["id"])
+        foundation_content = payload["lessons"]["en"]["unified"][first_foundation_id]["content"]
+        self.assertNotIn("Advanced practice lab", foundation_content)
+        self.assertNotIn("advanced_available", foundation)
 
         a2 = next(course for course in courses if course["title"] == "A2 — Prompt Engineering")
         self.assertEqual(len(a2["lessons"]), 10)
