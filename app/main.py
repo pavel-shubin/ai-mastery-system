@@ -257,24 +257,23 @@ def sync_prompt_engineering_content(db: Session, course: Course):
         # Keep the canonical English lesson in sync as well as both localized
         # translations. Updating these content fields does not alter lesson IDs
         # or either progress table.
-        lesson.content = merge_prompt_engineering_content(item["content"], item["advanced_content"])
+        lesson.content = item["content"]
         for locale, title_key, content_key, enrichment_key in (
             ("en", "title", "content", "advanced_content"),
             ("ru", "title_ru", "content_ru", "advanced_content_ru"),
         ):
-            merged_content = merge_prompt_engineering_content(item[content_key], item[enrichment_key])
             translation = db.query(LessonTranslation).filter_by(
                 lesson_id=lesson.id, locale=locale
             ).first()
             if translation is None:
                 translation = LessonTranslation(
                     lesson_id=lesson.id, locale=locale,
-                    title=item[title_key], content=merged_content
+                    title=item[title_key], content=item[content_key]
                 )
                 db.add(translation)
             else:
                 translation.title = item[title_key]
-                translation.content = merged_content
+                translation.content = item[content_key]
 
     db.commit()
 
