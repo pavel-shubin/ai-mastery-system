@@ -206,7 +206,7 @@ function renderLessonInto(targetId,l,isModal){
  headings.forEach(heading=>heading.id=heading.id+"-"+suffix);
  if(!headings.length)toc.innerHTML='<div class="lesson-toc-empty">No section headings</div>';
  else toc.innerHTML='<div class="lesson-toc-title">'+(isRu?'На этой странице':'On this page')+'</div>'+headings.map(heading=>'<a href="#'+esc(heading.id)+'" data-heading-link="'+esc(heading.id)+'" data-level="'+Number(heading.tagName.slice(1))+'">'+esc(heading.textContent)+'</a>').join("");
- const key=readingStorageKey(l.id)+(isModal?":modal":":page"),legacyKey="ams-reading:"+academyLocale+":"+l.id+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||localStorage.getItem(legacyKey+":foundation")||localStorage.getItem(legacyKey+":advanced")||0),fill=$("lesson-reading-progress-fill-"+suffix);
+ const key=readingStorageKey(l.id)+(isModal?":modal":":page"),legacyKey="ams-reading:"+academyLocale+":"+l.id,saved=Number(localStorage.getItem(key)||localStorage.getItem(legacyKey+":foundation"+(isModal?":modal":":page"))||localStorage.getItem(legacyKey+":advanced"+(isModal?":modal":":page"))||0),fill=$("lesson-reading-progress-fill-"+suffix);
  const pageScroll=!isModal&&getComputedStyle(target).overflowY==="visible";
  const update=function(){
   let progress=0;
