@@ -124,17 +124,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .module-action{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;position:relative}.module-action:hover{transform:translateY(-1px);border-color:#626262;background:#202020}.module-action:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.module-open{margin-left:auto;align-self:center;color:#aaa;font-size:15px;line-height:1}
 
-/* Reading progress stays in normal document flow and never covers article text. */
-.lesson-reading-progress{position:relative;display:block;width:100%;height:4px;margin:0 0 26px;overflow:hidden;border-radius:999px;background:#343434;isolation:isolate}
-.lesson-reading-progress>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8797ff,#a9b2ff);transition:width .12s linear}
-.lesson-reading-layout{display:grid;grid-template-columns:minmax(150px,.34fr) minmax(0,1fr);gap:clamp(22px,3vw,42px);align-items:start}
-.lesson-reading-main{min-width:0}
-.lesson-content{font-size:18.5px;line-height:1.95;max-width:72ch}
-.lesson-content p{margin-bottom:1.35em}
-.lesson-reader-actions,.lesson-reader-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.lesson-reader-footer{justify-content:space-between}
-.lesson-next-bottom{margin-left:auto}
-@media(max-width:740px){.lesson-reading-layout{grid-template-columns:1fr}.lesson-content{font-size:17px;line-height:1.9}.lesson-reading-progress{margin-bottom:20px}.lesson-reader-footer{align-items:stretch}.lesson-reader-footer .btn{flex:1}.lesson-next-bottom{margin-left:0}}
 </style><script src="./runtime-config.js"></script><link rel="stylesheet" href="./content-presentation.css"><script src="./content-presentation.js"></script><script src="./content-templates.js"></script></head><body>
 <div class="shell"><aside class="side"><div class="brand"><div class="logo">A</div><span>AMS <span style="color:#8798ff">/</span> Workspace</span></div><div class="nav-label">Workspace</div><nav class="nav"><button class="active" data-view="dashboard"><span class="ico">⌂</span>Overview</button><button data-view="academy"><span class="ico">▤</span>AI Academy</button><button data-view="prompts"><span class="ico">✳</span>Prompt Lab</button></nav><div class="nav-label">Platform</div><nav class="nav"><button data-view="modules"><span class="ico">▦</span>All modules</button></nav><div class="side-foot">AMS MVP · v0.2.0 · Local-first</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">AI mastery system</div><h1 class="h1" id="page-title">Your AI workspace</h1><p class="sub" id="page-subtitle">A single place to learn, think, research and build with AI.</p></div><div class="toolbar" style="align-items:center"><button class="btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme">Light mode</button><div class="status"><span class="dot"></span><span id="system-status">Connecting…</span></div></div></header>
@@ -217,34 +206,20 @@ function renderLessonInto(targetId,l,version,isModal){
  else toc.innerHTML='<div class="lesson-toc-title">'+(isRu?'На этой странице':'On this page')+'</div>'+headings.map(heading=>'<a href="#'+esc(heading.id)+'" data-heading-link="'+esc(heading.id)+'" data-level="'+Number(heading.tagName.slice(1))+'">'+esc(heading.textContent)+'</a>').join("");
  const key=readingStorageKey(l.id,version)+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
  const update=function(){
-  let progress=0;
-  if(isModal){
-   const articleTop=content.offsetTop,articleHeight=Math.max(1,content.offsetHeight);
-   const viewedBottom=target.scrollTop+target.clientHeight;
-   progress=(viewedBottom-articleTop)/(articleHeight+target.clientHeight);
-   localStorage.setItem(key,String(target.scrollTop));
-  }else{
-   const bounds=content.getBoundingClientRect();
-   progress=(window.innerHeight-bounds.top)/(window.innerHeight+Math.max(1,bounds.height));
-   localStorage.setItem(key,String(window.scrollY));
-  }
+  const articleTop=content.offsetTop,articleHeight=Math.max(1,content.offsetHeight);
+  const viewedBottom=target.scrollTop+target.clientHeight;
+  const progress=(viewedBottom-articleTop)/(articleHeight+target.clientHeight);
   const percent=Math.min(100,Math.max(0,progress*100));
   fill.style.width=percent+"%";fill.parentElement.setAttribute("aria-valuenow",String(Math.round(percent)));
-  const threshold=isModal?target.getBoundingClientRect().top+100:100;let active=headings[0];
+  localStorage.setItem(key,String(target.scrollTop));
+  const threshold=target.getBoundingClientRect().top+100;let active=headings[0];
   headings.forEach(heading=>{if(heading.getBoundingClientRect().top<=threshold)active=heading});
   toc.querySelectorAll("[data-heading-link]").forEach(link=>link.classList.toggle("is-active",!!active&&link.getAttribute("data-heading-link")===active.id));
  };
  if(target._readingProgressCleanup)target._readingProgressCleanup();
- if(isModal){
-  target.onscroll=update;
-  target._readingProgressCleanup=()=>{if(target.onscroll===update)target.onscroll=null};
-  target.scrollTop=Math.min(saved,Math.max(0,target.scrollHeight-target.clientHeight));
- }else{
-  window.addEventListener("scroll",update,{passive:true});
-  window.addEventListener("resize",update);
-  target._readingProgressCleanup=()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)};
-  if(saved>0)window.scrollTo(0,saved);
- }
+ target.onscroll=update;
+ target._readingProgressCleanup=()=>{if(target.onscroll===update)target.onscroll=null};
+ target.scrollTop=Math.min(saved,Math.max(0,target.scrollHeight-target.clientHeight));
  toc.onclick=function(event){const link=event.target.closest("[data-heading-link]");if(!link)return;event.preventDefault();const heading=content.querySelector("#"+CSS.escape(link.getAttribute("data-heading-link")));if(heading)heading.scrollIntoView({behavior:"smooth",block:"start"})};
  requestAnimationFrame(update);
 }
