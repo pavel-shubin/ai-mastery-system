@@ -127,3 +127,5 @@
 }
 
 .lesson-modal-body .lesson-content{font-size:18.5px;line-height:1.95}
+
+@media(max-width:740px){.lesson-modal-body .lesson-content{font-size:17px;line-height:1.9}}
