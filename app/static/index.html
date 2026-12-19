@@ -215,7 +215,7 @@ function renderLessonInto(targetId,l,version,isModal){
  headings.forEach(heading=>heading.id=heading.id+"-"+suffix);
  if(!headings.length)toc.innerHTML='<div class="lesson-toc-empty">No section headings</div>';
  else toc.innerHTML='<div class="lesson-toc-title">'+(isRu?'На этой странице':'On this page')+'</div>'+headings.map(heading=>'<a href="#'+esc(heading.id)+'" data-heading-link="'+esc(heading.id)+'" data-level="'+Number(heading.tagName.slice(1))+'">'+esc(heading.textContent)+'</a>').join("");
- const key=readingStorageKey(l.id,version),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
+ const key=readingStorageKey(l.id,version)+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
  const update=function(){
   let progress=0;
   if(isModal){
@@ -229,7 +229,7 @@ function renderLessonInto(targetId,l,version,isModal){
    localStorage.setItem(key,String(window.scrollY));
   }
   const percent=Math.min(100,Math.max(0,progress*100));
-  fill.style.width=percent+"%";
+  fill.style.width=percent+"%";fill.parentElement.setAttribute("aria-valuenow",String(Math.round(percent)));
   const threshold=isModal?target.getBoundingClientRect().top+100:100;let active=headings[0];
   headings.forEach(heading=>{if(heading.getBoundingClientRect().top<=threshold)active=heading});
   toc.querySelectorAll("[data-heading-link]").forEach(link=>link.classList.toggle("is-active",!!active&&link.getAttribute("data-heading-link")===active.id));
