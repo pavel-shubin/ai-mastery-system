@@ -39,7 +39,7 @@ class StaticAcademyExportTests(unittest.TestCase):
         self.assertTrue(payload["lessons"]["en"]["foundation"][first_lesson_id]["content"])
         self.assertTrue(payload["lessons"]["ru"]["foundation"][first_lesson_id]["content"])
         self.assertIn(first_lesson_id, payload["lessons"]["en"]["advanced"])
-        self.assertIn("Stack B", payload["lessons"]["en"]["advanced"][first_lesson_id]["title"])
+        self.assertIn("Track B", payload["lessons"]["en"]["advanced"][first_lesson_id]["title"])
 
 
 if __name__ == "__main__":
