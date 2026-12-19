@@ -21,7 +21,7 @@ This document consolidates the human decisions needed to close Stage 01. The use
 | PR #1 and PR #2 | MERGED |
 | GitHub Pages deployment | PASS |
 | AUDIT-03.5 Final Traceability | PASS WITH LIMITATIONS |
-| AUDIT-05 Acceptance Criteria | PASS WITH LIMITATIONS — AC-01 PASS; AC-02–AC-13 PASS WITH LIMITATIONS |
+| AUDIT-05 Acceptance Criteria | PASS WITH LIMITATIONS — AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 pending user acceptance |
 | AUDIT-06 Final Architecture Review | PASS WITH LIMITATIONS — separate final Stage 01 acceptance remains |
 | GAP-031–039 | CLOSED AT STAGE 01 ARCHITECTURE SCOPE; implementation/operational follow-ups remain open |
 | Explicit Stage 01 user acceptance | NOT RECEIVED |
