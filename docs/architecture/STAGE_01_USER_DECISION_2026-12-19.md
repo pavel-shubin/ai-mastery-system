@@ -71,3 +71,15 @@ This approves the recommended dispositions in all five sections of STAGE_01_ACCE
 
 ## Explicit non-approvals / constraints
 This record is not final Stage 01 acceptance; it does not approve Architecture 1.0.0 as complete, pass AUDIT-03.5/05/06, close GAP-031 or GAP-033–039, or authorize Stage 02. It does not imply target capabilities are implemented in the MVP.
+
+
+## 9. Explicit final Stage 01 acceptance — 2026-12-19
+
+The user explicitly and finally accepted AMS Stage 01 — Architecture 1.0.0, including all limitations, reconstructed-provenance caveats, and deferred implementation/operational gates. This is the separate final acceptance required by AC-13; it is distinct from the earlier approval of packages A–E.
+
+- AC-13: ACCEPTED — explicit user acceptance recorded.
+- Acceptance scope: Architecture 1.0.0 and its documented architecture-level dispositions only.
+- No deferred implementation/operational gate is waived or represented as delivered.
+- The current MVP remains local-first, single-user and localhost-only; no external/LAN/cloud exposure, multi-user onboarding or agent execution is authorized by this acceptance.
+- PR #9 and Stage 02 are outside the scope of this acceptance. No PR #9 merge or Stage 02 work is authorized by this decision.
+- Stage 01 completion is to be recorded only after the acceptance and PCS records have been written and read back successfully.
