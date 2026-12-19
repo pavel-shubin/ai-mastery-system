@@ -1,7 +1,7 @@
 # AUDIT-05 — Acceptance Criteria Verification
 
 **Version:** 0.2.0  
-**Status:** PASS WITH LIMITATIONS — AC-13 PENDING EXPLICIT USER ACCEPTANCE  
+**Status:** PASS WITH LIMITATIONS — AC-13 ACCEPTED  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Baseline:** Reconstructed AC-01–AC-13, explicitly approved as reconstructed on 2026-12-19.
 
@@ -58,7 +58,7 @@ No finding is silently waived. Owners are the respective module/platform impleme
 
 ## 5. Result
 
-**AC-01: PASS. AC-02–AC-12: PASS WITH LIMITATIONS. AC-13: PENDING EXPLICIT USER ACCEPTANCE.**
+**AC-01: PASS. AC-02–AC-12: PASS WITH LIMITATIONS. AC-13: ACCEPTED.**
 
 AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 required the final user acceptance record in addition to the completed audits and evidence-backed gap dispositions. The user explicitly accepted AMS Stage 01 — Architecture 1.0.0 on 2026-12-19 with all documented limitations, provenance caveats and deferred implementation/operational gates retained. The acceptance record is in STAGE_01_USER_DECISION_2026-12-19.md.
 
@@ -82,4 +82,4 @@ AC-13 was explicitly accepted by the user on 2026-12-19. Stage 01 completion rem
 
 ## 8. Final gap disposition evidence — 2026-12-19
 
-GAP_DISPOSITION_REGISTER.md records evidence-backed architecture-scope closure for GAP-031–039. Runtime and operational implementation follow-ups remain explicit and are not waived. The register is linked from README.md and STAGE_01_STATUS.md. The separate final Stage 01 acceptance remains pending after the completed technical audits.
+GAP_DISPOSITION_REGISTER.md records evidence-backed architecture-scope closure for GAP-031–039. Runtime and operational implementation follow-ups remain explicit and are not waived. The register is linked from README.md and STAGE_01_STATUS.md. The separate final Stage 01 acceptance was subsequently recorded in section 9 of STAGE_01_USER_DECISION_2026-12-19.md.
