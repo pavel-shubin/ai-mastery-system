@@ -8,6 +8,12 @@ try {
   await page.goto(baseURL, { waitUntil: "networkidle" });
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem("ams-academy-locale", "en"); });
   await page.reload({ waitUntil: "networkidle" });
+  if (await page.locator("#system-status").innerText() !== "Academy available") {
+    throw new Error("Static Pages status should reflect Academy availability");
+  }
+  if (await page.getByRole("button", { name: "Open Prompt Lab" }).count() !== 0 || !(await page.locator('[data-view="prompts"]').isDisabled())) {
+    throw new Error("Prompt Lab must be clearly local-only in the static Pages build");
+  }
 
   await page.getByRole("button", { name: "Open AI Academy" }).click();
   await page.locator("#academy-courses .course").first().waitFor();
