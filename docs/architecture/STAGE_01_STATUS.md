@@ -24,7 +24,7 @@ This dashboard separates architecture-scope acceptance from future implementatio
 | GAP-031–039 | CLOSED AT STAGE 01 ARCHITECTURE SCOPE | GAP_DISPOSITION_REGISTER.md; implementation/operational follow-ups remain mandatory |
 | MVP quality | PASS WITH LIMITATIONS | Application tests run 50414859842; homepage navigation re-test 50414617166; Pages deploy 50414425203 |
 | PCS synchronization | PASS | Project State, Handoff, Open Issues, Artifacts, Requirements Traceability and Changelog updated/read back |
-| Separate final Stage 01 user acceptance | PENDING | Must be given explicitly after all audit gates |
+| Separate final Stage 01 user acceptance | ACCEPTED | Explicit user acceptance recorded 2026-12-19; see STAGE_01_USER_DECISION_2026-12-19.md |
 | Stage 02 | BLOCKED | Cannot start until separate Stage 01 acceptance |
 
 ## 2. Work package status
@@ -90,4 +90,13 @@ Stage 01 is complete only after:
 3. PCS and canonical GitHub state agree and have been read back.
 4. The user separately and explicitly accepts Stage 01.
 
-All technical conditions are now recorded as passed with limitations. **The user's separate final Stage 01 acceptance has not been given.** Therefore Stage 01 remains IN_PROGRESS / NOT COMPLETE, and Stage 02 remains BLOCKED.
+All technical conditions are now recorded as passed with limitations. **The user explicitly accepted AMS Stage 01 — Architecture 1.0.0 on 2026-12-19.** All four completion-boundary conditions have now been satisfied and read back. Stage 01 is COMPLETE at architecture scope with the documented limitations and deferred gates preserved. Stage 02 remains BLOCKED pending separate authorization.
+
+
+## 7. Final acceptance record — 2026-12-19
+
+- **Stage 01: COMPLETE — Architecture 1.0.0 accepted with limitations.** The user explicitly and finally accepted the architecture, reconstructed-provenance caveats, and all deferred implementation/operational gates on 2026-12-19.
+- AC-13: ACCEPTED. Canonical decision record: [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md); criterion reconciliation: [AUDIT_05_ACCEPTANCE_CRITERIA.md](AUDIT_05_ACCEPTANCE_CRITERIA.md).
+- No deferred implementation/operational gate is waived or represented as delivered. Local-first, single-user, localhost-only restrictions remain in force; no external/LAN/cloud exposure, multi-user onboarding or agent execution is authorized.
+- Stage 02 remains BLOCKED until separate explicit user authorization.
+- PR #9 is outside this acceptance. At the time of this record GitHub reports PR #9 already merged into mvp/bootstrap (merge commit e28598489f49b5d9665f83877a0e2834a80878da); this acceptance action did not merge it or synchronize mvp/bootstrap into main. main was updated only with the acceptance documentation. Branch heads and PR state are recorded in PCS.
