@@ -52,7 +52,7 @@ def unified_lesson_content(lesson: Lesson, locale: str, db: Session) -> tuple[st
     if course and course.title == "A2 — Prompt Engineering":
         source = next((item for item in PROMPT_ENGINEERING_LESSONS if item["title"] == lesson.title), None)
         if source:
-            enrichment = source["advanced_content_ru" if locale == "ru" else "advanced_content"]
+            enrichment = source["enrichment_content_ru" if locale == "ru" else "enrichment_content"]
             content = merge_prompt_engineering_content(content, enrichment)
     return title, content
 
