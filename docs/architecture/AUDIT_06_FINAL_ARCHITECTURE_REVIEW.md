@@ -24,7 +24,7 @@ This audit verifies the consolidated Architecture 1.0.0 candidate and its suppor
 | Approved architecture baseline | README and ARCHITECTURE_1.0.0_CANDIDATE.md preserve six layers, ten modules and roadmap | PASS |
 | AUDIT-03.5 | Independent forward/reverse traceability review; reconstructed provenance limitations accepted | PASS WITH LIMITATIONS |
 | AUDIT-04 | 24 architecture Markdown files; zero broken relative links; Platform Package 3 precedence resolved; no unresolved architecture contradiction | PASS WITH OPEN FINDINGS |
-| AUDIT-05 | AC-01 PASS; AC-02–AC-13 PASS WITH LIMITATIONS | PASS WITH LIMITATIONS |
+| AUDIT-05 | AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 PENDING USER ACCEPTANCE | PASS WITH LIMITATIONS |
 | Package B | API/data/storage/jobs-event architecture specifications; Issue #4 closed with limitations | COMPLETE WITH LIMITATIONS |
 | Package C | Agent security/secrets/infrastructure/operations specifications; Issue #5 closed with limitations | COMPLETE WITH LIMITATIONS |
 | GAP-031–039 | Evidence-backed Stage 01 architecture dispositions in GAP_DISPOSITION_REGISTER.md | CLOSED AT ARCHITECTURE SCOPE |
@@ -93,7 +93,7 @@ These closures do not mean the future runtime capabilities are implemented or op
 **AUDIT-06: PASS WITH LIMITATIONS.**  
 **AUDIT-03.5: PASS WITH LIMITATIONS.**  
 **AUDIT-04: PASS WITH OPEN FINDINGS.**  
-**AUDIT-05: PASS WITH LIMITATIONS.**  
+**AUDIT-05: PASS WITH LIMITATIONS (AC-13 PENDING EXPLICIT USER ACCEPTANCE).**  
 **GAP-031–039: CLOSED AT STAGE 01 ARCHITECTURE SCOPE.**
 
 The Architecture 1.0.0 candidate has a complete, internally consistent and evidence-backed Stage 01 architecture disposition, subject to the provenance and implementation limitations documented above.
