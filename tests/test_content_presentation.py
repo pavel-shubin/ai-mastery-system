@@ -55,11 +55,14 @@ class ContentPresentationTests(unittest.TestCase):
         self.assertIn(".lesson-reading-progress{position:relative;top:auto", self.styles)
         self.assertIn("height:4px;margin:0 0 24px", self.styles)
         self.assertIn("z-index:auto", self.styles)
-        # Position is scoped by locale, lesson ID and version.
-        self.assertIn("function readingStorageKey(id,version)", self.html)
+        # Position is scoped by locale and lesson ID in the unified curriculum.
+        self.assertIn("function readingStorageKey(id)", self.html)
+        self.assertNotIn("lesson-version-controls", self.html)
+        self.assertNotIn("Stack A", self.html)
+        self.assertNotIn("Stack B", self.html)
         self.assertIn('localStorage.getItem(key)', self.html)
         self.assertIn('localStorage.setItem(key', self.html)
-        self.assertIn('readingStorageKey(l.id,version)+(isModal?":modal":":page")', self.html)
+        self.assertIn('readingStorageKey(l.id)+(isModal?":modal":":page")', self.html)
         self.assertIn("target.onscroll=update", self.html)
 
     def test_academy_lessons_open_in_side_panel_and_support_fullscreen_navigation(self):
