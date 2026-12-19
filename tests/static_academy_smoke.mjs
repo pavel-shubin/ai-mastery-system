@@ -6,7 +6,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 
 try {
   await page.goto(baseURL, { waitUntil: "networkidle" });
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem("ams-academy-locale", "en"); });
   await page.reload({ waitUntil: "networkidle" });
 
   await page.getByRole("button", { name: "Open AI Academy" }).click();
@@ -46,8 +46,6 @@ try {
     throw new Error("Static Academy course cover asset did not load from the Pages-relative path");
   }
 
-  await page.getByRole("button", { name: "Open AI Academy" }).click();
-  await page.locator("#academy-courses .course").first().waitFor();
   const foundationCourse = page.locator("#academy-courses .course").filter({ hasText: "AI Foundations" });
   await foundationCourse.getByRole("button", { name: "Continue learning" }).click();
   await page.locator("#academy-lesson-panel .lesson-reading-title").waitFor();
@@ -63,9 +61,9 @@ try {
     throw new Error("Static Academy progress should persist across page reloads");
   }
 
+  const englishTitle = await page.locator("#academy-courses .course h3").first().innerText();
   await page.locator("#academy-locale").selectOption("ru");
-  await page.locator("#academy-courses .course").first().waitFor();
-  await page.getByText("Основы искусственного интеллекта", { exact: false }).first().waitFor({ timeout: 3000 }).catch(() => {});
+  await page.waitForFunction(title => document.querySelector("#academy-courses .course h3")?.textContent !== title, englishTitle);
   console.log("Static Pages smoke passed: homepage navigation, 5 courses, bilingual content, A/B/AB tracks, lesson reader, assets and persisted browser progress.");
 } finally {
   await browser.close();
