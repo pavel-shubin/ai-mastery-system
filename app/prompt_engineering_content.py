@@ -1,5 +1,5 @@
 """Bilingual A2 Prompt Engineering curriculum for AMS AI Academy.
-Stack A is practical and primary; Stack B is a separately authored deep track.
+The primary lesson content is enriched with separately authored conceptual depth and applied labs.
 """
 PROMPT_ENGINEERING_LESSONS = [
     {
