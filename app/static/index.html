@@ -155,7 +155,7 @@ async function staticAcademyApi(path,opts={}){
    return {lesson_id:Number(lessonId),version,completed};
   }
   const lesson=data.lessons?.[locale]?.unified?.[lessonId];
-  if(!lesson)throw Error("Lesson version is not available");
+  if(!lesson)throw Error("Lesson is not available");
   return {...lesson,completed:Boolean((progress[lessonId]||progress[lessonId+":foundation"]||progress[lessonId+":advanced"]))};
  }
  throw Error("This service action is not available in the static web version");
