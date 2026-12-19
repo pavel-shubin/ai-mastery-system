@@ -159,3 +159,14 @@ The detailed specification supports architecture-level PASS WITH LIMITATIONS for
 - 24 architecture Markdown files checked; zero broken relative links.
 - Application tests passed on code head 9d76a5419543192b4fa4820e52aff4f08952e392 in run 50414617166. Pages deployment run 50414425203 succeeded.
 - Final Stage 01 acceptance has NOT been given. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until the user's separate explicit final acceptance.
+
+
+## 9. Final Stage 01 acceptance — 2026-12-19
+
+**ACCEPTED.** The user explicitly and finally accepts AMS Stage 01 — Architecture 1.0.0, including the limitations, reconstructed-provenance caveats and deferred implementation/operational gates documented throughout this package. This is the separate final acceptance required by the completion boundary and supersedes earlier historical statements in this document that final acceptance was pending.
+
+- AC-13 is ACCEPTED; see [AUDIT_05_ACCEPTANCE_CRITERIA.md](AUDIT_05_ACCEPTANCE_CRITERIA.md) and [STAGE_01_USER_DECISION_2026-12-19.md](STAGE_01_USER_DECISION_2026-12-19.md).
+- Stage 01 is COMPLETE at architecture scope only. Deferred implementation/operational gates remain mandatory and are not waived or claimed as delivered.
+- Existing local-first, single-user, localhost-only MVP restrictions remain in force. No external/LAN/cloud exposure, multi-user onboarding or agent execution is authorized.
+- Stage 02 remains BLOCKED pending separate explicit user authorization.
+- PR #9 is outside this acceptance; no PR #9 merge or branch synchronization was performed as part of this acceptance action.
