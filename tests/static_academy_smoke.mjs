@@ -30,6 +30,11 @@ try {
   await a2.getByRole("button", { name: "A · Practical" }).click();
   await a2.getByRole("button", { name: "Continue learning" }).click();
   await page.waitForFunction(() => document.querySelectorAll("#academy-lesson-list .lesson-link").length === 10);
+  await page.waitForFunction(() => {
+    const detail = document.querySelector("#academy-detail");
+    const bounds = detail?.getBoundingClientRect();
+    return bounds && bounds.top >= -5 && bounds.top < window.innerHeight * 0.5;
+  });
 
   await page.getByRole("button", { name: "Back to courses" }).click();
   const a2Deep = page.locator("#academy-courses .course").filter({ hasText: "A2 — Prompt Engineering" });
