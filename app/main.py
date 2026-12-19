@@ -298,6 +298,10 @@ def update_academy_progress(lesson_id: int, completed: bool,
         db.add(progress)
     progress.completed = completed
     progress.completed_at = datetime.now(timezone.utc) if completed else None
+    legacy_progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson_id, version="advanced").first()
+    if legacy_progress is not None:
+        legacy_progress.completed = completed
+        legacy_progress.completed_at = datetime.now(timezone.utc) if completed else None
     db.commit()
     return {"lesson_id": lesson_id, "version": "unified", "completed": progress.completed}
 
