@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - mvp/bootstrap
   workflow_dispatch:
 
 permissions:
@@ -69,14 +70,16 @@ jobs:
           printf '%s\\n' 'window.AMS_STATIC_ACADEMY = true;' > dist/runtime-config.js
           touch dist/.nojekyll
       - name: Start static Pages preview
-        run: nohup python -m http.server 4173 --directory dist >/tmp/ams-pages-preview.log 2>&1 &
+        run: |
+          nohup python -m http.server 4173 --directory dist >/tmp/ams-pages-preview.log 2>&1 &
+          echo $! > /tmp/ams-pages-preview.pid
       - name: Run static Academy browser smoke tests
         env:
           AMS_STATIC_URL: http://127.0.0.1:4173
         run: node tests/static_academy_smoke.mjs
       - name: Stop static Pages preview
         if: always()
-        run: pkill -f "http.server 4173" || true
+        run: if [ -f /tmp/ams-pages-preview.pid ]; then kill "$(cat /tmp/ams-pages-preview.pid)" || true; fi
       - name: Stop services without deleting persistent volumes
         if: always()
         run: docker compose down
