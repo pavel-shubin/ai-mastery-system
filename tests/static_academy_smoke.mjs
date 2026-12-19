@@ -50,6 +50,36 @@ try {
   await page.locator("#academy-lesson-list .lesson-link").first().click();
   await page.locator("#academy-lesson-panel .lesson-reading-title").waitFor();
 
+  const reader = page.locator("#academy-lesson-panel");
+  const firstLessonTitle = await reader.locator(".lesson-reading-title").innerText();
+  const progressBar = reader.locator(".lesson-reading-progress");
+  const articleText = reader.locator(".lesson-content");
+  const layoutCheck = await page.evaluate(() => {
+    const progress = document.querySelector("#academy-lesson-panel .lesson-reading-progress");
+    const article = document.querySelector("#academy-lesson-panel .lesson-content");
+    const progressRect = progress.getBoundingClientRect();
+    const articleRect = article.getBoundingClientRect();
+    return {
+      position: getComputedStyle(progress).position,
+      fontSize: parseFloat(getComputedStyle(article).fontSize),
+      noOverlap: progressRect.bottom <= articleRect.top
+    };
+  });
+  if (layoutCheck.position !== "relative" || !layoutCheck.noOverlap || layoutCheck.fontSize < 18) {
+    throw new Error("Reading progress must stay outside article text and article typography must be at least 18px");
+  }
+  await reader.locator(".lesson-next-top").click();
+  await page.waitForFunction(title => document.querySelector("#academy-lesson-panel .lesson-reading-title")?.textContent !== title, firstLessonTitle);
+  const secondLessonTitle = await reader.locator(".lesson-reading-title").innerText();
+  await reader.locator(".lesson-next-bottom").click();
+  await page.waitForFunction(title => document.querySelector("#academy-lesson-panel .lesson-reading-title")?.textContent !== title, secondLessonTitle);
+  await reader.getByRole("button", { name: "Open full screen" }).click();
+  await page.locator("#lesson-modal-body .lesson-next-bottom").waitFor();
+  const modalTitle = await page.locator("#lesson-modal-body .lesson-reading-title").innerText();
+  await page.locator("#lesson-modal-body .lesson-next-bottom").click();
+  await page.waitForFunction(title => document.querySelector("#lesson-modal-body .lesson-reading-title")?.textContent !== title, modalTitle);
+  await page.keyboard.press("Escape");
+
   const cover = page.locator(".course-cover");
   await page.getByRole("button", { name: "Back to courses" }).click();
   await page.locator(".course-cover").waitFor();
