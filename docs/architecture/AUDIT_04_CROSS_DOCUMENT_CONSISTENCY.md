@@ -9,7 +9,7 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| Relative links among architecture Markdown documents | PASS | Automated relative-link inventory checked 23 architecture Markdown files on the current working branch; zero broken relative links. |
+| Relative links among architecture Markdown documents | PASS | Automated relative-link inventory checked 24 architecture Markdown files on the current working branch; zero broken relative links. |
 | Approved six-layer baseline appears in consolidated candidate | PASS | All six names present and order preserved against README baseline. |
 | Approved ten-module baseline appears in consolidated candidate | PASS | All ten names present and order preserved against README baseline. |
 | Requirement identifiers FR-001–FR-018 | PASS (coverage) | All identifiers present in requirements baseline and component matrix. |
@@ -76,7 +76,7 @@ The user explicitly approved Platform Architecture Package 3 in the proposed con
 
 ## 5. Current-state revalidation — 2026-12-19
 
-- Rechecked all 23 architecture Markdown files in the current mvp/bootstrap tree; zero broken relative links.
+- Rechecked all 24 architecture Markdown files in the current mvp/bootstrap tree; zero broken relative links.
 - Confirmed six-layer/ten-module baseline and FR/NFR/AC/ADR identifier coverage remain present.
 - Confirmed Package A provenance disposition is user-approved; original ADR source text/status remains UNKNOWN where unavailable.
 - Confirmed Package B/C architecture directions are user-approved and detailed architecture contracts are now consolidated in PACKAGE_BC_DETAILED_SPECIFICATIONS.md.
@@ -91,3 +91,11 @@ The user explicitly approved Platform Architecture Package 3 in the proposed con
 The new PACKAGE_BC_DETAILED_SPECIFICATIONS.md is consistent with the existing module API catalogue, data ownership matrix, API/reliability proposal, security control matrix, secrets/operations proposal and infrastructure profiles. It adds normative architecture contracts while retaining all approved deferrals. No selected queue, storage provider, sandbox product, secret manager, cloud topology, quantitative SLO or resource guarantee conflicts with prior decisions because none was selected.
 
 The former Platform Package 3 vs Academy Vanilla stack conflict is resolved by explicit user approval; it is not an open finding. Historical source fidelity remains an accepted limitation. Current MVP local-only/single-user boundaries remain mandatory.
+
+
+## 7. GAP disposition register consistency — 2026-12-19
+
+- Added GAP_DISPOSITION_REGISTER.md and linked it from the architecture index/dashboard.
+- All GAP-031–039 have evidence-backed dispositions at Stage 01 architecture scope; GAP-033–039 retain explicit implementation/operational follow-ups.
+- The new register does not select unapproved technologies or claim future runtime delivery.
+- Revalidated relative links across the 24-file architecture Markdown set; zero broken relative links.
