@@ -24,9 +24,8 @@ def merge_prompt_engineering_content(base_content: str, enrichment_content: str)
             skip_section = normalized in excluded_headings
             if skip_section:
                 continue
-            if normalized.startswith("deep track b") or normalized.startswith("углублённый трек b"):
-                is_ru = any("\u0400" <= c <= "\u04ff" for c in heading)
-                kept.append("## Дополнительная концептуальная глубина" if is_ru else "## Additional conceptual depth")
+            if normalized.startswith("additional conceptual depth") or normalized.startswith("дополнительная концептуальная глубина"):
+                kept.append(line)
                 continue
             if normalized == "completion criteria":
                 kept.append("## Advanced mastery criteria")
