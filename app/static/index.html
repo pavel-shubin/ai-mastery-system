@@ -269,29 +269,25 @@ function initContentTemplates(){
  $("academy-locale").addEventListener("change",populate);
 }
 function closeCourse(){closeLessonModal(false);activeCourse=null;activeLesson=null;activeLessonData=null;$("academy-detail").classList.add("hidden")}
-async function setLessonVersion(version){if(!activeLesson)return;const fullscreen=!$("lesson-modal").classList.contains("hidden");await openLesson(activeLesson,version,fullscreen)}
 async function openLessonFullscreen(){if(!activeLessonData)return;renderLessonInto("lesson-modal-body",activeLessonData,true);$("lesson-modal-heading").textContent="AI Academy · "+activeLessonData.title;$("lesson-modal").classList.remove("hidden");document.body.classList.add("modal-open")}
 async function navigateLesson(direction,fullscreen=true){
  const c=academyCourses.find(item=>item.id===activeCourse);if(!c)return;
- const index=c.lessons.findIndex(item=>item.id===activeLesson&&(item.version||activeLessonVersion)===activeLessonVersion);
- const next=c.lessons[index+direction];if(!next)return;
- let version=next.version||lessonVersions[next.id]||activeLessonVersion;
- if(version==="advanced"&&next.version_available===false)version="foundation";
- await openLesson(next.id,version,fullscreen);
+ const index=c.lessons.findIndex(item=>item.id===activeLesson),next=c.lessons[index+direction];if(!next)return;
+ await openLesson(next.id,fullscreen);
 }
-async function openLesson(id,version=(lessonVersions[id]||courseVersions[activeCourse]||"foundation"),fullscreen=false){
- activeLesson=id;activeLessonVersion=version;lessonVersions[id]=version;localStorage.setItem("ams-academy-lesson-versions",JSON.stringify(lessonVersions));
+async function openLesson(id,fullscreen=false){
+ activeLesson=id;activeLessonVersion="unified";
  try{
-  const l=await api("/academy/lessons/"+id+"?locale="+academyLocale+"&version="+version);activeLessonData=l;
+  const l=await api("/academy/lessons/"+id+"?locale="+academyLocale);activeLessonData=l;
   $("academy-lesson-list").querySelectorAll(".lesson-link").forEach(button=>button.classList.toggle("active",button.textContent.includes(l.title)));
-  renderLessonInto("academy-lesson-panel",l,version,false);
+  renderLessonInto("academy-lesson-panel",l,false);
   if(fullscreen)await openLessonFullscreen();else closeLessonModal(false);
  }catch(e){
   $("academy-lesson-panel").innerHTML='<div class="empty">'+esc(e.message)+'</div>';
   if(fullscreen){$("lesson-modal-body").innerHTML='<div class="empty">'+esc(e.message)+'</div>';$("lesson-modal").classList.remove("hidden");document.body.classList.add("modal-open")}
  }
 }
-async function setLessonCompleted(id,completed,version=activeLessonVersion){try{const fullscreen=!$("lesson-modal").classList.contains("hidden");await api("/academy/lessons/"+id+"/progress?completed="+completed+"&version="+version,{method:"PATCH"});await loadAcademy();if(fullscreen)await openLessonFullscreen();toast(completed?"Lesson completed":"Progress updated")}catch(e){toast(e.message)}}
+async function setLessonCompleted(id,completed){try{const fullscreen=!$("lesson-modal").classList.contains("hidden");await api("/academy/lessons/"+id+"/progress?completed="+completed,{method:"PATCH"});await loadAcademy();if(fullscreen)await openLessonFullscreen();toast(completed?"Lesson completed":"Progress updated")}catch(e){toast(e.message)}}
 async function loadPrompts(){try{const a=await api("/prompts");$("prompt-count").textContent=a.length;$("prompt-list").innerHTML=a.length?a.map(p=>'<article class="prompt"><div class="prompt-top"><div><h3>'+esc(p.title)+'</h3><span class="muted" style="font-size:11px">'+esc(p.category)+'</span></div><div class="toolbar"><button class="btn" onclick="editPrompt('+p.id+')">Edit</button><button class="btn danger" onclick="removePrompt('+p.id+')">Delete</button></div></div><div class="ams-content prompt-content">'+renderLessonContent(p.content)+'</div></article>').join(""):'<div class="empty">No prompts yet. Create your first reusable prompt.</div>'}catch(e){$("prompt-list").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
 function openForm(p){editingId=p?.id??null;$("form-heading").textContent=editingId?"Edit prompt":"New prompt";$("prompt-title").value=p?.title||"";$("prompt-category").value=p?.category||"General";$("prompt-content").value=p?.content||"";$("prompt-form-panel").classList.remove("hidden");$("prompt-title").focus()}
 async function editPrompt(id){try{openForm((await api("/prompts")).find(p=>p.id===id))}catch(e){toast(e.message)}}
