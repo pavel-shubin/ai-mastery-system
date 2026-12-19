@@ -81,9 +81,9 @@ try {
     throw new Error("Lesson reader should generate a table of contents");
   }
   const firstTitle = await page.locator("#lesson-modal-body .lesson-reading-title").innerText();
-  await page.getByRole("button", { name: /Next article/ }).click();
+  await page.getByRole("button", { name: /Next lesson/ }).click();
   await page.waitForFunction(title => document.querySelector("#lesson-modal-body .lesson-reading-title")?.textContent !== title, firstTitle);
-  await page.getByRole("button", { name: /Previous article/ }).click();
+  await page.getByRole("button", { name: /Previous lesson/ }).click();
   await page.waitForFunction(title => document.querySelector("#lesson-modal-body .lesson-reading-title")?.textContent === title, firstTitle);
   await page.locator("#lesson-modal-body").evaluate(el => {
     el.scrollTop = el.scrollHeight;
