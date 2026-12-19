@@ -120,7 +120,7 @@
  .lesson-panel-reader .lesson-toc a.is-active{border-left:0;border-bottom-color:var(--ams-reading-accent)}
 }
 @media(max-width:740px){
- .lesson-panel-reader{max-height:none;overflow:visible;padding:16px}
+ .lesson-panel-reader{height:auto;max-height:none;overflow:visible;padding:16px}
  .lesson-panel-reader .lesson-content,.lesson-modal-body .lesson-content{font-size:17px;line-height:1.9}
  .lesson-modal-navigation{flex-wrap:nowrap}
  .lesson-modal-navigation .btn{padding:7px 9px;font-size:11px}
