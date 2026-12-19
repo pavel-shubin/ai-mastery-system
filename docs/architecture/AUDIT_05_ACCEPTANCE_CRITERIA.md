@@ -1,7 +1,7 @@
 # AUDIT-05 — Acceptance Criteria Verification
 
 **Version:** 0.2.0  
-**Status:** PASS WITH LIMITATIONS — AC-13 GOVERNANCE BOUNDARY VERIFIED; AUDIT-06 REMAINS FINAL INTEGRATED GATE  
+**Status:** PASS WITH LIMITATIONS — AC-13 GOVERNANCE BOUNDARY VERIFIED; FINAL USER SIGN-OFF REMAINS SEPARATE  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Baseline:** Reconstructed AC-01–AC-13, explicitly approved as reconstructed on 2026-12-19.
 
