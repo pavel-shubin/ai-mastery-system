@@ -179,11 +179,10 @@ async function loadAcademy(){
 async function openCourse(id,scrollToContent=true){
  activeCourse=id;const c=academyCourses.find(x=>x.id===id);if(!c)return;
  closeLessonModal(false);$("academy-detail").classList.remove("hidden");
- const trackSummary=c.track_mode==="dual"?trackModeLabel(c.mode||"AB"):versionLabel(c.version,c.id);
- $("academy-detail").innerHTML='<div class="section-head"><div><h2>'+esc(c.title)+'</h2><p>Course lessons · '+trackSummary+'</p></div><div class="toolbar">'+versionButtons(c.version,c.advanced_available,c.id)+'<button class="btn" onclick="closeCourse()">Back to courses</button></div></div><div class="lesson-layout"><div class="lesson-list" id="academy-lesson-list"></div><article class="panel lesson-panel-reader" id="academy-lesson-panel"><div class="empty">Choose a lesson to begin.</div></article></div>';
- $("academy-lesson-list").innerHTML=c.lessons.map((l,i)=>{const lessonVersion=l.version||c.version;const controls=c.track_mode==="dual"?"":'<div class="lesson-version-controls"><button class="btn" onclick="openLesson('+l.id+',\'foundation\')">'+versionLabel("foundation",c.id)+'</button><button class="btn" '+(!l.version_available?'disabled':'')+' onclick="openLesson('+l.id+',\'advanced\')">'+versionLabel("advanced",c.id)+'</button></div>';return '<div class="lesson-entry"><button class="lesson-link" onclick="openLesson('+l.id+',\''+lessonVersion+'\')">'+(l.completed?'✓ ':'')+(i+1)+'. '+esc(l.title)+'<small>'+versionLabel(lessonVersion,c.id)+' · '+(l.completed?'Completed':'Not completed')+'</small></button>'+controls+'</div>'}).join("");
- if(activeLesson&&c.lessons.some(l=>l.id===activeLesson&&(l.version||c.version)===activeLessonVersion))await openLesson(activeLesson,activeLessonVersion);
- else if(c.lessons.length){const first=c.lessons.find(l=>!l.completed)||c.lessons[0];await openLesson(first.id,first.version||c.version)}
+ $("academy-detail").innerHTML='<div class="section-head"><div><h2>'+esc(c.title)+'</h2><p>Course lessons</p></div><div class="toolbar"><button class="btn" onclick="closeCourse()">Back to courses</button></div></div><div class="lesson-layout"><div class="lesson-list" id="academy-lesson-list"></div><article class="panel lesson-panel-reader" id="academy-lesson-panel"><div class="empty">Choose a lesson to begin.</div></article></div>';
+ $("academy-lesson-list").innerHTML=c.lessons.map((l,i)=>'<div class="lesson-entry"><button class="lesson-link" onclick="openLesson('+l.id+')">'+(l.completed?'✓ ':'')+(i+1)+'. '+esc(l.title)+'<small>'+(l.completed?'Completed':'Not completed')+'</small></button></div>').join("");
+ if(activeLesson&&c.lessons.some(l=>l.id===activeLesson))await openLesson(activeLesson);
+ else if(c.lessons.length){const first=c.lessons.find(l=>!l.completed)||c.lessons[0];await openLesson(first.id)}
  if(scrollToContent)$("academy-detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function closeLessonModal(restorePanel=true){
