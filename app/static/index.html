@@ -151,7 +151,7 @@ async function staticAcademyApi(path,opts={}){
  if(lessonMatch){
   const lessonId=lessonMatch[1],isProgress=pathname.endsWith("/progress");
   if(isProgress&&method==="PATCH"){
-   const completed=params.get("completed")==="true";progress[lessonId]=completed;localStorage.setItem("ams-academy-static-progress",JSON.stringify(progress));
+   const completed=params.get("completed")==="true";progress[lessonId]=completed;delete progress[lessonId+":foundation"];delete progress[lessonId+":advanced"];localStorage.setItem("ams-academy-static-progress",JSON.stringify(progress));
    return {lesson_id:Number(lessonId),version,completed};
   }
   const lesson=data.lessons?.[locale]?.unified?.[lessonId];
@@ -206,7 +206,7 @@ function renderLessonInto(targetId,l,isModal){
  headings.forEach(heading=>heading.id=heading.id+"-"+suffix);
  if(!headings.length)toc.innerHTML='<div class="lesson-toc-empty">No section headings</div>';
  else toc.innerHTML='<div class="lesson-toc-title">'+(isRu?'На этой странице':'On this page')+'</div>'+headings.map(heading=>'<a href="#'+esc(heading.id)+'" data-heading-link="'+esc(heading.id)+'" data-level="'+Number(heading.tagName.slice(1))+'">'+esc(heading.textContent)+'</a>').join("");
- const key=readingStorageKey(l.id)+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
+ const key=readingStorageKey(l.id)+(isModal?":modal":":page"),legacyKey="ams-reading:"+academyLocale+":"+l.id+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||localStorage.getItem(legacyKey+":foundation")||localStorage.getItem(legacyKey+":advanced")||0),fill=$("lesson-reading-progress-fill-"+suffix);
  const pageScroll=!isModal&&getComputedStyle(target).overflowY==="visible";
  const update=function(){
   let progress=0;
