@@ -58,3 +58,5 @@ Names and order are fixed. Changes require explicit user approval.
 Do not mark Stage 01 complete until AUDIT-03.5 and AUDIT-04–06 pass, GAP-031–039 have evidence-backed dispositions, and the user explicitly accepts Stage 01. Stage 02 remains blocked.
 
 - [Package B/C Detailed Specifications](PACKAGE_BC_DETAILED_SPECIFICATIONS.md) — consolidated architecture-level contracts and evidence map for GAP-033–039 / AC-03–AC-12.
+
+- [Stage 01 GAP Disposition Register](GAP_DISPOSITION_REGISTER.md) — evidence-backed architecture-scope closures for GAP-031–039 and explicit deferred delivery gates.
