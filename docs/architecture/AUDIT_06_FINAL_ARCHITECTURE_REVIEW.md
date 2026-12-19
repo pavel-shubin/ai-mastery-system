@@ -1,7 +1,7 @@
 # AUDIT-06 — Final Architecture Review
 
 **Version:** 0.1.0  
-**Status:** PRELIMINARY — INTEGRATED EVIDENCE REVIEW COMPLETE; CURRENT-HEAD CI / PCS FINALIZATION PENDING  
+**Status:** PASS WITH LIMITATIONS — FINAL USER STAGE ACCEPTANCE REMAINS SEPARATE  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Review type:** Preliminary final-gate disposition; not a final acceptance certificate.
 
@@ -26,13 +26,13 @@
 | AUDIT-03.4 | Integration/infrastructure review | PASS WITH LIMITATIONS — security/secrets/operations baseline defined; runtime gates deferred |
 | AUDIT-03.5 | Final traceability report | PASS WITH LIMITATIONS |
 | AUDIT-04 | Cross-document consistency | PASS WITH OPEN FINDINGS |
-| AUDIT-05 | Acceptance criteria | PRELIMINARY — AC-01 PASS, AC-02–12 PASS WITH LIMITATIONS, AC-13 PENDING |
-| AUDIT-06 | Final architecture review | BLOCKED |
+| AUDIT-05 | Acceptance criteria | PASS WITH LIMITATIONS — AC-01 PASS; AC-02–AC-13 PASS WITH LIMITATIONS |
+| AUDIT-06 | Final architecture review | PASS WITH LIMITATIONS — final Stage 01 user acceptance remains separate |
 | GAP-031 | Forward/reverse matrices independently reviewed and corrected | CLOSED |
 | GAP-032 | Reconstructed baseline accepted with explicit provenance limitation | CLOSED BY APPROVED DISPOSITION |
-| GAP-033–039 | Detailed architecture specifications recorded; delivery/operational gates explicitly deferred | ARCHITECTURE DISPOSITION READY FOR AUDIT |
+| GAP-033–039 | Detailed architecture specifications and explicit deferred delivery gates verified | CLOSED AT STAGE 01 ARCHITECTURE SCOPE |
 | Automated Python/API/Compose CI | Successful runs exist | PASS for executed scope |
-| Expanded browser acceptance | Playwright gate passes on prior tested head; current-head CI and locale/reload/accessibility limitations tracked | PARTIAL |
+| Expanded browser acceptance | Run 50414617166 SUCCESS on code head 9d76a54; UI locale/reload/corpus/WCAG limitations remain tracked | PASS WITH LIMITATIONS |
 | Local user browser smoke | User confirmed app opens and works | PASS (basic smoke only) |
 | Explicit Stage 01 user acceptance | Package A–E dispositions approved; separate final Stage 01 acceptance not given | PENDING FINAL GATES |
 
@@ -117,4 +117,15 @@ All 23 architecture Markdown files were checked for relative links on mvp/bootst
 4. Preserve MVP UI acceptance limitations: independent UI/content locale, fresh reload restore, full content corpus and WCAG 2.2 AA are not verified.
 5. Obtain separate explicit user acceptance of Stage 01 only after all gates pass.
 
-**Current disposition:** AUDIT-06 remains PRELIMINARY / NOT PASSED pending latest-head CI and final PCS synchronization/read-back. The integrated architecture evidence review itself found no new blocking design contradiction. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+**Current disposition:** AUDIT-06 PASS WITH LIMITATIONS. All Stage 01 architecture gates and nine gap dispositions have evidence; runtime/operational follow-ups remain explicit. Stage 01 remains IN_PROGRESS / NOT COMPLETE until the user separately grants final acceptance; Stage 02 remains BLOCKED.
+
+
+## 10. Final audit disposition — 2026-12-19
+
+- GAP-031–039 are closed at Stage 01 architecture scope with explicit deferred implementation/operational gates in GAP_DISPOSITION_REGISTER.md.
+- AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 PASS WITH LIMITATIONS; AUDIT-06 PASS WITH LIMITATIONS.
+- 24 architecture Markdown files were checked for relative links; zero broken links.
+- Current code head 9d76a5419543192b4fa4820e52aff4f08952e392 passed the full Application tests workflow 50414617166, including Python unit tests, JS syntax, Compose config, Playwright install, Docker build/start, health, API smoke and browser interaction smoke.
+- PR #8 merge head 41d041237fca11fe0fbe9c36026a9820b5b3de9c had a Playwright test selector ambiguity; corrected in 9d76a54 and verified green. Pages deployment 50414425203 succeeded.
+- PCS records are updated and read-back verification remains part of final synchronization.
+- This audit does not accept Stage 01 on the user's behalf. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until separate explicit user acceptance.
