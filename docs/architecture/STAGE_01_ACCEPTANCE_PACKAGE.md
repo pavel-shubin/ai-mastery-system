@@ -21,9 +21,9 @@ This document consolidates the human decisions needed to close Stage 01. The use
 | PR #1 and PR #2 | MERGED |
 | GitHub Pages deployment | PASS |
 | AUDIT-03.5 Final Traceability | PASS WITH LIMITATIONS |
-| AUDIT-05 Acceptance Criteria | PRELIMINARY — AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 pending |
-| AUDIT-06 Final Architecture Review | PRELIMINARY / NOT PASSED — integrated final gates pending |
-| GAP-031–032 | CLOSED BY VERIFIED EVIDENCE / APPROVED DISPOSITION; GAP-033–039 | ARCHITECTURE SPECIFIED; IMPLEMENTATION GATES OPEN |
+| AUDIT-05 Acceptance Criteria | PASS WITH LIMITATIONS — AC-01 PASS; AC-02–AC-13 PASS WITH LIMITATIONS |
+| AUDIT-06 Final Architecture Review | PASS WITH LIMITATIONS — separate final Stage 01 acceptance remains |
+| GAP-031–039 | CLOSED AT STAGE 01 ARCHITECTURE SCOPE; implementation/operational follow-ups remain open |
 | Explicit Stage 01 user acceptance | NOT RECEIVED |
 
 ## 2. Bundled recommended approval package
@@ -150,3 +150,12 @@ This approval closes the package-level human review, not the Stage 01 completion
 See [PACKAGE_BC_DETAILED_SPECIFICATIONS.md](PACKAGE_BC_DETAILED_SPECIFICATIONS.md) for the consolidated detailed architecture contract. It covers API error/success envelope, validation, idempotency, compatibility, ownership/classification, physical MVP schema boundary, storage lifecycle/failure protocol, job/event delivery/recovery, agent security, secrets lifecycle, infrastructure profiles and backup/restore procedure.
 
 The detailed specification supports architecture-level PASS WITH LIMITATIONS for AC-03–AC-12. It does not close runtime/operational delivery gates: those remain explicitly listed in AUDIT_05_ACCEPTANCE_CRITERIA.md and the future implementation stages. GAP-033–039 are not represented as operationally delivered.
+
+
+## 8. Final audit and gap disposition evidence — 2026-12-19
+
+- [GAP_DISPOSITION_REGISTER.md](GAP_DISPOSITION_REGISTER.md) records evidence-backed architecture-scope closure for GAP-031–039 and explicit implementation/operational follow-ups.
+- AUDIT-03.5 PASS WITH LIMITATIONS; AUDIT-04 PASS WITH OPEN FINDINGS; AUDIT-05 PASS WITH LIMITATIONS; AUDIT-06 PASS WITH LIMITATIONS.
+- 24 architecture Markdown files checked; zero broken relative links.
+- Application tests passed on code head 9d76a5419543192b4fa4820e52aff4f08952e392 in run 50414617166. Pages deployment run 50414425203 succeeded.
+- Final Stage 01 acceptance has NOT been given. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until the user's separate explicit final acceptance.
