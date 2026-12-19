@@ -14,7 +14,7 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
         )
 
     def test_every_lesson_has_bilingual_base_and_enrichment_sources(self):
-        required = ("title", "title_ru", "content", "content_ru", "advanced_content", "advanced_content_ru")
+        required = ("title", "title_ru", "content", "content_ru", "enrichment_content", "enrichment_content_ru")
         for index, lesson in enumerate(PROMPT_ENGINEERING_LESSONS, start=1):
             with self.subTest(lesson=index):
                 for field in required:
@@ -22,9 +22,9 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
                 self.assertRegex(lesson["content"], r"[A-Za-z]{3}")
                 self.assertNotRegex(lesson["content"], r"[А-Яа-яЁё]")
                 self.assertRegex(lesson["content_ru"], r"[А-Яа-яЁё]{3}")
-                self.assertRegex(lesson["advanced_content"], r"[A-Za-z]{3}")
-                self.assertNotRegex(lesson["advanced_content"], r"[А-Яа-яЁё]")
-                self.assertRegex(lesson["advanced_content_ru"], r"[А-Яа-яЁё]{3}")
+                self.assertRegex(lesson["enrichment_content"], r"[A-Za-z]{3}")
+                self.assertNotRegex(lesson["enrichment_content"], r"[А-Яа-яЁё]")
+                self.assertRegex(lesson["enrichment_content_ru"], r"[А-Яа-яЁё]{3}")
 
     def test_practical_lessons_include_learning_and_acceptance_sections(self):
         for index, lesson in enumerate(PROMPT_ENGINEERING_LESSONS, start=1):
@@ -37,8 +37,8 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
     def test_merged_lessons_keep_unique_depth_without_repeated_boilerplate(self):
         for index, lesson in enumerate(PROMPT_ENGINEERING_LESSONS, start=1):
             with self.subTest(lesson=index):
-                merged_en = merge_prompt_engineering_content(lesson["content"], lesson["advanced_content"])
-                merged_ru = merge_prompt_engineering_content(lesson["content_ru"], lesson["advanced_content_ru"])
+                merged_en = merge_prompt_engineering_content(lesson["content"], lesson["enrichment_content"])
+                merged_ru = merge_prompt_engineering_content(lesson["content_ru"], lesson["enrichment_content_ru"])
                 self.assertIn("Additional conceptual depth", merged_en)
                 self.assertIn("Дополнительная концептуальная глубина", merged_ru)
                 self.assertNotIn("Deep Track B", merged_en)
@@ -53,8 +53,8 @@ class PromptEngineeringCurriculumTests(unittest.TestCase):
             english = f"/a2-visuals/en/a2-{index:02d}.svg"
             russian = f"/a2-visuals/ru/a2-{index:02d}.svg"
             with self.subTest(lesson=index):
-                merged_en = merge_prompt_engineering_content(lesson["content"], lesson["advanced_content"])
-                merged_ru = merge_prompt_engineering_content(lesson["content_ru"], lesson["advanced_content_ru"])
+                merged_en = merge_prompt_engineering_content(lesson["content"], lesson["enrichment_content"])
+                merged_ru = merge_prompt_engineering_content(lesson["content_ru"], lesson["enrichment_content_ru"])
                 self.assertEqual(merged_en.count(english), 1)
                 self.assertEqual(merged_ru.count(russian), 1)
 
