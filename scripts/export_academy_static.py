@@ -26,7 +26,7 @@ def build_payload() -> dict:
     Base.metadata.create_all(bind=engine)
     with Session(engine) as db:
         seed_academy(db)
-        payload = {"schema_version": 1, "courses": {}, "lessons": {}}
+        payload = {"schema_version": 2, "courses": {}, "lessons": {}}
         all_lessons = db.query(Lesson).order_by(Lesson.course_id, Lesson.sort_order, Lesson.id).all()
 
         for locale in ("en", "ru"):
@@ -65,7 +65,7 @@ def main() -> None:
     )
     print(
         "Exported AI Academy: "
-        f"{len(payload['courses']['en']['foundation'])} courses, "
+        f"{len(payload['courses']['en']['unified'])} courses, "
         f"{sum(c['lesson_count'] for c in payload['courses']['en']['foundation'])} lessons, "
         "EN/RU, one unified lesson per topic."
     )
