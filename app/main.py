@@ -11,6 +11,61 @@ from .academy_content import (FOUNDATION_ADDITIONAL_LESSONS, STARTER_LESSON_TRAN
 from .prompt_engineering_content import PROMPT_ENGINEERING_LESSONS
 from .schemas import PromptCreate, PromptRead, PromptUpdate
 
+
+def merge_prompt_engineering_content(base_content: str, enrichment_content: str) -> str:
+    """Integrate unique A2 depth into the practical lesson without repeated boilerplate."""
+    excluded_headings = {"common mistakes", "типичные ошибки", "knowledge check", "проверка знаний"}
+    kept = []
+    skip_section = False
+    for line in enrichment_content.strip().splitlines():
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            normalized = heading.casefold()
+            skip_section = normalized in excluded_headings
+            if skip_section:
+                continue
+            if normalized.startswith("deep track b") or normalized.startswith("углублённый трек b"):
+                is_ru = any("\u0400" <= c <= "\u04ff" for c in heading)
+                kept.append("## Дополнительная концептуальная глубина" if is_ru else "## Additional conceptual depth")
+                continue
+            if normalized == "completion criteria":
+                kept.append("## Advanced mastery criteria")
+                continue
+            if normalized == "критерии завершения":
+                kept.append("## Дополнительные критерии освоения")
+                continue
+        if skip_section:
+            continue
+        if line.startswith("![") and line in base_content:
+            continue
+        kept.append(line)
+    enrichment = "\n".join(kept).strip()
+    return base_content.strip() if not enrichment else base_content.rstrip() + "\n\n" + enrichment + "\n"
+
+
+def unified_lesson_content(lesson: Lesson, locale: str, db: Session) -> tuple[str, str]:
+    """Return one canonical lesson, retaining the strongest existing applied extension."""
+    translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
+    title = translation.title if translation else lesson.title
+    content = translation.content if translation else lesson.content
+    course = db.get(Course, lesson.course_id)
+    if course and course.title == "A2 — Prompt Engineering":
+        source = next((item for item in PROMPT_ENGINEERING_LESSONS if item["title"] == lesson.title), None)
+        if source:
+            enrichment = source["advanced_content_ru" if locale == "ru" else "advanced_content"]
+            content = merge_prompt_engineering_content(content, enrichment)
+    else:
+        variant = db.query(LessonVariant).filter_by(lesson_id=lesson.id, version="advanced", locale=locale).first()
+        if variant:
+            extra = variant.content[len(content):] if variant.content.startswith(content) else variant.content
+        else:
+            _, generated = build_advanced_lesson_content(title, content, locale)
+            extra = generated[len(content):] if generated.startswith(content) else generated
+        if extra.strip():
+            content = content.rstrip() + "\n\n" + extra.strip() + "\n"
+    return title, content
+
+
 BASE_DIR = Path(__file__).resolve().parent
 
 STARTER_COURSES = [
@@ -163,7 +218,6 @@ def seed_advanced_lesson_variants(db: Session):
 def seed_academy(db: Session):
     if db.query(Course).count():
         seed_additional_lessons(db)
-        seed_advanced_lesson_variants(db)
         return
     for course_order, item in enumerate(STARTER_COURSES, start=1):
         course = Course(title=item["title"], description=item["description"], level=item["level"], sort_order=course_order)
@@ -173,7 +227,6 @@ def seed_academy(db: Session):
             db.add(Lesson(course_id=course.id, title=title, content=content, sort_order=lesson_order))
     db.commit()
     seed_additional_lessons(db)
-    seed_advanced_lesson_variants(db)
 
 def seed_lesson_translation(db: Session, lesson: Lesson, locale: str, title: str, content: str):
     translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
@@ -193,7 +246,7 @@ def seed_lesson_group(db: Session, course: Course, items: list[dict], start_orde
 
 
 def sync_prompt_engineering_content(db: Session, course: Course):
-    """Refresh the canonical A2 lesson text and Stack B variants without touching progress."""
+    """Refresh canonical A2 lesson text with non-redundant material from both drafts."""
     for item in PROMPT_ENGINEERING_LESSONS:
         lesson = db.query(Lesson).filter_by(
             course_id=course.id, title=item["title"]
@@ -204,43 +257,24 @@ def sync_prompt_engineering_content(db: Session, course: Course):
         # Keep the canonical English lesson in sync as well as both localized
         # translations. Updating these content fields does not alter lesson IDs
         # or either progress table.
-        lesson.content = item["content"]
-        for locale, title_key, content_key in (
-            ("en", "title", "content"),
-            ("ru", "title_ru", "content_ru"),
+        lesson.content = merge_prompt_engineering_content(item["content"], item["advanced_content"])
+        for locale, title_key, content_key, enrichment_key in (
+            ("en", "title", "content", "advanced_content"),
+            ("ru", "title_ru", "content_ru", "advanced_content_ru"),
         ):
+            merged_content = merge_prompt_engineering_content(item[content_key], item[enrichment_key])
             translation = db.query(LessonTranslation).filter_by(
                 lesson_id=lesson.id, locale=locale
             ).first()
             if translation is None:
                 translation = LessonTranslation(
                     lesson_id=lesson.id, locale=locale,
-                    title=item[title_key], content=item[content_key]
+                    title=item[title_key], content=merged_content
                 )
                 db.add(translation)
             else:
                 translation.title = item[title_key]
-                translation.content = item[content_key]
-
-        # Stack B is authored specifically for A2. Replace stale generic or
-        # previous A2 variants with the canonical bilingual deep-track content.
-        for locale, title_key, content_key, suffix in (
-            ("en", "title", "advanced_content", " — Deep Track B"),
-            ("ru", "title_ru", "advanced_content_ru", " — углублённый трек B"),
-        ):
-            variant = db.query(LessonVariant).filter_by(
-                lesson_id=lesson.id, version="advanced", locale=locale
-            ).first()
-            variant_title = item[title_key] + suffix
-            if variant is None:
-                variant = LessonVariant(
-                    lesson_id=lesson.id, version="advanced", locale=locale,
-                    title=variant_title, content=item[content_key]
-                )
-                db.add(variant)
-            else:
-                variant.title = variant_title
-                variant.content = item[content_key]
+                translation.content = merged_content
 
     db.commit()
 
@@ -287,41 +321,19 @@ def seed_additional_lessons(db: Session):
     if prompt_course is None:
         prompt_course = Course(
             title='A2 — Prompt Engineering',
-            description='Ten bilingual lessons covering practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts. Recommended sequence: Stack A followed by Stack B.',
+            description='Ten bilingual lessons combining practical prompt design, conceptual foundations, applied labs, evaluation, and reusable workflows.',
             level='Beginner',
             sort_order=3
         )
         db.add(prompt_course)
         db.flush()
     else:
-        prompt_course.description = 'Ten bilingual lessons covering practical and deep tracks for designing, testing, evaluating, and maintaining effective AI prompts. Recommended sequence: Stack A followed by Stack B.'
+        prompt_course.description = 'Ten bilingual lessons combining practical prompt design, conceptual foundations, applied labs, evaluation, and reusable workflows.'
         prompt_course.sort_order = 3
 
     seed_lesson_group(db, prompt_course, PROMPT_ENGINEERING_LESSONS, 1)
     sync_prompt_engineering_content(db, prompt_course)
 
-    # Seed the separately authored Stack B lessons before the generic advanced
-    # variants are generated for the rest of the Academy curriculum.
-    for item in PROMPT_ENGINEERING_LESSONS:
-        lesson = db.query(Lesson).filter_by(course_id=prompt_course.id, title=item["title"]).first()
-        if lesson is None:
-            continue
-        for locale, suffix, content_key in (
-            ("en", " — Deep Track B", "advanced_content"),
-            ("ru", " — углублённый трек B", "advanced_content_ru")
-        ):
-            variant = db.query(LessonVariant).filter_by(
-                lesson_id=lesson.id, version="advanced", locale=locale
-            ).first()
-            if variant is None:
-                base_title = item["title"] if locale == "en" else item["title_ru"]
-                db.add(LessonVariant(
-                    lesson_id=lesson.id,
-                    version="advanced",
-                    locale=locale,
-                    title=base_title + suffix,
-                    content=item[content_key]
-                ))
     db.commit()
 
 @asynccontextmanager
@@ -358,7 +370,7 @@ def dashboard(db: Session = Depends(get_db)):
 
 @app.get("/api/v1/academy/courses")
 def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"),
-                         version: str = Query(default="foundation", pattern="^(foundation|advanced)$"),
+                         version: str = Query(default="unified"),
                          db: Session = Depends(get_db)):
     courses = db.query(Course).order_by(Course.sort_order, Course.id).all()
     result = []
@@ -367,72 +379,52 @@ def list_academy_courses(locale: str = Query(default="en", pattern="^(en|ru)$"),
         localized_lessons = []
         completed = 0
         for lesson in lessons:
-            translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
-            variant = db.query(LessonVariant).filter_by(lesson_id=lesson.id, version=version, locale=locale).first() if version == "advanced" else None
-            available = version == "foundation" or db.query(LessonVariant).filter_by(lesson_id=lesson.id, version="advanced").first() is not None
-            progress = (db.query(LessonVariantProgress).filter_by(lesson_id=lesson.id, version=version).first()
-                        if version == "advanced" else db.query(LessonProgress).filter_by(lesson_id=lesson.id).first())
-            is_completed = bool(progress and progress.completed)
+            title, _ = unified_lesson_content(lesson, locale, db)
+            base_progress = db.query(LessonProgress).filter_by(lesson_id=lesson.id).first()
+            legacy_progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson.id, version="advanced").first()
+            is_completed = bool((base_progress and base_progress.completed) or (legacy_progress and legacy_progress.completed))
             completed += int(is_completed)
-            localized_lessons.append({"id": lesson.id,
-                "title": variant.title if variant else (translation.title if translation else lesson.title),
-                "completed": is_completed, "version_available": available})
+            localized_lessons.append({"id": lesson.id, "title": title, "completed": is_completed})
         localized_course = COURSE_TRANSLATIONS.get(course.title) if locale == "ru" else None
         result.append({"id": course.id, "title": localized_course[0] if localized_course else course.title,
             "description": localized_course[1] if localized_course else course.description,
             "level": course.level, "lesson_count": len(lessons), "completed_lessons": completed,
             "progress_percent": round(completed / len(lessons) * 100) if lessons else 0,
-            "version": version, "advanced_available": any(x["version_available"] for x in localized_lessons),
-            "track_mode": "dual" if course.title == "A2 — Prompt Engineering" else "standard",
-            "recommended_sequence": "AB" if course.title == "A2 — Prompt Engineering" else None,
-            "lessons": localized_lessons})
+            "version": "unified", "lessons": localized_lessons})
     return result
 
 
 @app.get("/api/v1/academy/lessons/{lesson_id}")
 def get_academy_lesson(lesson_id: int, locale: str = Query(default="en", pattern="^(en|ru)$"),
-                       version: str = Query(default="foundation", pattern="^(foundation|advanced)$"),
+                       version: str = Query(default="unified"),
                        db: Session = Depends(get_db)):
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not found")
-    if version == "advanced":
-        variant = db.query(LessonVariant).filter_by(lesson_id=lesson.id, version=version, locale=locale).first()
-        if variant is None:
-            raise HTTPException(status_code=404, detail="The advanced version of this lesson is not available yet")
-        progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson.id, version=version).first()
-        return {"id": lesson.id, "course_id": lesson.course_id, "title": variant.title, "content": variant.content,
-                "locale": locale, "version": version, "completed": bool(progress and progress.completed)}
-    progress = db.query(LessonProgress).filter_by(lesson_id=lesson.id).first()
-    translation = db.query(LessonTranslation).filter_by(lesson_id=lesson.id, locale=locale).first()
-    return {"id": lesson.id, "course_id": lesson.course_id, "title": translation.title if translation else lesson.title,
-        "content": translation.content if translation else lesson.content, "locale": locale, "version": version,
-        "completed": bool(progress and progress.completed)}
+    title, content = unified_lesson_content(lesson, locale, db)
+    base_progress = db.query(LessonProgress).filter_by(lesson_id=lesson.id).first()
+    legacy_progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson.id, version="advanced").first()
+    return {"id": lesson.id, "course_id": lesson.course_id, "title": title, "content": content,
+            "locale": locale, "version": "unified",
+            "completed": bool((base_progress and base_progress.completed) or (legacy_progress and legacy_progress.completed))}
 
 
 @app.patch("/api/v1/academy/lessons/{lesson_id}/progress")
 def update_academy_progress(lesson_id: int, completed: bool,
-                            version: str = Query(default="foundation", pattern="^(foundation|advanced)$"),
+                            version: str = Query(default="unified"),
                             db: Session = Depends(get_db)):
     lesson = db.get(Lesson, lesson_id)
     if lesson is None:
         raise HTTPException(status_code=404, detail="Lesson not found")
-    if version == "advanced":
-        if db.query(LessonVariant).filter_by(lesson_id=lesson_id, version=version).first() is None:
-            raise HTTPException(status_code=404, detail="The advanced version of this lesson is not available yet")
-        progress = db.query(LessonVariantProgress).filter_by(lesson_id=lesson_id, version=version).first()
-        if progress is None:
-            progress = LessonVariantProgress(lesson_id=lesson_id, version=version)
-            db.add(progress)
-    else:
-        progress = db.query(LessonProgress).filter_by(lesson_id=lesson_id).first()
-        if progress is None:
-            progress = LessonProgress(lesson_id=lesson_id)
-            db.add(progress)
+    progress = db.query(LessonProgress).filter_by(lesson_id=lesson_id).first()
+    if progress is None:
+        progress = LessonProgress(lesson_id=lesson_id)
+        db.add(progress)
     progress.completed = completed
     progress.completed_at = datetime.now(timezone.utc) if completed else None
     db.commit()
-    return {"lesson_id": lesson_id, "version": version, "completed": progress.completed}
+    return {"lesson_id": lesson_id, "version": "unified", "completed": progress.completed}
+
 
 @app.get("/api/v1/prompts", response_model=list[PromptRead])
 def list_prompts(db: Session = Depends(get_db)):
