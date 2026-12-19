@@ -66,7 +66,7 @@ def main() -> None:
     print(
         "Exported AI Academy: "
         f"{len(payload['courses']['en']['unified'])} courses, "
-        f"{sum(c['lesson_count'] for c in payload['courses']['en']['foundation'])} lessons, "
+        f"{sum(c['lesson_count'] for c in payload['courses']['en']['unified'])} lessons, "
         "EN/RU, one unified lesson per topic."
     )
 
