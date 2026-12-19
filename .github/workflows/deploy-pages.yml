@@ -10,6 +10,7 @@ on:
       - "app/prompt_engineering_content.py"
       - "app/main.py"
       - "app/models.py"
+      - "requirements.txt"
       - "scripts/export_academy_static.py"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
@@ -49,7 +50,7 @@ jobs:
           mkdir -p dist
           cp -R app/static/. dist/
           python scripts/export_academy_static.py --output dist/academy-data.json
-          printf '%s\\n' 'window.AMS_STATIC_ACADEMY = true;' > dist/runtime-config.js
+          printf '%s\n' 'window.AMS_STATIC_ACADEMY = true;' > dist/runtime-config.js
           touch dist/.nojekyll
 
       - name: Upload application
