@@ -187,27 +187,27 @@ async function openCourse(id,scrollToContent=true){
 }
 function closeLessonModal(restorePanel=true){
  $("lesson-modal").classList.add("hidden");document.body.classList.remove("modal-open");
- if(restorePanel&&activeLessonData&&$("academy-lesson-panel"))renderLessonInto("academy-lesson-panel",activeLessonData,activeLessonVersion,false);
+ if(restorePanel&&activeLessonData&&$("academy-lesson-panel"))renderLessonInto("academy-lesson-panel",activeLessonData,false);
 }
-function readingStorageKey(id,version){return "ams-reading:"+academyLocale+":"+id+":"+version}
-function renderLessonInto(targetId,l,version,isModal){
+function readingStorageKey(id){return "ams-reading:"+academyLocale+":"+id+":unified"}
+function renderLessonInto(targetId,l,isModal){
  const target=$(targetId);if(!target)return;
  const suffix=isModal?"modal":"panel",isRu=academyLocale==="ru";
  const expandLabel=isRu?"Открыть на весь экран":"Open full screen";
  const completeLabel=l.completed?(isRu?"Отметить как непройденное":"Mark as incomplete"):(isRu?"Отметить как пройденное":"Mark as completed");
- const course=academyCourses.find(item=>item.id===activeCourse),lessonIndex=course?course.lessons.findIndex(item=>item.id===activeLesson&&(item.version||activeLessonVersion)===activeLessonVersion):-1;
+ const course=academyCourses.find(item=>item.id===activeCourse),lessonIndex=course?course.lessons.findIndex(item=>item.id===activeLesson):-1;
  const hasNextLesson=!!course&&lessonIndex>=0&&lessonIndex<course.lessons.length-1;
  const nextLessonLabel=isRu?"Следующий урок":"Next lesson";
  const nextLessonButton=(position,fullscreen)=>'<button class="btn primary lesson-next-'+position+'" type="button" '+(!hasNextLesson?'disabled':'')+' onclick="navigateLesson(1,'+fullscreen+')">'+nextLessonLabel+' →</button>';
  const action=isModal
   ?'<button class="btn" type="button" '+(lessonIndex<=0?'disabled':'')+' onclick="navigateLesson(-1,true)">← '+(isRu?"Предыдущий урок":"Previous lesson")+'</button>'+nextLessonButton("top",true)
   :'<button class="btn" type="button" onclick="openLessonFullscreen()">'+expandLabel+'</button>'+nextLessonButton("top",false);
- target.innerHTML='<div class="lesson-content-wrap"><div class="lesson-reading-meta"><span class="lesson-reading-label">'+versionLabel(version,activeCourse)+'</span><span>'+(l.completed?'✓ '+(isRu?'Пройдено':'Completed'):(isRu?'В процессе':'In progress'))+'</span></div><div class="toolbar lesson-reader-actions">'+action+'</div><h2 class="lesson-reading-title">'+esc(l.title)+'</h2><div class="toolbar lesson-version-controls" style="margin-bottom:18px"><button class="btn '+(version==="foundation"?"primary":"")+'" onclick="setLessonVersion(\'foundation\')">'+versionLabel("foundation",activeCourse)+'</button><button class="btn '+(version==="advanced"?"primary":"")+'" onclick="setLessonVersion(\'advanced\')">'+versionLabel("advanced",activeCourse)+'</button></div><div class="lesson-reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"><span id="lesson-reading-progress-fill-'+suffix+'"></span></div><div class="lesson-reading-layout"><aside class="lesson-toc" id="lesson-toc-'+suffix+'" aria-label="On this page"></aside><div class="lesson-reading-main"><div class="lesson-content">'+renderLessonContent(l.content)+'</div></div></div><div class="toolbar lesson-reader-footer" style="margin-top:22px"><button class="btn '+(l.completed?'':'primary')+'" onclick="setLessonCompleted('+l.id+','+(!l.completed)+',\''+version+'\')">'+completeLabel+'</button>'+nextLessonButton("bottom",isModal)+'</div></div>';
+ target.innerHTML='<div class="lesson-content-wrap"><div class="lesson-reading-meta"><span class="lesson-reading-label">'+(isRu?"Урок":"Lesson")+'</span><span>'+(l.completed?'✓ '+(isRu?'Пройдено':'Completed'):(isRu?'В процессе':'In progress'))+'</span></div><div class="toolbar lesson-reader-actions">'+action+'</div><h2 class="lesson-reading-title">'+esc(l.title)+'</h2><div class="lesson-reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100"><span id="lesson-reading-progress-fill-'+suffix+'"></span></div><div class="lesson-reading-layout"><aside class="lesson-toc" id="lesson-toc-'+suffix+'" aria-label="On this page"></aside><div class="lesson-reading-main"><div class="lesson-content">'+renderLessonContent(l.content)+'</div></div></div><div class="toolbar lesson-reader-footer" style="margin-top:22px"><button class="btn '+(l.completed?'':'primary')+'" onclick="setLessonCompleted('+l.id+','+(!l.completed)+')">'+completeLabel+'</button>'+nextLessonButton("bottom",isModal)+'</div></div>';
  const content=target.querySelector(".lesson-content"),toc=$("lesson-toc-"+suffix),headings=Array.from(content.querySelectorAll("[data-reading-heading]"));
  headings.forEach(heading=>heading.id=heading.id+"-"+suffix);
  if(!headings.length)toc.innerHTML='<div class="lesson-toc-empty">No section headings</div>';
  else toc.innerHTML='<div class="lesson-toc-title">'+(isRu?'На этой странице':'On this page')+'</div>'+headings.map(heading=>'<a href="#'+esc(heading.id)+'" data-heading-link="'+esc(heading.id)+'" data-level="'+Number(heading.tagName.slice(1))+'">'+esc(heading.textContent)+'</a>').join("");
- const key=readingStorageKey(l.id,version)+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
+ const key=readingStorageKey(l.id)+(isModal?":modal":":page"),saved=Number(localStorage.getItem(key)||0),fill=$("lesson-reading-progress-fill-"+suffix);
  const pageScroll=!isModal&&getComputedStyle(target).overflowY==="visible";
  const update=function(){
   let progress=0;
@@ -270,7 +270,7 @@ function initContentTemplates(){
 }
 function closeCourse(){closeLessonModal(false);activeCourse=null;activeLesson=null;activeLessonData=null;$("academy-detail").classList.add("hidden")}
 async function setLessonVersion(version){if(!activeLesson)return;const fullscreen=!$("lesson-modal").classList.contains("hidden");await openLesson(activeLesson,version,fullscreen)}
-async function openLessonFullscreen(){if(!activeLessonData)return;renderLessonInto("lesson-modal-body",activeLessonData,activeLessonVersion,true);$("lesson-modal-heading").textContent="AI Academy · "+activeLessonData.title;$("lesson-modal").classList.remove("hidden");document.body.classList.add("modal-open")}
+async function openLessonFullscreen(){if(!activeLessonData)return;renderLessonInto("lesson-modal-body",activeLessonData,true);$("lesson-modal-heading").textContent="AI Academy · "+activeLessonData.title;$("lesson-modal").classList.remove("hidden");document.body.classList.add("modal-open")}
 async function navigateLesson(direction,fullscreen=true){
  const c=academyCourses.find(item=>item.id===activeCourse);if(!c)return;
  const index=c.lessons.findIndex(item=>item.id===activeLesson&&(item.version||activeLessonVersion)===activeLessonVersion);
