@@ -16,7 +16,7 @@ This is the single status entry point for Stage 01. A task is complete only when
 | Package A — requirements/decisions | Reconstructed requirements/ADR provenance accepted; forward/reverse traceability independently reviewed | COMPLETE WITH LIMITATIONS | Issue #3; ADR_REGISTRY.md; COMPONENT_TRACEABILITY.md; COMPONENT_REQUIREMENT_TRACEABILITY.md |
 | AUDIT-03.5 | Final traceability audit passes | PASS WITH LIMITATIONS | AUDIT_03_5_FINAL_TRACEABILITY.md |
 | Package B — API/data/reliability | Architecture contracts for APIs, ownership, storage and jobs/events defined; implementation gates explicitly deferred | ARCHITECTURE SPEC COMPLETE — REVIEWED | Issue #4; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; MODULE_API_CONTRACTS.md; DATA_OWNERSHIP_MATRIX.md; API_DATA_RELIABILITY.md |
-| Package C — security/infrastructure | Agent security, secrets lifecycle, infrastructure and operations architecture defined; runtime/operational gates deferred | ARCHITECTURE SPEC COMPLETE — INDEPENDENT REVIEW | Issue #5; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; SECURITY_CONTROL_MATRIX.md; SECURITY_INFRASTRUCTURE.md; INFRASTRUCTURE_PROFILES.md |
+| Package C — security/infrastructure | Agent security, secrets lifecycle, infrastructure and operations architecture defined; runtime/operational gates deferred | COMPLETE WITH LIMITATIONS — ISSUE CLOSED | Issue #5; PACKAGE_BC_DETAILED_SPECIFICATIONS.md; SECURITY_CONTROL_MATRIX.md; SECURITY_INFRASTRUCTURE.md; INFRASTRUCTURE_PROFILES.md |
 | AUDIT-04 | Cross-document consistency passes | PASS WITH OPEN FINDINGS — 23 Markdown files rechecked; zero broken relative links | AUDIT_04_CROSS_DOCUMENT_CONSISTENCY.md |
 | AUDIT-05 | AC-01–AC-12 architecture dispositions verified; AC-13 held for final integration and explicit acceptance | PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED REVIEW PENDING | AUDIT_05_ACCEPTANCE_CRITERIA.md |
 | AUDIT-06 | Final architecture review after independent AUDIT-05 and integrated evidence reconciliation | BLOCKED / NOT PASSED | AUDIT_06_FINAL_ARCHITECTURE_REVIEW.md |
@@ -169,3 +169,14 @@ Stage 01 remains IN_PROGRESS / NOT COMPLETE. Stage 02 remains BLOCKED pending al
 - AUDIT-05 criterion evidence: AC-01 PASS; AC-02–AC-12 PASS WITH LIMITATIONS; AC-13 pending integrated final gates.
 - AUDIT-06 remains PRELIMINARY / NOT PASSED pending latest-head CI, final PCS reconciliation and explicit final review.
 - Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED.
+
+
+## 14. Final gap and CI evidence checkpoint — 2026-12-19
+
+- GAP-031–039 all have evidence-backed closures at Stage 01 architecture scope; see GAP_DISPOSITION_REGISTER.md. Runtime/operational implementation gates remain mandatory and are not claimed as delivered.
+- Package B issue #4 and Package C issue #5 are CLOSED WITH LIMITATIONS. Package D issue #6 remains open for final integrated audit record.
+- AUDIT-04 PASS WITH OPEN FINDINGS; 23-file link audit is being extended to include the new GAP register (target 24 files).
+- AUDIT-05 is ready for final limited pass after AUDIT-06 integration; AC-01 PASS, AC-02–AC-12 PASS WITH LIMITATIONS, AC-13 governance boundary explicitly documented.
+- PR #8 homepage service-card navigation merged. Run 50414425151 failed on a strict Playwright locator ambiguity; test selector corrected in 9d76a5419543192b4fa4820e52aff4f08952e392. Latest app CI run 50414617166 passed all steps including Python, JS, Compose, Playwright install, Docker build/start, health, API and browser smoke.
+- Pages run 50414425203 SUCCESS.
+- Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until the user separately accepts Stage 01.
