@@ -52,22 +52,24 @@ class ContentPresentationTests(unittest.TestCase):
 
     def test_reading_progress_and_position_are_persisted_locally(self):
         self.assertIn('class="lesson-reading-progress"', self.html)
-        self.assertIn(".lesson-reading-progress{position:sticky;top:0", self.styles)
-        self.assertIn("height:14px;margin:0 0 18px", self.styles)
-        self.assertIn("background:#171717", self.styles)
+        self.assertIn(".lesson-reading-progress{position:relative;top:auto", self.styles)
+        self.assertIn("height:4px;margin:0 0 24px", self.styles)
+        self.assertIn("z-index:auto", self.styles)
         # Position is scoped by locale, lesson ID and version.
         self.assertIn("function readingStorageKey(id,version)", self.html)
         self.assertIn('localStorage.getItem(key)', self.html)
         self.assertIn('localStorage.setItem(key', self.html)
-        self.assertIn("readingStorageKey(l.id,version)", self.html)
+        self.assertIn('readingStorageKey(l.id,version)+(isModal?":modal":":page")', self.html)
+        self.assertIn("target.onscroll=update", self.html)
 
     def test_academy_lessons_open_in_side_panel_and_support_fullscreen_navigation(self):
         self.assertIn('id="academy-lesson-panel"', self.html)
         self.assertIn('class="panel lesson-panel-reader"', self.html)
         self.assertIn('function openLessonFullscreen()', self.html)
-        self.assertIn('function navigateLesson(direction)', self.html)
-        self.assertIn('onclick="navigateLesson(-1)"', self.html)
-        self.assertIn('onclick="navigateLesson(1)"', self.html)
+        self.assertIn('async function navigateLesson(direction,fullscreen=true)', self.html)
+        self.assertIn('onclick="navigateLesson(-1,true)"', self.html)
+        self.assertIn('lesson-next-top', self.html)
+        self.assertIn('lesson-next-bottom', self.html)
         self.assertIn('renderLessonInto("academy-lesson-panel"', self.html)
         self.assertIn('renderLessonInto("lesson-modal-body"', self.html)
         self.assertIn(".lesson-panel-reader", self.styles)
