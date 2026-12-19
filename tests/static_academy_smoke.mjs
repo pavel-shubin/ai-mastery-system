@@ -51,6 +51,13 @@ try {
   await page.locator("#academy-lesson-panel .lesson-reading-title").waitFor();
 
   const reader = page.locator("#academy-lesson-panel");
+  const panelHeight = await page.locator(".lesson-panel-reader").evaluate(el => ({
+    actual: parseFloat(getComputedStyle(el).maxHeight),
+    expected: (window.innerHeight - 230) * 1.5
+  }));
+  if (Math.abs(panelHeight.actual - panelHeight.expected) > 1) {
+    throw new Error("Lesson reader panel max-height should be 1.5 times its previous viewport-based height");
+  }
   const firstLessonTitle = await reader.locator(".lesson-reading-title").innerText();
   const progressBar = reader.locator(".lesson-reading-progress");
   const articleText = reader.locator(".lesson-content");
