@@ -104,7 +104,7 @@
 
 
 /* AI Academy lesson reader: inline right pane with an optional fullscreen view */
-.lesson-panel-reader{min-width:0;max-height:calc(100vh - 230px);overflow:auto;overscroll-behavior:contain;padding:clamp(16px,2vw,26px)}
+.lesson-panel-reader{min-width:0;max-height:calc((100vh - 230px) * 1.5);overflow:auto;overscroll-behavior:contain;padding:clamp(16px,2vw,26px)}
 .lesson-panel-reader .lesson-content-wrap{max-width:none}
 .lesson-panel-reader .lesson-reading-layout{grid-template-columns:145px minmax(0,1fr);gap:18px}
 .lesson-panel-reader .lesson-content{max-width:none;padding:clamp(15px,1.8vw,24px);font-size:18.5px;line-height:1.95}
