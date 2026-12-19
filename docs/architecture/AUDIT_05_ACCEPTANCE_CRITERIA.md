@@ -1,7 +1,7 @@
 # AUDIT-05 — Acceptance Criteria Verification
 
 **Version:** 0.2.0  
-**Status:** PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED REVIEW PENDING  
+**Status:** PASS WITH LIMITATIONS — AC-13 GOVERNANCE BOUNDARY VERIFIED; AUDIT-06 REMAINS FINAL INTEGRATED GATE  
 **Stage:** 01 — AI Mastery System Architecture 1.0.0  
 **Baseline:** Reconstructed AC-01–AC-13, explicitly approved as reconstructed on 2026-12-19.
 
@@ -58,9 +58,9 @@ No finding is silently waived. Owners are the respective module/platform impleme
 
 ## 5. Result
 
-**AC-01: PASS. AC-02–AC-12: PASS WITH LIMITATIONS. AC-13: PENDING FINAL GATES.**
+**AC-01: PASS. AC-02–AC-13: PASS WITH LIMITATIONS.**
 
-AUDIT-05 remains **PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED REVIEW PENDING** until AUDIT-04 findings and AUDIT-06 integrated review are reconciled. This report does not grant final Stage 01 acceptance.
+AUDIT-05 is **PASS WITH LIMITATIONS**. AC-13 confirms that all Stage 01 gaps have evidence-backed dispositions and that AUDIT-03.5/AUDIT-04 are passed; AUDIT-06 remains the separate final integrated architecture gate. The user's explicit final Stage 01 acceptance remains a distinct gate after AUDIT-06. This report does not mark Stage 01 complete.
 
 ## 6. Evidence index
 
@@ -77,4 +77,9 @@ AUDIT-05 remains **PRELIMINARY — EVIDENCE REVIEW COMPLETE; FINAL INTEGRATED RE
 
 ## 7. Governance
 
-AC-13 and Stage 01 cannot be auto-approved. AUDIT-06 must review this report and all evidence. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until all gates pass and the user separately accepts Stage 01.
+AC-13 and Stage 01 cannot be auto-approved. AUDIT-06 remains the final integrated architecture gate. Stage 01 remains IN_PROGRESS / NOT COMPLETE; Stage 02 remains BLOCKED until AUDIT-06 passes and the user separately accepts Stage 01.
+
+
+## 8. Final gap disposition evidence — 2026-12-19
+
+GAP_DISPOSITION_REGISTER.md records evidence-backed architecture-scope closure for GAP-031–039. Runtime and operational implementation follow-ups remain explicit and are not waived. The register is linked from README.md and STAGE_01_STATUS.md. The separate final Stage 01 acceptance remains pending after AUDIT-06.
